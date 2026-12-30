@@ -296,6 +296,85 @@ ul, ol { list-style: none; }
   to { opacity: 1; transform: none; }
 }
 
+/* ── language toggle (KO | EN) ── */
+.lang {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  margin-left: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--raised);
+}
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 44px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1;
+}
+.lang-btn[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
+.lang-btn:active { opacity: .7; }
+
+/* ── English typography ── */
+html[lang="en"] .cover-title { letter-spacing: .06em; text-indent: .06em; }
+html[lang="en"] .cover-names { font-size: 14px; letter-spacing: .02em; }
+html[lang="en"] .manifest-body p,
+html[lang="en"] .note p,
+html[lang="en"] .statement p,
+html[lang="en"] .quote p { line-height: 1.78; }
+html[lang="en"] .a-card .a-en,
+html[lang="en"] .artist-en { display: none; }
+html[lang="en"] .a-name { font-size: 21px; letter-spacing: 0; }
+html[lang="en"] .artist-name { font-size: clamp(28px, 7vw, 42px); letter-spacing: 0; }
+html[lang="en"] .facts > div { grid-template-columns: 98px minmax(0, 1fr); }
+html[lang="en"] .manifest-kicker,
+html[lang="en"] .panel-kicker { letter-spacing: .16em; text-indent: .16em; }
+html[lang="en"] .gb-host { letter-spacing: .14em; text-indent: .14em; }
+html[lang="en"] .news-kicker { letter-spacing: .1em; }
+.cap-orig {
+  display: inline-block;
+  margin-left: .45em;
+  font-family: var(--sans);
+  font-size: .58em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+  vertical-align: .06em;
+  white-space: nowrap;
+}
+.label .cap-title .cap-orig { margin-left: 0; }
+
+@media (max-width: 479px) {
+  .top-row { padding: 2px 8px 0 4px; gap: 0; }
+  .brand { padding: 4px 2px; }
+  .lang { margin-left: 0; }
+  .lang-btn { min-width: 36px; padding: 0 6px; }
+  .tab { padding: 0 8px; font-size: 14.5px; }
+  html[lang="en"] .tab { font-size: 13px; padding: 0 5px; letter-spacing: -.02em; }
+}
+@media (max-width: 379px) {
+  .tab { padding: 0 6px; font-size: 14px; }
+  html[lang="en"] .tab { font-size: 12.5px; padding: 0 3px; }
+  .lang-btn { min-width: 32px; padding: 0 4px; }
+  .brand img { width: 30px; height: 30px; }
+}
+@media (max-width: 339px) {
+  .tab { padding: 0 4px; font-size: 13px; }
+  html[lang="en"] .tab { padding: 0 2px; }
+}
+
 /* ── page frame ── */
 main {
   max-width: 1040px;
@@ -951,6 +1030,10 @@ main {
       <button class="tab has-sub" type="button" data-top="news" aria-expanded="false" aria-controls="sub-news">소식<span class="caret" aria-hidden="true"></span></button>
       <button class="tab" type="button" data-top="guestbook" data-goto="guestbook">방명록</button>
     </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button class="lang-btn" type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
   </div>
   <div class="subbar" id="sub-artists" data-sub="artists" role="group" aria-label="작가 서브메뉴" aria-hidden="true" inert>
     <ul class="subbar-list">
@@ -965,6 +1048,7 @@ main {
   <div class="subbar" id="sub-news" data-sub="news" role="group" aria-label="소식 서브메뉴" aria-hidden="true" inert>
     <ul class="subbar-list">
       <li><a class="subitem" href="#exhibition-1" data-goto="exhibition">제1회 정기전 (2026)</a></li>
+      <li><a class="subitem" href="http://eduyonhap.com/news/view.php?no=106791" target="_blank" rel="noopener noreferrer">언론 보도 · 교육연합신문 ↗</a></li>
     </ul>
   </div>
   <div class="fivebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -1074,6 +1158,14 @@ main {
         <span class="news-sub">다섯 빛깔, 하나의 울림</span>
         <span class="news-facts">09:00 ~ 18:00 · 부산진구청 1층 백양홀 · 무료 관람</span>
         <span class="news-more">전시 소식 보기 →</span>
+      </a>
+
+      <a class="news-card news-card-press" href="http://eduyonhap.com/news/view.php?no=106791" target="_blank" rel="noopener noreferrer">
+        <span class="news-top"><span class="news-kicker">언론 보도</span><span class="news-date" data-en="Dec 28, 2026">2026.12.28</span></span>
+        <span class="news-title">[언론 보도] 다섯 빛깔이 만나 하나의 울림으로…</span>
+        <span class="news-sub">교육연합신문 · 제1회 오미자 정기전시회 개최 기사</span>
+        <span class="news-facts">장수용·주혜원·이미경·김성연·이시복 다섯 작가의 첫 정기전과 작품 세계를 소개한 기사입니다.</span>
+        <span class="news-more">기사 원문 보기 ↗</span>
       </a>
     </div>
   </section>
@@ -1730,6 +1822,358 @@ main {
     guestbook: 'guestbook'
   };
 
+  /* ── 언어 전환 (KO / EN) ── */
+  var LANG_KEY = 'omija_lang';
+  var TITLE_EN = 'OMIJA — Five Colors, One Resonance';
+  var TITLE_KO = '오미자회';
+  /* artwork titles: Korean original → English (Korean original is kept beside it) */
+  var WORKS =   {
+    "내 마음에 꽃이 피면": "When Flowers Bloom in My Heart",
+    "고향으로": "Toward Home",
+    "마중": "Welcoming",
+    "가을을 거닐다": "Strolling Through Autumn",
+    "꽃바람 부는 날": "A Day of Blossom Winds",
+    "달 머물다": "Where the Moon Lingers",
+    "별꽃을 담다": "Gathering Starflowers",
+    "소풍": "Picnic",
+    "아름다운 강산-소풍": "Beautiful Land – Picnic",
+    "기억의 비행": "Flight of Memory",
+    "다정한 조우": "A Tender Encounter",
+    "구름 사이의 호흡": "Breath Between the Clouds",
+    "앙상블": "Ensemble",
+    "꿈의 동행": "Walking with Dreams",
+    "꿈을 건너는 아이": "The Child Who Crosses Dreams",
+    "바람의 예감": "Premonition of the Wind",
+    "오후의 서막": "Prelude to the Afternoon",
+    "바람의 숨결 I": "Breath of the Wind I",
+    "침묵을 깨우는 노란 빛": "Yellow Light That Awakens Silence",
+    "바람이 머무는 언덕": "The Hill Where the Wind Rests",
+    "고요한 들판의 찬란함": "Splendor of the Quiet Field",
+    "푸른 찬가": "Blue Hymn",
+    "하얀 꽃의 노래": "Song of the White Flowers",
+    "찬란하게 피어나는 순간": "The Moment of Radiant Bloom",
+    "분홍빛의 오후": "A Pink Afternoon",
+    "동화가 머무는 오후": "An Afternoon Where Fairy Tales Linger",
+    "예감": "Premonition",
+    "꿈 짓는 소녀": "The Girl Who Weaves Dreams",
+    "기다림 1": "Waiting 1",
+    "기다림 2": "Waiting 2",
+    "설레임": "Anticipation",
+    "빛의 건반 위로": "Upon the Keys of Light",
+    "현의 뮤즈": "Muse of the Strings",
+    "밤의 아다지오": "Adagio of the Night",
+    "미드나잇 세션": "Midnight Session"
+  };
+  /* Korean → English dictionary for all page text and attributes */
+  var DICT =   {
+    "오미자회": "OMIJA",
+    "작가": "Artists",
+    "소식": "News",
+    "방명록": "Guestbook",
+    "장수용": "Jang Soo-yong",
+    "주혜원": "Joo Hye-won",
+    "이미경": "Lee Mi-kyung",
+    "김성연": "Kim Sung-youn",
+    "이시복": "Lee Si-bok",
+    "제1회 정기전 (2026)": "1st Annual Exhibition (2026)",
+    "오미자회 홈으로": "Go to OMIJA home",
+    "오미자회 홈페이지 메뉴": "OMIJA homepage menu",
+    "작가 서브메뉴": "Artists submenu",
+    "소식 서브메뉴": "News submenu",
+    "작가 빠른 이동": "Quick artist navigation",
+    "이어 보기": "Continue",
+    "닫기": "Close",
+    "다섯 빛깔, 하나의 울림": "Five Colors, One Resonance",
+    "부산 5인 회화 모임": "Busan 5-Artist Painting Collective",
+    "장수용 · 주혜원 · 이미경 · 김성연 · 이시복": "JANG SOO-YONG · JOO HYE-WON · LEE MI-KYUNG · KIM SUNG YOUN · LEE SI-BOK",
+    "오미자회 로고 — 다섯 가지 빛깔의 붓터치와 五 심볼": "OMIJA logo — five-colour brush strokes and the 五 symbol",
+    "오미자회 소개 · 五味子會": "About OMIJA · 五味子會",
+    "‘五味子’ — 다섯 가지 맛과 색채가 어우러져 온전한 조화를 이루다": "‘Omija’ — five flavors and five colors, blending into complete harmony",
+    "서로 다른 다섯 빛깔이": "Five different colors,",
+    "하나의 울림을 이루다": "resonating as one",
+    "오미자(五味子)는 다섯 가지 맛을 지닌 열매입니다. 서로 다른 다섯 가지 맛과 색채가 어우러져 온전한 조화를 이루듯, 오미자회는 각기 다른 개성과 시선으로 작업하는 부산 5인 회화 모임입니다.": "The omija (五味子) is a fruit that holds five flavors. Just as five different flavors and colors come together into complete harmony, OMIJA is a painting collective of five artists in Busan, each working from their own distinct character and way of seeing.",
+    "장수용·주혜원·이미경·김성연·이시복 다섯 작가는 각자의 고유한 회화 세계를 존중하며 꾸준히 작업하고, 함께 어우러져 깊은 울림과 조화를 나누며 전시와 기록을 이어가고자 합니다.": "The five artists—Jang Soo-yong, Joo Hye-won, Lee Mi-kyung, Kim Sung-youn, and Lee Si-bok—honor one another’s own worlds of painting and work steadily, coming together to share a deep resonance and harmony as they continue to exhibit and record their work.",
+    "명칭": "Name",
+    "오미자회 (五味子會)": "OMIJA (五味子會)",
+    "표어": "Motto",
+    "구성": "Members",
+    "부산 5인 회화 모임 — 장수용 · 주혜원 · 이미경 · 김성연 · 이시복": "Busan 5-Artist Painting Collective — JANG SOO-YONG · JOO HYE-WON · LEE MI-KYUNG · KIM SUNG YOUN · LEE SI-BOK",
+    "방향": "Direction",
+    "각자의 고유한 회화 세계를 존중하며, 함께 어우러져 깊은 울림과 조화를 나누며 전시와 기록을 이어가는 모임": "A collective that honors each artist’s own world of painting, gathering together to share a deep resonance and harmony, and to carry forward exhibitions and records.",
+    "다섯 작가": "Five Artists",
+    "다섯 빛깔의 시선. 작가의 사진과 한 줄 소개를 보고, 카드를 누르면 작품 세계로 이어집니다.": "Five colors, five ways of seeing. Meet each artist in portrait and a single line — tap a card to enter their world of work.",
+    "고향의 그리움, 나를 닮은 목마": "Longing for home, and a wooden horse that looks like me",
+    "소녀와 자연이 머무는 기억의 정원": "A garden of memory where girls and nature linger",
+    "들판과 바람결이 건네는 고요한 쉼표": "A quiet rest offered by the fields and the breeze",
+    "구상과 추상이 공존하는 꿈의 세계": "A world of dreams where figuration and abstraction coexist",
+    "소리가 형상이 되는 순간": "The moment sound takes form",
+    "작품 세계 보기 →": "Explore the Artist →",
+    "장수용 작가 프로필 사진": "Portrait of artist Jang Soo-yong",
+    "주혜원 작가 프로필 사진": "Portrait of artist Joo Hye-won",
+    "이미경 작가 프로필 사진": "Portrait of artist Lee Mi-kyung",
+    "김성연 작가 프로필 사진": "Portrait of artist Kim Sung-youn",
+    "이시복 작가 프로필 사진": "Portrait of artist Lee Si-bok",
+    "오미자회 소식": "OMIJA News",
+    "2026.12.28(월) ~ 12.31(목)": "2026.12.28 (Mon) – 12.31 (Thu)",
+    "제1회 오미자 정기전시회": "1st Annual Group Exhibition",
+    "09:00 ~ 18:00 · 부산진구청 1층 백양홀 · 무료 관람": "09:00 – 18:00 · Baekyang Hall, 1F, Busanjin-gu Office · Free admission",
+    "전시 소식 보기 →": "View Exhibition →",
+    "한 줄 감상 남기기 →": "Leave a line of reflection →",
+    "언론 보도": "Press",
+    "[언론 보도] 다섯 빛깔이 만나 하나의 울림으로…": "[Press] Five Colors, One Resonance: 1st Exhibition Featured",
+    "교육연합신문 · 제1회 오미자 정기전시회 개최 기사": "Education Union News (교육연합신문) · Dec 28, 2026",
+    "장수용·주혜원·이미경·김성연·이시복 다섯 작가의 첫 정기전과 작품 세계를 소개한 기사입니다.": "Feature article introducing Omija’s 1st annual group exhibition and the works of all five artists.",
+    "기사 원문 보기 ↗": "Read Original Article ↗",
+    "언론 보도 · 교육연합신문 ↗": "Press · Education Union News ↗",
+    "작가 노트": "Artist Statement",
+    "대표작": "Featured Work",
+    "작품을 누르면 크게 볼 수 있습니다": "Tap the artwork to view it larger",
+    "이번 전시 출품작": "Works in This Exhibition",
+    "9점": "9 works",
+    "8점": "8 works",
+    "6점": "6 works",
+    "대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.": "Photographs of works other than the featured piece are still in preparation; they are introduced here first by the titles, media, and dimensions written on the venue labels.",
+    "장수용 작가": "Artist Jang Soo-yong",
+    "장수용 작가 작업실 프로필 사진": "Studio portrait of artist Jang Soo-yong",
+    "동양과 서양의 경계에서 —": "On the border between East and West —",
+    "고향의 그리움과 나를 닮은 목마를 그리다": "Painting a longing for home and a wooden horse that resembles me",
+    "서양화의 깊은 물성과 동양화의 여백·정서 사이 어딘가에 머무는 고유한 울림을 탐구합니다. 지나온 시간과 고향을 향한 그리움을 거친 돌의 질감에 새기고, 그 틈에 피어난 분홍빛 꽃과 화폭 속 작은 목마에 작가 자신을 투영해 상처와 시련 속에서도 다시 피어나는 생명과 희망을 담아냅니다.": "I explore a singular resonance that dwells somewhere between the deep materiality of Western painting and the empty space and sentiment of Eastern painting. The years gone by and a longing for home are carved into the rough texture of stone; in the pink flowers that bloom from its crevices and the small wooden horse within the canvas, I project myself, holding the life and hope that bloom again even amid wounds and trials.",
+    "＋ 장수용 작가의 작품 사진·소개 추가 요청": "＋ Request: add photos and an introduction for Jang Soo-yong",
+    "장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm": "Jang Soo-yong, When Flowers Bloom in My Heart — mixed media, 53×46 cm",
+    "장수용 · 2026 · Mixed media on canvas · 53×46cm": "Jang Soo-yong · 2026 · Mixed media on canvas · 53×46cm",
+    "장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃": "Jang Soo-yong, When Flowers Bloom in My Heart — pink flowers blooming over rough stone",
+    "주혜원 작가": "Artist Joo Hye-won",
+    "주혜원 작가 작업실 프로필 사진": "Studio portrait of artist Joo Hye-won",
+    "소녀와 자연이 머무는 기억의 정원 —": "A garden of memory where girls and nature linger —",
+    "순수한 바람과 다정한 온기를 그리다": "Painting pure winds and tender warmth",
+    "화폭 속 소녀는 어른이 되어가는 시간 속에서도 잃지 않고 간직해 온 순수한 내면의 초상입니다. 나무와 들꽃, 맑은 자연 풍경 속에 소녀의 시선을 가만히 놓아두며, 분주한 일상에서 잠시 멈추어 서서 우리가 품고 있던 순수한 바람과 다정한 기억의 온기를 건네고자 합니다.": "The girl on my canvas is a portrait of the pure inner self I have kept and never lost even as I grew into adulthood. Leaving her gaze quietly among trees, wildflowers, and clear natural scenery, I hope to offer a moment to stop and stand still in the midst of busy days — to hand over the pure winds and the tender warmth of memory we have held within us.",
+    "＋ 주혜원 작가의 작품 사진·소개 추가 요청": "＋ Request: add photos and an introduction for Joo Hye-won",
+    "주혜원, 기억의 비행 — 유화, 45.5×37.9cm": "Joo Hye-won, Flight of Memory — oil on canvas, 45.5×37.9 cm",
+    "주혜원 · 2026 · Oil on canvas · 45.5×37.9cm": "Joo Hye-won · 2026 · Oil on canvas · 45.5×37.9cm",
+    "주혜원, 기억의 비행 — 하늘을 나는 비행기와 파란 원피스의 소녀": "Joo Hye-won, Flight of Memory — a girl in a blue dress and a plane flying across the sky",
+    "이미경 작가": "Artist Lee Mi-kyung",
+    "이미경 작가 작업실 프로필 사진": "Studio portrait of artist Lee Mi-kyung",
+    "들판과 바람결이 건네는 고요한 휴식 —": "A quiet rest offered by the fields and the breeze —",
+    "소녀와 자연이 머무는 쉼표를 그리다": "Painting a pause where a girl and nature linger",
+    "은빛 들판과 나무, 바람결이 스치는 자연 풍경 속에서 삶에 지친 마음을 다독이는 휴식의 순간을 그립니다. 겹겹이 쌓인 아크릴의 질감과 들꽃 사이를 거니는 소녀의 시선을 따라가다 보면, 바쁜 일상을 잠시 내려놓고 숨을 고를 수 있는 고요한 쉼표와 마주하게 됩니다.": "I paint moments of rest that comfort a heart wearied by life, found within silver fields, trees, and natural scenery brushed by the wind. As you follow the layered texture of acrylic and the gaze of a girl wandering among wildflowers, you come upon a quiet pause where the busy day can be set down for a while and a breath taken.",
+    "＋ 이미경 작가의 작품 사진·소개 추가 요청": "＋ Request: add photos and an introduction for Lee Mi-kyung",
+    "이미경, 바람이 머무는 언덕 — 아크릴, 116.8×80.3cm": "Lee Mi-kyung, The Hill Where the Wind Rests — acrylic on canvas, 116.8×80.3 cm",
+    "이미경 · 2026 · Acrylic on canvas · 116.8×80.3cm": "Lee Mi-kyung · 2026 · Acrylic on canvas · 116.8×80.3cm",
+    "이미경, 바람이 머무는 언덕 — 은빛 들판과 두 그루 나무": "Lee Mi-kyung, The Hill Where the Wind Rests — a silver field and two trees",
+    "김성연 작가": "Artist Kim Sung-youn",
+    "김성연 작가 작업실 프로필 사진": "Studio portrait of artist Kim Sung-youn",
+    "구상과 추상이 공존하는 세계 —": "A world where figuration and abstraction coexist —",
+    "새로운 세계를 향한 꿈과 자유를 그리다": "Painting dreams and freedom toward a new world",
+    "내면의 꿈과 자유로운 상상력이 다채로운 색채와 역동적인 붓터치로 펼쳐집니다. 구상과 추상이 어우러진 화면 속에 미래를 향한 설렘과 꿈의 실현이 주는 환희, 성장의 에너지를 담았습니다.": "Inner dreams and free imagination unfold in rich colors and dynamic brushwork. In canvases where figuration and abstraction blend together, I hold the flutter of anticipation for the future, the joy of dreams coming true, and the energy of growth.",
+    "＋ 김성연 작가의 작품 사진·소개 추가 요청": "＋ Request: add photos and an introduction for Kim Sung-youn",
+    "김성연, 예감 — 유화, 116.7×91cm": "Kim Sung-youn, Premonition — oil on canvas, 116.7×91 cm",
+    "김성연 · 2026 · Oil on canvas · 116.7×91cm": "Kim Sung-youn · 2026 · Oil on canvas · 116.7×91cm",
+    "김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상": "Kim Sung-youn, Premonition — an abstraction of yellow with pink and violet",
+    "이시복 작가": "Artist Lee Si-bok",
+    "이시복 작가 작업실 프로필 사진": "Studio portrait of artist Lee Si-bok",
+    "소리가 형상이 되는 순간 —": "The moment sound takes form —",
+    "선율과 리듬을 화폭에 새기다": "Engraving melody and rhythm onto the canvas",
+    "보이지 않는 음악의 선율과 리듬, 그리고 연주자의 깊은 호흡을 시각적 형상으로 옮기는 작업에 집중해 왔습니다. 모든 반주가 멈추고 독주자만 남는 순간처럼, 거친 질감과 빛의 대비를 통해 소리가 남기는 깊은 울림과 몰입의 시간을 화폭에 담아내고자 했습니다.": "I have focused on translating the invisible melodies and rhythms of music — and the performer’s deep breathing — into visual form. As in the moment when all accompaniment falls silent and only the soloist remains, I have sought to capture on canvas, through rough texture and the contrast of light, the profound resonance and absorption that sound leaves behind.",
+    "＋ 이시복 작가의 작품 사진·소개 추가 요청": "＋ Request: add photos and an introduction for Lee Si-bok",
+    "이시복, Cadenza — 아크릴, 72.7×60.6cm": "Lee Si-bok, Cadenza — acrylic on canvas, 72.7×60.6 cm",
+    "이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm": "Lee Si-bok · 2026 · Acrylic on canvas · 72.7×60.6cm",
+    "이시복, Cadenza — 어둠 속에서 첼로를 켜는 연주자": "Lee Si-bok, Cadenza — a cellist playing in the darkness",
+    "소식 · 제1회 정기전 (2026)": "News · 1st Annual Exhibition (2026)",
+    "소식 · 전시": "News · Exhibition",
+    "제1회 정기전": "1st Annual Exhibition",
+    "제1회 오미자 정기전시회 · 다섯 빛깔, 하나의 울림": "1st Annual Group Exhibition · Five Colors, One Resonance",
+    "2026.12.28(월) ~ 12.31(목) · 부산진구청 1층 백양홀": "2026.12.28 (Mon) – 12.31 (Thu) · Baekyang Hall, 1F, Busanjin-gu Office",
+    "기획의 글": "Curatorial Statement",
+    "오미자(五味子),": "Omija (五味子),",
+    "다섯 작가의 첫 번째 만남": "the first meeting of five artists",
+    "서로 다른 다섯 가지 맛이 만나 비로소 온전한 조화를 이루듯, 장수용·주혜원·이미경·김성연·이시복 다섯 작가가 각자의 색채와 필치로 『제1회 오미자 정기전시회』의 문을 엽니다.": "Just as five different flavors meet to form a complete harmony, the five artists—Jang Soo-yong, Joo Hye-won, Lee Mi-kyung, Kim Sung-youn, and Lee Si-bok—open the doors of the 1st Annual Group Exhibition, each with their own colors and brushwork.",
+    "다섯 개의 개성이 교차하며 만들어내는 회화적 울림 속에서, 한 해의 끝자락을 채우는 고요한 예술의 시간을 만나보시기 바랍니다.": "Within the painterly resonance woven as five individualities cross one another, we invite you to share a quiet time of art that fills the closing days of the year.",
+    "— 제1회 오미자 정기전시회 리플렛 · 기획의 글": "— 1st Annual Group Exhibition leaflet · Curatorial Statement",
+    "전시 개요": "Exhibition Overview",
+    "전시명": "Title",
+    "제1회 오미자 정기전시회 — 다섯 빛깔, 하나의 울림": "1st Annual Group Exhibition — Five Colors, One Resonance",
+    "기간": "Dates",
+    "2026년 12월 28일(월) ~ 12월 31일(목), 4일간": "December 28 (Mon) – December 31 (Thu), 2026 · four days",
+    "시간": "Hours",
+    "장소": "Venue",
+    "부산진구청 1층 백양홀 (부산광역시 부산진구 시민공원로 30)": "Baekyang Hall, 1st Floor, Busanjin-gu Office (30 Simin-gongwon-ro, Busanjin-gu, Busan)",
+    "관람료": "Admission",
+    "무료": "Free",
+    "주최": "Hosted by",
+    "참여 작가": "Artists",
+    "문의": "Inquiry",
+    "이시복 ·": "Lee Si-bok ·",
+    "(전시 문의 비공개)": "(Contact withheld for privacy)",
+    "리플렛 · 모바일 초대장": "Leaflet & Mobile Invitation",
+    "제1회 정기전을 위해 준비한 리플렛과 모바일 초대장입니다. 눌러서 크게 볼 수 있습니다.": "The leaflet and mobile invitation prepared for the 1st Annual Exhibition. Tap to view larger.",
+    "리플렛 · 앞면": "Leaflet · Front",
+    "기획의 글 · 전시 관람 안내 · 오시는 길": "Curatorial statement · Visitor guide · Directions",
+    "리플렛 · 뒷면": "Leaflet · Back",
+    "다섯 작가의 대표작과 작가 노트": "Featured works and artist statements from the five artists",
+    "모바일 초대장": "Mobile Invitation",
+    "2026 연말 에디션": "2026 Year-End Edition",
+    "제1회 오미자 정기전시회 리플렛 앞면 — 기획의 글과 전시 관람 안내": "Front of the 1st Annual Group Exhibition leaflet — curatorial statement and visitor guide",
+    "2단 접지, 반누보 화이트 250g. 오미자(五味子) 다섯 작가의 첫 만남을 여는 기획의 글과 전시 안내를 담았습니다.": "Bi-fold, Bannubo White 250 g. It holds the curatorial statement that opens the first meeting of the five Omija artists, along with exhibition information.",
+    "제1회 오미자 정기전시회 리플렛 뒷면 — 다섯 작가의 대표작과 작가 노트": "Back of the 1st Annual Group Exhibition leaflet — featured works and artist statements from the five artists",
+    "장수용·주혜원·이미경·김성연·이시복 다섯 작가의 대표작과 짧은 작가 노트, 관람객의 여운을 남기는 방명록(VISITOR NOTE) 자리를 담았습니다.": "It holds the featured works and short artist statements of the five artists—Jang Soo-yong, Joo Hye-won, Lee Mi-kyung, Kim Sung-youn, and Lee Si-bok—along with a VISITOR NOTE space for guests to leave their lingering impressions.",
+    "제1회 오미자 정기전시회 모바일 초대장 — 연말 에디션": "1st Annual Group Exhibition mobile invitation — year-end edition",
+    "다섯 작가의 대표작을 퍼즐처럼 모은 연말 에디션 모바일 초대장입니다.": "A year-end edition mobile invitation that gathers the five artists’ featured works like pieces of a puzzle.",
+    "오시는 길": "Directions & Parking",
+    "부산진구청 1층 백양홀": "Baekyang Hall, 1F, Busanjin-gu Office",
+    "부산광역시 부산진구 시민공원로 30": "30 Simin-gongwon-ro, Busanjin-gu, Busan",
+    "대중교통": "Public Transportation",
+    "도시철도 1·2호선 서면역 인근": "Near Seomyeon Station (Metro Lines 1 & 2)",
+    "시내버스 ‘부산진구청’ 정류장 하차": "Get off at the ‘Busanjin-gu Office’ bus stop",
+    "주차 안내": "Parking",
+    "부산진구청 부설주차장 · 부산광역시 부산진구 시민공원로 30": "Busanjin-gu Office parking lot · 30 Simin-gongwon-ro, Busanjin-gu, Busan",
+    "361면 · 최초 10분 무료, 이후 10분당 300원 · 1일 최대 8,000원": "361 spaces · First 10 minutes free, then ₩300 per 10 minutes · Max ₩8,000 per day",
+    "전시장 백양홀은 부산진구청 1층에 있습니다.": "Baekyang Hall is on the 1st floor of the Busanjin-gu Office.",
+    "오미자회 · 五味子會": "OMIJA · 五味子會",
+    "다섯 작가의 작품 속에서 마주한 여운을 한 줄로 남겨 주세요.": "Leave a single line for the afterglow you met in the five artists’ works.",
+    "방명록에 남긴 글은 현재 브라우저(기기)에만 저장되어, 다른 기기나 다른 방문자에게는 보이지 않습니다.": "Notes left in the guestbook are saved only in this browser (device) and are not shown on other devices or to other visitors.",
+    "이름": "Name",
+    "한 줄 감상": "One-line Reflection",
+    "이름 또는 별명": "Name or nickname",
+    "작품에서 받은 여운을 한 줄로 적어 주세요": "Write one line about what the works left with you",
+    "방명록 남기기": "Sign the Guestbook",
+    "남겨 주신 글": "Notes Left",
+    "아직 남겨진 글이 없습니다. 첫 번째 여운을 남겨 주세요.": "No notes yet. Be the first to leave an impression.",
+    "지우기": "Delete",
+    "정말 지우기": "Confirm Delete",
+    "취소": "Cancel",
+    "이름을 적어 주세요.": "Please enter your name.",
+    "한 줄 감상을 적어 주세요.": "Please write a one-line reflection.",
+    "방명록에 남겼습니다. 고마워요.": "Your note has been added. Thank you!",
+    "이 화면(보기 전용)에서는 방명록이 저장되지 않아요. 피클 앱에서 열면 남길 수 있습니다.": "Guestbook notes can’t be saved in this view-only page. Open it in the Pickle app to leave a note.",
+    "이 브라우저에서는 방명록이 저장되지 않아요. 브라우저 저장 공간이 막혀 있을 수 있습니다.": "Notes can’t be saved in this browser. Its storage may be blocked.",
+    "제1회 오미자 정기전시회 · 2026.12.28(월) ~ 12.31(목)": "1st Annual Group Exhibition · 2026.12.28 (Mon) – 12.31 (Thu)",
+    "부산진구청 1층 백양홀 · 09:00 ~ 18:00 · 무료 관람": "Baekyang Hall, 1F, Busanjin-gu Office · 09:00 – 18:00 · Free admission"
+  };
+  Object.keys(WORKS).forEach(function (k) { DICT[k] = WORKS[k]; });
+  var HANGUL = /[\uac00-\ud7a3]/;
+  var lang = 'ko';
+  var textItems = [];
+  var attrItems = [];
+  var msgKo = null;
+  var msgOk = false;
+
+  function t(ko) {
+    if (lang !== 'en') return ko;
+    return Object.prototype.hasOwnProperty.call(DICT, ko) ? DICT[ko] : ko;
+  }
+
+  function readLang() {
+    var m = null;
+    try { m = String(location.search || '').match(/[?&]lang=(en|ko)(?:&|$)/i); } catch (e) {}
+    if (m) return m[1].toLowerCase();
+    try {
+      var s = localStorage.getItem(LANG_KEY);
+      if (s === 'en' || s === 'ko') return s;
+    } catch (e2) {}
+    return 'ko';
+  }
+
+  function collectI18n() {
+    var skip = { SCRIPT: 1, STYLE: 1, NOSCRIPT: 1 };
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      var pe = n.parentElement;
+      if (pe && skip[pe.tagName]) continue;
+      var raw = n.nodeValue;
+      var de = pe && pe.getAttribute ? pe.getAttribute('data-en') : null;
+      if (de != null) {
+        if (raw.trim()) textItems.push({ node: n, ko: raw, key: raw.replace(/\s+/g, ' ').trim(), work: false, orig: null, dataEn: de });
+        continue;
+      }
+      if (!HANGUL.test(raw)) continue;
+      var key = raw.replace(/\s+/g, ' ').trim();
+      if (!key) continue;
+      var isWork = !!(pe && pe.classList.contains('cap-title') && Object.prototype.hasOwnProperty.call(WORKS, key));
+      if (!isWork && !Object.prototype.hasOwnProperty.call(DICT, key)) continue;
+      textItems.push({ node: n, ko: raw, key: key, work: isWork, orig: null });
+    }
+    var ATTRS = ['aria-label', 'alt', 'placeholder', 'title', 'data-title', 'data-meta', 'data-alt', 'data-desc'];
+    var els = document.querySelectorAll('body *');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      for (var j = 0; j < ATTRS.length; j++) {
+        var a = ATTRS[j];
+        var v = el.getAttribute(a);
+        if (!v || !HANGUL.test(v)) continue;
+        var k = v.replace(/\s+/g, ' ').trim();
+        if (Object.prototype.hasOwnProperty.call(DICT, k)) attrItems.push({ el: el, attr: a, ko: v, key: k });
+      }
+    }
+  }
+
+  function withSpaces(orig, core) {
+    var lead = orig.match(/^\s*/)[0];
+    var trail = orig.match(/\s*$/)[0];
+    return lead + core + trail;
+  }
+
+  function applyLang() {
+    var en = lang === 'en';
+    document.documentElement.lang = lang;
+    document.title = en ? TITLE_EN : TITLE_KO;
+    Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+    });
+    textItems.forEach(function (it) {
+      if (it.work) {
+        if (en) {
+          it.node.nodeValue = withSpaces(it.ko, DICT[it.key]);
+          if (!it.orig) {
+            var sp = document.createElement('span');
+            sp.className = 'cap-orig';
+            sp.lang = 'ko';
+            sp.textContent = it.key;
+            it.node.parentNode.insertBefore(sp, it.node.nextSibling);
+            it.orig = sp;
+          }
+          it.orig.hidden = false;
+        } else {
+          it.node.nodeValue = it.ko;
+          if (it.orig) it.orig.hidden = true;
+        }
+      } else if (it.node.parentElement && it.node.parentElement.classList.contains('tag')) {
+        it.node.nodeValue = withSpaces(it.ko, en ? 'Featured' : it.ko.trim());
+      } else {
+        it.node.nodeValue = withSpaces(it.ko, en ? (it.dataEn != null ? it.dataEn : DICT[it.key]) : it.ko.trim());
+      }
+    });
+    attrItems.forEach(function (it) {
+      if (!en) { it.el.setAttribute(it.attr, it.ko); return; }
+      var v = DICT[it.key];
+      if (it.attr === 'data-title' && Object.prototype.hasOwnProperty.call(WORKS, it.key)) v += ' (' + it.key + ')';
+      it.el.setAttribute(it.attr, v);
+    });
+    if (msgKo) setMsg(msgKo, msgOk, true);
+    if (listEl) renderEntries();
+  }
+
+  function setLang(next, remember) {
+    if (next !== 'en' && next !== 'ko') next = 'ko';
+    lang = next;
+    if (remember) {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      try {
+        var qs = String(location.search || '').replace(/^\?/, '').split('&').filter(function (s) {
+          return s && !/^lang=/i.test(s);
+        });
+        if (lang === 'en') qs.push('lang=en');
+        history.replaceState(null, '', location.pathname + (qs.length ? '?' + qs.join('&') : '') + location.hash);
+      } catch (e2) {}
+    }
+    applyLang();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.lang-btn'), function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang'), true); });
+  });
+
+
   var header = document.querySelector('.top');
   var topBtns = {};
   document.querySelectorAll('.tab[data-top]').forEach(function (b) { topBtns[b.dataset.top] = b; });
@@ -1875,7 +2319,7 @@ main {
     try { sessionStorage.setItem(PAGE_KEY, name); } catch (e) {}
     try {
       var want = '#' + (PAGE_HASH[name] || name);
-      if (location.hash !== want) history.replaceState(null, '', want);
+      if (location.hash !== want) history.replaceState(null, '', location.pathname + location.search + want);
     } catch (e2) {}
     if (!noScroll) window.scrollTo(0, 0);
     syncMenuForPage(name);
@@ -1997,8 +2441,9 @@ main {
   var emptyEl = document.getElementById('gb-empty');
   var totalEl = document.getElementById('gb-total');
 
-  function setMsg(text, ok) {
-    msgEl.textContent = text || '';
+  function setMsg(text, ok, silent) {
+    if (silent) { ok = msgOk; } else { msgKo = text || null; msgOk = !!ok; }
+    msgEl.textContent = text ? t(text) : '';
     msgEl.className = 'gb-msg' + (ok ? ' ok' : '');
   }
 
@@ -2052,12 +2497,12 @@ main {
     li.appendChild(el('p', 'gb-item-note', entry.note));
 
     var wrap = el('div', 'gb-delwrap');
-    var del = el('button', 'gb-del', '지우기');
+    var del = el('button', 'gb-del', t('지우기'));
     del.type = 'button';
-    var confirmBtn = el('button', 'gb-confirm', '정말 지우기');
+    var confirmBtn = el('button', 'gb-confirm', t('정말 지우기'));
     confirmBtn.type = 'button';
     confirmBtn.hidden = true;
-    var cancelBtn = el('button', 'gb-cancel', '취소');
+    var cancelBtn = el('button', 'gb-cancel', t('취소'));
     cancelBtn.type = 'button';
     cancelBtn.hidden = true;
 
@@ -2137,8 +2582,11 @@ main {
     if (savedName) nameEl.value = savedName;
   } catch (e) {}
 
+  collectI18n();
+  lang = readLang();
   renderEntries();
   updateCount();
+  applyLang();
 })();
 </script>
 </body>
