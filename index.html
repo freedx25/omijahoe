@@ -745,6 +745,13 @@ main {
 
 .arch-grid { margin-top: 16px; columns: 2; column-gap: 12px; }
 @media (min-width: 720px) { .arch-grid { columns: 3; column-gap: 16px; } }
+.arch-grid-3 { display: grid; grid-template-columns: 1fr; gap: 18px; columns: auto; margin-top: 16px; }
+.arch-grid-3 .arch-tile { margin: 0; }
+.arch-grid-3 .arch-tile-invite { width: min(100%, 320px); margin: 4px auto 0; }
+@media (min-width: 720px) {
+  .arch-grid-3 { grid-template-columns: 1fr 1fr; gap: 22px 18px; }
+  .arch-grid-3 .arch-tile-invite { grid-column: 1 / -1; width: min(100%, 360px); margin: 6px auto 0; }
+}
 .arch-tile {
   display: flex;
   flex-direction: column;
@@ -1608,61 +1615,21 @@ main {
   </section>
 
   <section class="arch-sec" aria-labelledby="arch-materials">
-    <h2 class="sec-h" id="arch-materials">전시 자료 미리보기</h2>
-    <p class="sec-lead">제1회 정기전을 위해 준비한 리플렛, 작가별 컨셉보드, 전시장 배치 자료입니다. 눌러서 크게 볼 수 있습니다.</p>
-    <div class="arch-grid">
+    <h2 class="sec-h" id="arch-materials">리플렛 · 모바일 초대장</h2>
+    <p class="sec-lead">제1회 정기전을 위해 준비한 리플렛과 모바일 초대장입니다. 눌러서 크게 볼 수 있습니다.</p>
+    <div class="arch-grid arch-grid-3">
 
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-leaflet-front.jpg" data-alt="제1회 오미자 정기전시회 리플렛 바깥면 — 기획의 글과 전시 관람 안내" data-title="리플렛 · 바깥면" data-meta="기획의 글 · 전시 관람 안내 · 오시는 길" data-desc="2단 접지, 반누보 화이트 250g. 오미자(五味子) 다섯 작가의 첫 만남을 여는 기획의 글과 전시 안내를 담았습니다.">
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-leaflet-front.jpg" data-alt="제1회 오미자 정기전시회 리플렛 앞면 — 기획의 글과 전시 관람 안내" data-title="리플렛 · 앞면" data-meta="기획의 글 · 전시 관람 안내 · 오시는 길" data-desc="2단 접지, 반누보 화이트 250g. 오미자(五味子) 다섯 작가의 첫 만남을 여는 기획의 글과 전시 안내를 담았습니다.">
         <span class="arch-mat"><img src="img/a-leaflet-front.jpg" width="1000" height="711" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>리플렛 · 바깥면</b><span>기획의 글 · 전시 관람 안내 · 오시는 길</span></span>
+        <span class="arch-cap"><b>리플렛 · 앞면</b><span>기획의 글 · 전시 관람 안내 · 오시는 길</span></span>
       </button>
 
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-leaflet-back.jpg" data-alt="제1회 오미자 정기전시회 리플렛 안쪽면 — 다섯 작가의 대표작과 작가 노트" data-title="리플렛 · 안쪽면" data-meta="다섯 작가의 대표작과 작가 노트" data-desc="장수용·주혜원·이미경·김성연·이시복 다섯 작가의 대표작과 짧은 작가 노트, 관람객의 여운을 남기는 방명록(VISITOR NOTE) 자리를 담았습니다.">
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-leaflet-back.jpg" data-alt="제1회 오미자 정기전시회 리플렛 뒷면 — 다섯 작가의 대표작과 작가 노트" data-title="리플렛 · 뒷면" data-meta="다섯 작가의 대표작과 작가 노트" data-desc="장수용·주혜원·이미경·김성연·이시복 다섯 작가의 대표작과 짧은 작가 노트, 관람객의 여운을 남기는 방명록(VISITOR NOTE) 자리를 담았습니다.">
         <span class="arch-mat"><img src="img/a-leaflet-back.jpg" width="1000" height="711" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>리플렛 · 안쪽면</b><span>다섯 작가의 대표작과 작가 노트</span></span>
+        <span class="arch-cap"><b>리플렛 · 뒷면</b><span>다섯 작가의 대표작과 작가 노트</span></span>
       </button>
 
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-jang.jpg" data-alt="장수용 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 장수용" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
-        <span class="arch-mat"><img src="img/a-board-jang.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>작가 컨셉보드 · 장수용</b><span>프로필 · 대표작 · 작업 노트</span></span>
-      </button>
-
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-joo.jpg" data-alt="주혜원 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 주혜원" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
-        <span class="arch-mat"><img src="img/a-board-joo.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>작가 컨셉보드 · 주혜원</b><span>프로필 · 대표작 · 작업 노트</span></span>
-      </button>
-
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-mik.jpg" data-alt="이미경 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 이미경" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
-        <span class="arch-mat"><img src="img/a-board-mik.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>작가 컨셉보드 · 이미경</b><span>프로필 · 대표작 · 작업 노트</span></span>
-      </button>
-
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-kim.jpg" data-alt="김성연 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 김성연" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
-        <span class="arch-mat"><img src="img/a-board-kim.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>작가 컨셉보드 · 김성연</b><span>프로필 · 대표작 · 작업 노트</span></span>
-      </button>
-
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-sibok.jpg" data-alt="이시복 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 이시복" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
-        <span class="arch-mat"><img src="img/a-board-sibok.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>작가 컨셉보드 · 이시복</b><span>프로필 · 대표작 · 작업 노트</span></span>
-      </button>
-
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-plan.jpg" data-alt="부산진구청 1층 백양홀 전시 배치 평면도" data-title="백양홀 전시 배치 평면도" data-meta="16.0m × 10.5m · 다섯 작가 구역과 관람 동선" data-desc="부산진구청 1층 백양홀(공식 면적 168㎡)의 다섯 작가 구역과 시계방향 관람 동선을 정리한 배치 평면도(추정안)입니다.">
-        <span class="arch-mat"><img src="img/a-plan.jpg" width="1100" height="770" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>백양홀 전시 배치 평면도</b><span>16.0m × 10.5m · 구역과 관람 동선</span></span>
-      </button>
-
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-3d.jpg" data-alt="백양홀 전시장 3D 조감도" data-title="전시장 3D 조감도" data-meta="벽면별 작품 배치와 관람 동선 미리보기" data-desc="전시장을 3D로 구성해 다섯 작가의 작품이 놓일 벽면과 관객 동선을 미리 확인한 조감도입니다.">
-        <span class="arch-mat"><img src="img/a-3d.jpg" width="900" height="1080" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>전시장 3D 조감도</b><span>벽면별 작품 배치와 동선 미리보기</span></span>
-      </button>
-
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-guestbook.jpg" data-alt="제1회 오미자 정기전시회 전시장 방명록 표지" data-title="전시장 방명록" data-meta="A4 가로 · 표지 1쪽 + 내지 30쪽" data-desc="전시장에 비치한 방명록 표지입니다. 다섯 작가의 작품 속 여운을 관람객이 직접 적어 남길 수 있도록 준비했습니다.">
-        <span class="arch-mat"><img src="img/a-guestbook.jpg" width="900" height="635" alt="" loading="lazy" decoding="async"></span>
-        <span class="arch-cap"><b>전시장 방명록</b><span>A4 가로 · 표지 1쪽 + 내지 30쪽</span></span>
-      </button>
-
-      <button class="arch-tile" type="button" data-lightbox data-img="img/a-invite.jpg" data-alt="제1회 오미자 정기전시회 모바일 초대장 — 연말 에디션" data-title="모바일 초대장" data-meta="2026 연말 에디션" data-desc="다섯 작가의 대표작을 퍼즐처럼 모은 연말 에디션 모바일 초대장입니다.">
+      <button class="arch-tile arch-tile-invite" type="button" data-lightbox data-img="img/a-invite.jpg" data-alt="제1회 오미자 정기전시회 모바일 초대장 — 연말 에디션" data-title="모바일 초대장" data-meta="2026 연말 에디션" data-desc="다섯 작가의 대표작을 퍼즐처럼 모은 연말 에디션 모바일 초대장입니다.">
         <span class="arch-mat"><img src="img/a-invite.jpg" width="600" height="897" alt="" loading="lazy" decoding="async"></span>
         <span class="arch-cap"><b>모바일 초대장</b><span>2026 연말 에디션</span></span>
       </button>
