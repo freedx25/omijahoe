@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F3EA">
+<title>오미자회</title>
+<style>
+/*
+  오미자회 공식 홈페이지 — a look of its own
+  ------------------------------------------------------------
+  What this page could be (three things, no two alike):
+  1) A persimmon orchard in late autumn — orange fruit on dark branches.
+  2) A white-cube gallery wall with picture rail, spotlights and 70×50mm caption labels — cold white, hard shadow.
+  3) The printed set actually made for 제1회 오미자 정기전시회: the 도록·리플렛·방명록 —
+     warm 반누보 paper, the five-colour bar, deep navy headings, burgundy accent.
+
+  Chosen: 3) the printed set. When a painting is hung beside a caption label, the page is the
+  catalogue that stays in the visitor's hand.
+  Ground: warm uncoated paper #F7F3EA. Everything sits on it like a page spread:
+  a centred masthead like the cover, hairline rules like the leaflet, each artwork set on a
+  white mat like a plate, and every caption written the way the exhibition's own 70×50 label
+  reads — artist + 2026 / thick rule / serif title / medium · size.
+  Dark mode is the same gallery with the lights down: warm charcoal paper, ivory ink.
+*/
+:root {
+  color-scheme: light dark;
+  --paper: #F7F3EA;
+  --raised: #FCFAF5;
+  --mat: #FFFFFF;
+  --ink: #202431;
+  --ink2: #4C4A44;
+  --muted: #625E55;
+  --line: #DAD2C0;
+  --line2: #EAE4D6;
+  --accent: #8E2A3D;
+  --ok: #2C6247;
+  --btn-bg: #202431;
+  --btn-fg: #F7F3EA;
+  --c1: #213654;
+  --c2: #7E4B67;
+  --c3: #A02F3F;
+  --c4: #C99A3F;
+  --c5: #3D6A50;
+  --shadow: 0 1px 2px rgba(32, 36, 49, .07), 0 10px 26px rgba(32, 36, 49, .09);
+  --serif: Hahmlet, "Nanum Myeongjo", "Noto Serif KR", Georgia, serif;
+  --sans: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #15130F;
+    --raised: #1E1B16;
+    --mat: #EFE9DB;
+    --ink: #F0EADB;
+    --ink2: #C9C2B2;
+    --muted: #A9A293;
+    --line: #38332A;
+    --line2: #2A251E;
+    --accent: #E9A0AC;
+    --ok: #86C3A0;
+    --btn-bg: #E9A0AC;
+    --btn-fg: #15130F;
+    --c1: #6E8FC9;
+    --c2: #C184A5;
+    --c3: #E0707F;
+    --c4: #E2B25A;
+    --c5: #7FB094;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 14px 30px rgba(0, 0, 0, .45);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+html { background: var(--paper); }
+html.lb-open, html.lb-open body { overflow: hidden; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* ── five-colour bar: from the leaflet and the guestbook cover ── */
+.fivebar { display: flex; height: 4px; width: 100%; }
+.fivebar i { flex: 1 1 0; }
+.fivebar i:nth-child(1) { background: var(--c1); }
+.fivebar i:nth-child(2) { background: var(--c2); }
+.fivebar i:nth-child(3) { background: var(--c3); }
+.fivebar i:nth-child(4) { background: var(--c4); }
+.fivebar i:nth-child(5) { background: var(--c5); }
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; }
+.dots i:nth-child(1) { background: var(--c1); }
+.dots i:nth-child(2) { background: var(--c2); }
+.dots i:nth-child(3) { background: var(--c3); }
+.dots i:nth-child(4) { background: var(--c4); }
+.dots i:nth-child(5) { background: var(--c5); }
+
+/* ── top bar ── */
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2px 8px 0 6px;
+}
+.brand {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 4px 8px 4px 6px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.brand img { width: 34px; height: 34px; display: block; }
+.brand:active { opacity: .65; }
+.tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: none;
+  position: relative;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.tab:active { opacity: .65; }
+.top > .fivebar { height: 3px; }
+@media (min-width: 980px) {
+  .tabs { justify-content: center; }
+  .tab { padding: 0 16px; }
+}
+
+/* ── page frame ── */
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.panel { padding: 6px 0 26px; }
+.sec-h {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(21px, 4.6vw, 27px);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.sec-lead { margin-top: 8px; font-size: 15px; line-height: 1.65; color: var(--ink2); }
+.count { font-family: var(--sans); font-weight: 600; font-size: 13.5px; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+
+/* ── home: cover ── */
+.cover { text-align: center; padding: 30px 8px 22px; }
+.cover-logo { width: 118px; height: 118px; display: inline-block; }
+.cover-hanja {
+  margin-top: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: .42em;
+  text-indent: .42em;
+  color: var(--muted);
+}
+.cover-title {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(46px, 12vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.cover-sub {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(19px, 4.8vw, 25px);
+  line-height: 1.4;
+  letter-spacing: .02em;
+  color: var(--accent);
+}
+.cover-names {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .05em;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+.cover-desc {
+  margin: 14px auto 0;
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink2);
+}
+
+/* ── home: exhibition card ── */
+.invite {
+  position: relative;
+  max-width: 640px;
+  margin: 6px auto 0;
+  padding: 24px 20px 0;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  overflow: hidden;
+}
+.invite-kicker {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  color: var(--ink2);
+}
+.invite-title {
+  margin-top: 5px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(26px, 6.4vw, 36px);
+  line-height: 1.25;
+  color: var(--accent);
+}
+.invite-when {
+  margin-top: 12px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.inv-facts {
+  margin: 12px auto 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 5px 12px;
+  max-width: 330px;
+  text-align: left;
+}
+.inv-facts li { display: contents; }
+.inv-facts .k { font-size: 14px; font-weight: 600; color: var(--muted); }
+.inv-facts .v { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+.invite-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 14px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+}
+.invite-more:active { opacity: .65; }
+.invite .fivebar { height: 4px; margin: 6px -20px 0; width: calc(100% + 40px); }
+
+/* ── home: artist cards ── */
+.home-works { margin-top: 36px; }
+.art-grid {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 14px;
+  align-items: start;
+}
+.art-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+}
+.art-mat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  padding: 8px;
+  background: var(--mat);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.art-mat img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.art-meta { margin-top: 10px; display: grid; grid-template-columns: auto 1fr; column-gap: 7px; align-items: baseline; }
+.art-no { font-size: 12.5px; font-weight: 700; letter-spacing: .05em; color: var(--accent); }
+.art-name { font-family: var(--serif); font-weight: 700; font-size: 19px; line-height: 1.3; color: var(--ink); }
+.art-work { grid-column: 1 / -1; margin-top: 3px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+.art-card:active .art-mat { transform: translateY(1px); }
+@media (max-width: 599px) {
+  .art-card:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 14px; }
+  .art-card:last-child .art-mat { flex: 0 0 42%; }
+  .art-card:last-child .art-meta { margin-top: 0; flex: 1 1 auto; }
+}
+@media (min-width: 600px) {
+  .art-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; }
+}
+@media (min-width: 940px) {
+  .art-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 18px; }
+  .art-name { font-size: 20px; }
+}
+
+.home-about {
+  max-width: 640px;
+  margin: 38px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+}
+.home-about p { margin-top: 10px; font-size: 15.5px; line-height: 1.8; color: var(--ink2); }
+
+/* ── artist panel ── */
+.artist-hero {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 14px 16px;
+  align-items: center;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 24px;
+}
+.artist-portrait {
+  padding: 4px;
+  background: var(--mat);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.artist-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 400 / 554; object-fit: cover; }
+.artist-no { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+.artist-name {
+  margin-top: 1px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(34px, 8vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.artist-en { margin-top: 7px; font-size: 12.5px; font-weight: 600; letter-spacing: .17em; color: var(--muted); }
+.artist-tag {
+  grid-column: 1 / -1;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(17px, 4.3vw, 21px);
+  line-height: 1.55;
+  color: var(--ink2);
+}
+@media (min-width: 720px) {
+  .artist-hero { grid-template-columns: 168px minmax(0, 1fr); gap: 18px 26px; padding-top: 34px; }
+}
+
+.note { max-width: 760px; margin: 26px auto 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.note .sec-h { font-size: clamp(18px, 4vw, 21px); color: var(--accent); letter-spacing: .02em; }
+.note p { margin-top: 8px; font-size: 16.5px; line-height: 1.85; color: var(--ink); }
+
+.feature { max-width: 760px; margin: 30px auto 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.plate-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: zoom-in;
+}
+.plate-mat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(10px, 2.4vw, 22px);
+  background: var(--mat);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.plate-mat img { display: block; width: auto; height: auto; max-width: 100%; max-height: 68vh; }
+.plate-btn:active .plate-mat { transform: translateY(1px); }
+.cap-label { display: block; margin-top: 14px; padding: 0 2px; }
+.cap-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cap-rule { height: 2px; background: var(--ink); margin: 6px 0 11px; }
+.cap-title {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(23px, 5.6vw, 30px);
+  line-height: 1.3;
+  letter-spacing: -.005em;
+  color: var(--ink);
+}
+.cap-meta { display: block; margin-top: 5px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--muted); }
+.zoom-hint { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: right; }
+
+.works { max-width: 760px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.label-list { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .label-list { grid-template-columns: 1fr 1fr; gap: 12px; } }
+.label {
+  padding: 11px 14px 12px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+.label .cap-rule { height: 1.5px; margin: 5px 0 8px; }
+.label .cap-title {
+  font-size: clamp(18px, 3.8vw, 21px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.label .cap-meta { margin-top: 3px; font-size: 13.5px; }
+.tag {
+  display: inline-block;
+  padding: 3px 7px 2px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1.3;
+  color: var(--accent);
+}
+.works-note { margin-top: 12px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+
+/* ── archive panel ── */
+.panel-head { text-align: center; padding: 28px 8px 4px; }
+.panel-title {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(32px, 7.6vw, 44px);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.panel-sub { margin-top: 8px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.arch-sec { max-width: 860px; margin: 30px auto 0; padding-top: 22px; border-top: 1px solid var(--line); }
+.facts { margin-top: 12px; border-top: 1px solid var(--line); }
+.facts > div {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 10px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--line2);
+}
+.facts dt { font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.6; }
+.facts dd { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.masked { filter: blur(3px); user-select: none; -webkit-user-select: none; letter-spacing: .02em; }
+.mask-note { font-size: 13.5px; color: var(--muted); }
+
+.quote-h {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(20px, 4.4vw, 24px);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.quote p { margin-top: 12px; font-size: 16.5px; line-height: 1.85; color: var(--ink); }
+
+.arch-grid { margin-top: 16px; columns: 2; column-gap: 12px; }
+@media (min-width: 720px) { .arch-grid { columns: 3; column-gap: 16px; } }
+.arch-tile {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: zoom-in;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+}
+.arch-mat {
+  display: block;
+  padding: 5px;
+  background: var(--mat);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.arch-mat img { display: block; width: 100%; height: auto; }
+.arch-tile:active .arch-mat { transform: translateY(1px); }
+.arch-cap { display: block; margin-top: 7px; }
+.arch-cap b { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+.arch-cap span { display: block; margin-top: 1px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+
+.way {
+  margin-top: 12px;
+  padding: 18px 18px 16px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+.way-place { font-family: var(--serif); font-weight: 700; font-size: 20px; line-height: 1.4; color: var(--ink); }
+.way-addr { margin-top: 2px; font-size: 15px; color: var(--ink2); }
+.way-h { margin-top: 16px; font-size: 14.5px; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+.way ul { margin-top: 5px; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.75; color: var(--ink); }
+.way li::marker { color: var(--muted); }
+
+/* ── guestbook panel ── */
+.gb-head { text-align: center; padding: 28px 8px 2px; }
+.gb-logo { width: 54px; height: 54px; display: inline-block; }
+.gb-host { margin-top: 8px; font-size: 12.5px; font-weight: 600; letter-spacing: .28em; text-indent: .28em; color: var(--muted); }
+.gb-title {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(38px, 9vw, 50px);
+  line-height: 1.15;
+  letter-spacing: .08em;
+  text-indent: .08em;
+  color: var(--ink);
+}
+.gb-sub { margin-top: 8px; font-family: var(--serif); font-weight: 600; font-size: 15.5px; line-height: 1.5; color: var(--accent); }
+.gb-lead { margin: 8px auto 0; max-width: 440px; font-size: 15px; line-height: 1.7; color: var(--ink2); }
+
+.gb-form {
+  max-width: 560px;
+  margin: 20px auto 0;
+  padding: 16px 16px 12px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+.gb-label { display: block; font-size: 14px; font-weight: 600; color: var(--ink2); }
+.gb-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  outline: none;
+}
+.gb-input::placeholder { color: var(--muted); opacity: .85; }
+.gb-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(142, 42, 61, .16); }
+.gb-textarea { margin-top: 12px; min-height: 78px; resize: vertical; }
+.gb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.gb-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.gb-submit {
+  min-height: 46px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.gb-submit:active { transform: translateY(1px); opacity: .85; }
+.gb-msg { min-height: 1.45em; margin-top: 8px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--accent); }
+.gb-msg.ok { color: var(--ok); }
+.gb-hint { margin-top: 4px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+
+.gb-entries { max-width: 560px; margin: 24px auto 0; }
+.gb-list { margin-top: 12px; display: grid; gap: 10px; }
+.gb-item { padding: 11px 14px 4px; background: var(--raised); border: 1px solid var(--line); }
+.gb-item-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.gb-item-name { font-family: var(--serif); font-weight: 700; font-size: 16px; color: var(--ink); word-break: break-word; }
+.gb-item-date { flex: none; font-size: 12.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.gb-item-note { margin-top: 4px; font-size: 15.5px; line-height: 1.7; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.gb-delwrap { display: flex; justify-content: flex-end; align-items: center; gap: 2px; }
+.gb-del, .gb-confirm, .gb-cancel {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.gb-confirm { color: var(--accent); font-weight: 700; }
+.gb-empty {
+  margin-top: 12px;
+  padding: 20px 14px;
+  border: 1px dashed var(--line);
+  text-align: center;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ── footer ── */
+.foot {
+  margin-top: 14px;
+  padding: 24px 0 calc(26px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.foot .fivebar { max-width: 160px; height: 3px; margin: 0 auto 14px; }
+.foot-name { font-family: var(--serif); font-weight: 700; font-size: 17px; letter-spacing: .05em; color: var(--ink); }
+
+/* ── lightbox ── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(14, 12, 9, .97);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.lb-inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: calc(58px + env(safe-area-inset-top)) 16px calc(22px + env(safe-area-inset-bottom));
+}
+.lb-img { display: block; width: auto; height: auto; max-width: 100%; max-height: 68vh; background: #fff; box-shadow: 0 20px 50px rgba(0, 0, 0, .55); }
+.lb-cap { width: 100%; max-width: 720px; text-align: center; color: #F3EEE2; }
+.lb-title { font-family: var(--serif); font-weight: 700; font-size: clamp(20px, 4.6vw, 26px); line-height: 1.35; }
+.lb-meta { margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: rgba(243, 238, 226, .86); }
+.lb-desc { margin-top: 6px; font-size: 14.5px; line-height: 1.65; color: rgba(243, 238, 226, .86); }
+.lb-close {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 12px;
+  z-index: 101;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .4);
+  background: rgba(24, 21, 16, .72);
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lb-close:focus-visible { outline-color: #FFFFFF; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row">
+    <button class="brand" type="button" data-goto="home" aria-label="오미자회 홈으로">
+      <img src="img/logo.png" alt="" width="34" height="34">
+      <span>오미자회</span>
+    </button>
+    <nav class="tabs" role="tablist" aria-label="오미자회 홈페이지 메뉴">
+      <button class="tab" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-tab="home">홈</button>
+      <button class="tab" type="button" role="tab" id="tab-jang" aria-controls="panel-jang" aria-selected="false" tabindex="-1" data-tab="jang">장수용</button>
+      <button class="tab" type="button" role="tab" id="tab-joo" aria-controls="panel-joo" aria-selected="false" tabindex="-1" data-tab="joo">주혜원</button>
+      <button class="tab" type="button" role="tab" id="tab-mik" aria-controls="panel-mik" aria-selected="false" tabindex="-1" data-tab="mik">이미경</button>
+      <button class="tab" type="button" role="tab" id="tab-kim" aria-controls="panel-kim" aria-selected="false" tabindex="-1" data-tab="kim">김성연</button>
+      <button class="tab" type="button" role="tab" id="tab-sibok" aria-controls="panel-sibok" aria-selected="false" tabindex="-1" data-tab="sibok">이시복</button>
+      <button class="tab" type="button" role="tab" id="tab-archive" aria-controls="panel-archive" aria-selected="false" tabindex="-1" data-tab="archive">아카이브</button>
+      <button class="tab" type="button" role="tab" id="tab-guestbook" aria-controls="panel-guestbook" aria-selected="false" tabindex="-1" data-tab="guestbook">방명록</button>
+    </nav>
+  </div>
+  <div class="fivebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+
+<!-- ══════════════ 홈 ══════════════ -->
+<section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" data-panel="home">
+
+  <div class="cover">
+    <img class="cover-logo" src="img/logo.png" alt="오미자회 로고 — 다섯 가지 빛깔의 붓터치와 五 심볼" width="118" height="118">
+    <p class="cover-hanja">五味子會</p>
+    <h1 class="cover-title">오미자회</h1>
+    <p class="cover-sub">다섯 빛깔, 하나의 울림</p>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="cover-names">부산 5인 회화 모임<br>장수용 · 주혜원 · 이미경 · 김성연 · 이시복</p>
+    <p class="cover-desc">서로 다른 다섯 가지 맛이 만나 온전한 조화를 이루듯, 다섯 화가의 색채와 필치가 모여 하나의 울림을 이룹니다.</p>
+  </div>
+
+  <article class="invite" aria-labelledby="invite-title">
+    <p class="invite-kicker">제1회 오미자 정기전시회</p>
+    <h2 class="invite-title" id="invite-title">다섯 빛깔, 하나의 울림</h2>
+    <p class="invite-when">2026.12.28(월) ~ 12.31(목)</p>
+    <ul class="inv-facts">
+      <li><span class="k">시간</span><span class="v">09:00 ~ 18:00</span></li>
+      <li><span class="k">장소</span><span class="v">부산진구청 1층 백양홀</span></li>
+      <li><span class="k">관람</span><span class="v">무료 관람</span></li>
+    </ul>
+    <button class="invite-more" type="button" data-goto="archive">전시 안내 · 오시는 길 보기 →</button>
+    <div class="fivebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </article>
+
+  <section class="home-works" aria-labelledby="home-artists-title">
+    <h2 class="sec-h" id="home-artists-title">작가와 작품</h2>
+    <p class="sec-lead">다섯 작가의 대표작을 눌러, 각 작가의 작업 노트와 출품작으로 들어가 보세요.</p>
+    <div class="art-grid">
+      <button class="art-card" type="button" data-goto="jang">
+        <span class="art-mat"><img src="img/w-jang.jpg" width="844" height="1000" alt="장수용 대표작, 내 마음에 꽃이 피면" loading="lazy" decoding="async"></span>
+        <span class="art-meta">
+          <span class="art-no">01</span>
+          <span class="art-name">장수용</span>
+          <span class="art-work">내 마음에 꽃이 피면</span>
+        </span>
+      </button>
+      <button class="art-card" type="button" data-goto="joo">
+        <span class="art-mat"><img src="img/w-joo.jpg" width="843" height="994" alt="주혜원 대표작, 기억의 비행" loading="lazy" decoding="async"></span>
+        <span class="art-meta">
+          <span class="art-no">02</span>
+          <span class="art-name">주혜원</span>
+          <span class="art-work">기억의 비행</span>
+        </span>
+      </button>
+      <button class="art-card" type="button" data-goto="mik">
+        <span class="art-mat"><img src="img/w-mik.jpg" width="1000" height="699" alt="이미경 대표작, 바람이 머무는 언덕" loading="lazy" decoding="async"></span>
+        <span class="art-meta">
+          <span class="art-no">03</span>
+          <span class="art-name">이미경</span>
+          <span class="art-work">바람이 머무는 언덕</span>
+        </span>
+      </button>
+      <button class="art-card" type="button" data-goto="kim">
+        <span class="art-mat"><img src="img/w-kim.jpg" width="1000" height="760" alt="김성연 대표작, 예감" loading="lazy" decoding="async"></span>
+        <span class="art-meta">
+          <span class="art-no">04</span>
+          <span class="art-name">김성연</span>
+          <span class="art-work">예감</span>
+        </span>
+      </button>
+      <button class="art-card" type="button" data-goto="sibok">
+        <span class="art-mat"><img src="img/w-sibok.jpg" width="779" height="1000" alt="이시복 대표작, Cadenza" loading="lazy" decoding="async"></span>
+        <span class="art-meta">
+          <span class="art-no">05</span>
+          <span class="art-name">이시복</span>
+          <span class="art-work">Cadenza</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <section class="home-about" aria-labelledby="home-about-title">
+    <h2 class="sec-h" id="home-about-title">오미자회</h2>
+    <p>오미자(五味子)는 다섯 가지 맛이 나는 열매입니다. 서로 다른 다섯 가지 맛이 만나 비로소 온전한 조화를 이루듯, 장수용·주혜원·이미경·김성연·이시복 다섯 작가가 각자의 색채와 필치로 『제1회 오미자 정기전시회』의 문을 엽니다.</p>
+  </section>
+
+</section>
+
+<!-- ══════════════ 01 장수용 ══════════════ -->
+<section class="panel" id="panel-jang" role="tabpanel" aria-labelledby="tab-jang" data-panel="jang" hidden>
+
+  <div class="artist-hero">
+    <div class="artist-portrait"><img src="img/p-jang.jpg" width="400" height="554" alt="장수용 작가 작업실 프로필 사진" loading="lazy" decoding="async"></div>
+    <div>
+      <p class="artist-no">01</p>
+      <h1 class="artist-name">장수용</h1>
+      <p class="artist-en">JANG SOO-YONG</p>
+    </div>
+    <p class="artist-tag">동양과 서양의 경계에서 —<br>고향의 그리움과 나를 닮은 목마를 그리다</p>
+  </div>
+
+  <section class="note" aria-labelledby="note-jang">
+    <h2 class="sec-h" id="note-jang">작가 노트</h2>
+    <p>서양화의 깊은 물성과 동양화의 여백·정서 사이 어딘가에 머무는 고유한 울림을 탐구합니다. 지나온 시간과 고향을 향한 그리움을 거친 돌의 질감에 새기고, 그 틈에 피어난 분홍빛 꽃과 화폭 속 작은 목마에 작가 자신을 투영해 상처와 시련 속에서도 다시 피어나는 생명과 희망을 담아냅니다.</p>
+  </section>
+
+  <section class="feature" aria-labelledby="feat-jang">
+    <h2 class="sec-h" id="feat-jang">대표작</h2>
+    <button class="plate-btn" type="button" data-lightbox data-img="img/w-jang.jpg" data-alt="장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm" data-title="내 마음에 꽃이 피면" data-meta="장수용 · 2026 · Mixed media on canvas · 53×46cm">
+      <span class="plate-mat"><img src="img/w-jang.jpg" width="844" height="1000" alt="장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃" loading="lazy" decoding="async"></span>
+      <span class="cap-label">
+        <span class="cap-top"><span>장수용</span><span>2026</span></span>
+        <span class="cap-rule" aria-hidden="true"></span>
+        <span class="cap-title">내 마음에 꽃이 피면</span>
+        <span class="cap-meta">Mixed media on canvas · 53×46cm</span>
+      </span>
+    </button>
+    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+  </section>
+
+  <section class="works" aria-labelledby="works-jang">
+    <h2 class="sec-h" id="works-jang">이번 전시 출품작 <span class="count">9점</span></h2>
+    <ol class="label-list">
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">내 마음에 꽃이 피면 <span class="tag">대표작</span></p>
+        <p class="cap-meta">Mixed media on canvas · 53×46cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">고향으로</p>
+        <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">마중</p>
+        <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">가을을 거닐다</p>
+        <p class="cap-meta">Mixed media on canvas · 53×46cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">꽃바람 부는 날</p>
+        <p class="cap-meta">Mixed media on canvas · 46×33cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">달 머물다</p>
+        <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">별꽃을 담다</p>
+        <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">소풍</p>
+        <p class="cap-meta">Mixed media on canvas · 65×53cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>장수용</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">아름다운 강산-소풍</p>
+        <p class="cap-meta">Mixed media on canvas · 130×97cm</p>
+      </li>
+    </ol>
+    <p class="works-note">대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
+  </section>
+
+
+</section>
+
+<!-- ══════════════ 02 주혜원 ══════════════ -->
+<section class="panel" id="panel-joo" role="tabpanel" aria-labelledby="tab-joo" data-panel="joo" hidden>
+
+  <div class="artist-hero">
+    <div class="artist-portrait"><img src="img/p-joo.jpg" width="400" height="554" alt="주혜원 작가 작업실 프로필 사진" loading="lazy" decoding="async"></div>
+    <div>
+      <p class="artist-no">02</p>
+      <h1 class="artist-name">주혜원</h1>
+      <p class="artist-en">JOO HYE-WON</p>
+    </div>
+    <p class="artist-tag">소녀와 자연이 머무는 기억의 정원 —<br>순수한 바람과 다정한 온기를 그리다</p>
+  </div>
+
+  <section class="note" aria-labelledby="note-joo">
+    <h2 class="sec-h" id="note-joo">작가 노트</h2>
+    <p>화폭 속 소녀는 어른이 되어가는 시간 속에서도 잃지 않고 간직해 온 순수한 내면의 초상입니다. 나무와 들꽃, 맑은 자연 풍경 속에 소녀의 시선을 가만히 놓아두며, 분주한 일상에서 잠시 멈추어 서서 우리가 품고 있던 순수한 바람과 다정한 기억의 온기를 건네고자 합니다.</p>
+  </section>
+
+  <section class="feature" aria-labelledby="feat-joo">
+    <h2 class="sec-h" id="feat-joo">대표작</h2>
+    <button class="plate-btn" type="button" data-lightbox data-img="img/w-joo.jpg" data-alt="주혜원, 기억의 비행 — 유화, 45.5×37.9cm" data-title="기억의 비행" data-meta="주혜원 · 2026 · Oil on canvas · 45.5×37.9cm">
+      <span class="plate-mat"><img src="img/w-joo.jpg" width="843" height="994" alt="주혜원, 기억의 비행 — 하늘을 나는 비행기와 파란 원피스의 소녀" loading="lazy" decoding="async"></span>
+      <span class="cap-label">
+        <span class="cap-top"><span>주혜원</span><span>2026</span></span>
+        <span class="cap-rule" aria-hidden="true"></span>
+        <span class="cap-title">기억의 비행</span>
+        <span class="cap-meta">Oil on canvas · 45.5×37.9cm</span>
+      </span>
+    </button>
+    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+  </section>
+
+  <section class="works" aria-labelledby="works-joo">
+    <h2 class="sec-h" id="works-joo">이번 전시 출품작 <span class="count">8점</span></h2>
+    <ol class="label-list">
+      <li class="label">
+        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">기억의 비행 <span class="tag">대표작</span></p>
+        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">다정한 조우</p>
+        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">구름 사이의 호흡</p>
+        <p class="cap-meta">Oil on canvas · 53×45.5cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">앙상블</p>
+        <p class="cap-meta">Oil on canvas · 116.8×91cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">꿈의 동행</p>
+        <p class="cap-meta">Oil on canvas · 72.7×60.6cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">꿈을 건너는 아이</p>
+        <p class="cap-meta">Oil on canvas · 65.1×53cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">바람의 예감</p>
+        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">오후의 서막</p>
+        <p class="cap-meta">Oil on canvas · 53.0×45.5cm</p>
+      </li>
+    </ol>
+    <p class="works-note">대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
+  </section>
+
+
+</section>
+
+<!-- ══════════════ 03 이미경 ══════════════ -->
+<section class="panel" id="panel-mik" role="tabpanel" aria-labelledby="tab-mik" data-panel="mik" hidden>
+
+  <div class="artist-hero">
+    <div class="artist-portrait"><img src="img/p-mik.jpg" width="400" height="554" alt="이미경 작가 작업실 프로필 사진" loading="lazy" decoding="async"></div>
+    <div>
+      <p class="artist-no">03</p>
+      <h1 class="artist-name">이미경</h1>
+      <p class="artist-en">LEE MI-KYUNG</p>
+    </div>
+    <p class="artist-tag">들판과 바람결이 건네는 고요한 휴식 —<br>소녀와 자연이 머무는 쉼표를 그리다</p>
+  </div>
+
+  <section class="note" aria-labelledby="note-mik">
+    <h2 class="sec-h" id="note-mik">작가 노트</h2>
+    <p>은빛 들판과 나무, 바람결이 스치는 자연 풍경 속에서 삶에 지친 마음을 다독이는 휴식의 순간을 그립니다. 겹겹이 쌓인 아크릴의 질감과 들꽃 사이를 거니는 소녀의 시선을 따라가다 보면, 바쁜 일상을 잠시 내려놓고 숨을 고를 수 있는 고요한 쉼표와 마주하게 됩니다.</p>
+  </section>
+
+  <section class="feature" aria-labelledby="feat-mik">
+    <h2 class="sec-h" id="feat-mik">대표작</h2>
+    <button class="plate-btn" type="button" data-lightbox data-img="img/w-mik.jpg" data-alt="이미경, 바람이 머무는 언덕 — 아크릴, 116.8×80.3cm" data-title="바람이 머무는 언덕" data-meta="이미경 · 2026 · Acrylic on canvas · 116.8×80.3cm">
+      <span class="plate-mat"><img src="img/w-mik.jpg" width="1000" height="699" alt="이미경, 바람이 머무는 언덕 — 은빛 들판과 두 그루 나무" loading="lazy" decoding="async"></span>
+      <span class="cap-label">
+        <span class="cap-top"><span>이미경</span><span>2026</span></span>
+        <span class="cap-rule" aria-hidden="true"></span>
+        <span class="cap-title">바람이 머무는 언덕</span>
+        <span class="cap-meta">Acrylic on canvas · 116.8×80.3cm</span>
+      </span>
+    </button>
+    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+  </section>
+
+  <section class="works" aria-labelledby="works-mik">
+    <h2 class="sec-h" id="works-mik">이번 전시 출품작 <span class="count">9점</span></h2>
+    <ol class="label-list">
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">바람의 숨결 I</p>
+        <p class="cap-meta">Acrylic on canvas · 53×45.5cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">침묵을 깨우는 노란 빛</p>
+        <p class="cap-meta">Acrylic on canvas · 90.9×72.7cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">바람이 머무는 언덕 <span class="tag">대표작</span></p>
+        <p class="cap-meta">Acrylic on canvas · 116.8×80.3cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">고요한 들판의 찬란함</p>
+        <p class="cap-meta">Acrylic on canvas · 90.9×65.1cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">푸른 찬가</p>
+        <p class="cap-meta">Acrylic on canvas · 53×45.5cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">하얀 꽃의 노래</p>
+        <p class="cap-meta">Acrylic on canvas · 45.5×33.4cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">찬란하게 피어나는 순간</p>
+        <p class="cap-meta">Acrylic on canvas · 45.5×37.9cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">분홍빛의 오후</p>
+        <p class="cap-meta">Acrylic on canvas · 53.0×45.5cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이미경</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">동화가 머무는 오후</p>
+        <p class="cap-meta">Acrylic on canvas · 130.3×97.0cm</p>
+      </li>
+    </ol>
+    <p class="works-note">대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
+  </section>
+
+
+</section>
+
+<!-- ══════════════ 04 김성연 ══════════════ -->
+<section class="panel" id="panel-kim" role="tabpanel" aria-labelledby="tab-kim" data-panel="kim" hidden>
+
+  <div class="artist-hero">
+    <div class="artist-portrait"><img src="img/p-kim.jpg" width="400" height="554" alt="김성연 작가 작업실 프로필 사진" loading="lazy" decoding="async"></div>
+    <div>
+      <p class="artist-no">04</p>
+      <h1 class="artist-name">김성연</h1>
+      <p class="artist-en">KIM SUNG YOUN</p>
+    </div>
+    <p class="artist-tag">구상과 추상이 공존하는 세계 —<br>새로운 세계를 향한 꿈과 자유를 그리다</p>
+  </div>
+
+  <section class="note" aria-labelledby="note-kim">
+    <h2 class="sec-h" id="note-kim">작가 노트</h2>
+    <p>내면의 꿈과 자유로운 상상력이 다채로운 색채와 역동적인 붓터치로 펼쳐집니다. 구상과 추상이 어우러진 화면 속에 미래를 향한 설렘과 꿈의 실현이 주는 환희, 성장의 에너지를 담았습니다.</p>
+  </section>
+
+  <section class="feature" aria-labelledby="feat-kim">
+    <h2 class="sec-h" id="feat-kim">대표작</h2>
+    <button class="plate-btn" type="button" data-lightbox data-img="img/w-kim.jpg" data-alt="김성연, 예감 — 유화, 116.7×91cm" data-title="예감" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
+      <span class="plate-mat"><img src="img/w-kim.jpg" width="1000" height="760" alt="김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상" loading="lazy" decoding="async"></span>
+      <span class="cap-label">
+        <span class="cap-top"><span>김성연</span><span>2026</span></span>
+        <span class="cap-rule" aria-hidden="true"></span>
+        <span class="cap-title">예감</span>
+        <span class="cap-meta">Oil on canvas · 116.7×91cm</span>
+      </span>
+    </button>
+    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+  </section>
+
+  <section class="works" aria-labelledby="works-kim">
+    <h2 class="sec-h" id="works-kim">이번 전시 출품작 <span class="count">9점</span></h2>
+    <ol class="label-list">
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">예감 <span class="tag">대표작</span></p>
+        <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">꿈 짓는 소녀</p>
+        <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">REMEMBER</p>
+        <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">Space of Dream</p>
+        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">기다림 1</p>
+        <p class="cap-meta">Oil on canvas · 90.9×72.7cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">기다림 2</p>
+        <p class="cap-meta">Oil on canvas · 72.7×60.6cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">설레임</p>
+        <p class="cap-meta">Oil on canvas · 45.5×45.5cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">Space of Dream I</p>
+        <p class="cap-meta">Oil on canvas · 90.9×72.7cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>김성연</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">Space of Dream II</p>
+        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+      </li>
+    </ol>
+    <p class="works-note">대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
+  </section>
+
+
+</section>
+
+<!-- ══════════════ 05 이시복 ══════════════ -->
+<section class="panel" id="panel-sibok" role="tabpanel" aria-labelledby="tab-sibok" data-panel="sibok" hidden>
+
+  <div class="artist-hero">
+    <div class="artist-portrait"><img src="img/p-sibok.jpg" width="400" height="554" alt="이시복 작가 작업실 프로필 사진" loading="lazy" decoding="async"></div>
+    <div>
+      <p class="artist-no">05</p>
+      <h1 class="artist-name">이시복</h1>
+      <p class="artist-en">LEE SI-BOK</p>
+    </div>
+    <p class="artist-tag">소리가 형상이 되는 순간 —<br>선율과 리듬을 화폭에 새기다</p>
+  </div>
+
+  <section class="note" aria-labelledby="note-sibok">
+    <h2 class="sec-h" id="note-sibok">작가 노트</h2>
+    <p>보이지 않는 음악의 선율과 리듬, 그리고 연주자의 깊은 호흡을 시각적 형상으로 옮기는 작업에 집중해 왔습니다. 모든 반주가 멈추고 독주자만 남는 순간처럼, 거친 질감과 빛의 대비를 통해 소리가 남기는 깊은 울림과 몰입의 시간을 화폭에 담아내고자 했습니다.</p>
+  </section>
+
+  <section class="feature" aria-labelledby="feat-sibok">
+    <h2 class="sec-h" id="feat-sibok">대표작</h2>
+    <button class="plate-btn" type="button" data-lightbox data-img="img/w-sibok.jpg" data-alt="이시복, Cadenza — 아크릴, 72.7×60.6cm" data-title="Cadenza" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
+      <span class="plate-mat"><img src="img/w-sibok.jpg" width="779" height="1000" alt="이시복, Cadenza — 어둠 속에서 첼로를 켜는 연주자" loading="lazy" decoding="async"></span>
+      <span class="cap-label">
+        <span class="cap-top"><span>이시복</span><span>2026</span></span>
+        <span class="cap-rule" aria-hidden="true"></span>
+        <span class="cap-title">Cadenza</span>
+        <span class="cap-meta">Acrylic on canvas · 72.7×60.6cm</span>
+      </span>
+    </button>
+    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+  </section>
+
+  <section class="works" aria-labelledby="works-sibok">
+    <h2 class="sec-h" id="works-sibok">이번 전시 출품작 <span class="count">6점</span></h2>
+    <ol class="label-list">
+      <li class="label">
+        <div class="cap-top"><span>이시복</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">Maestro</p>
+        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이시복</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">빛의 건반 위로</p>
+        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이시복</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">현의 뮤즈</p>
+        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이시복</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">Cadenza <span class="tag">대표작</span></p>
+        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이시복</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">밤의 아다지오</p>
+        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+      </li>
+      <li class="label">
+        <div class="cap-top"><span>이시복</span><span>2026</span></div>
+        <div class="cap-rule" aria-hidden="true"></div>
+        <p class="cap-title">미드나잇 세션</p>
+        <p class="cap-meta">Oil on canvas · 90.9×60.6cm</p>
+      </li>
+    </ol>
+    <p class="works-note">대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
+  </section>
+
+
+</section>
+
+<!-- ══════════════ 전시 아카이브 ══════════════ -->
+<section class="panel" id="panel-archive" role="tabpanel" aria-labelledby="tab-archive" data-panel="archive" hidden>
+
+  <header class="panel-head">
+    <h1 class="panel-title">전시 아카이브</h1>
+    <p class="panel-sub">제1회 오미자 정기전시회 · 2026.12.28(월) ~ 12.31(목) · 부산진구청 1층 백양홀</p>
+  </header>
+
+  <section class="arch-sec" aria-labelledby="arch-info">
+    <h2 class="sec-h" id="arch-info">전시 개요</h2>
+    <dl class="facts">
+      <div><dt>전시명</dt><dd>제1회 오미자 정기전시회 — 다섯 빛깔, 하나의 울림</dd></div>
+      <div><dt>기간</dt><dd>2026년 12월 28일(월) ~ 12월 31일(목), 4일간</dd></div>
+      <div><dt>시간</dt><dd>09:00 ~ 18:00</dd></div>
+      <div><dt>장소</dt><dd>부산진구청 1층 백양홀 (부산광역시 부산진구 시민공원로 30)</dd></div>
+      <div><dt>관람료</dt><dd>무료</dd></div>
+      <div><dt>주최</dt><dd>오미자회 (五味子會)</dd></div>
+      <div><dt>참여 작가</dt><dd>장수용 · 주혜원 · 이미경 · 김성연 · 이시복</dd></div>
+      <div><dt>문의</dt><dd>이시복 · <span class="masked">010-••••-••••</span> <span class="mask-note">(전시 문의 비공개)</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="arch-sec" aria-labelledby="arch-state">
+    <h2 class="sec-h" id="arch-state">기획의 글</h2>
+    <div class="quote">
+      <h3 class="quote-h">오미자(五味子), 다섯 작가의 첫 번째 만남</h3>
+      <p>서로 다른 다섯 가지 맛이 만나 비로소 온전한 조화를 이루듯, 장수용·주혜원·이미경·김성연·이시복 다섯 작가가 각자의 색채와 필치로 『제1회 오미자 정기전시회』의 문을 엽니다.</p>
+      <p>다섯 개의 개성이 교차하며 만들어내는 회화적 울림 속에서, 한 해의 끝자락을 채우는 고요한 예술의 시간을 만나보시기 바랍니다.</p>
+    </div>
+  </section>
+
+  <section class="arch-sec" aria-labelledby="arch-materials">
+    <h2 class="sec-h" id="arch-materials">전시 자료 미리보기</h2>
+    <p class="sec-lead">제1회 정기전을 위해 준비한 리플렛, 작가별 컨셉보드, 전시장 배치 자료입니다. 눌러서 크게 볼 수 있습니다.</p>
+    <div class="arch-grid">
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-leaflet-front.jpg" data-alt="제1회 오미자 정기전시회 리플렛 바깥면 — 기획의 글과 전시 관람 안내" data-title="리플렛 · 바깥면" data-meta="기획의 글 · 전시 관람 안내 · 오시는 길" data-desc="2단 접지, 반누보 화이트 250g. 오미자(五味子) 다섯 작가의 첫 만남을 여는 기획의 글과 전시 안내를 담았습니다.">
+        <span class="arch-mat"><img src="img/a-leaflet-front.jpg" width="1000" height="711" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>리플렛 · 바깥면</b><span>기획의 글 · 전시 관람 안내 · 오시는 길</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-leaflet-back.jpg" data-alt="제1회 오미자 정기전시회 리플렛 안쪽면 — 다섯 작가의 대표작과 작가 노트" data-title="리플렛 · 안쪽면" data-meta="다섯 작가의 대표작과 작가 노트" data-desc="장수용·주혜원·이미경·김성연·이시복 다섯 작가의 대표작과 짧은 작가 노트, 관람객의 여운을 남기는 방명록(VISITOR NOTE) 자리를 담았습니다.">
+        <span class="arch-mat"><img src="img/a-leaflet-back.jpg" width="1000" height="711" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>리플렛 · 안쪽면</b><span>다섯 작가의 대표작과 작가 노트</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-jang.jpg" data-alt="장수용 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 장수용" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
+        <span class="arch-mat"><img src="img/a-board-jang.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>작가 컨셉보드 · 장수용</b><span>프로필 · 대표작 · 작업 노트</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-joo.jpg" data-alt="주혜원 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 주혜원" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
+        <span class="arch-mat"><img src="img/a-board-joo.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>작가 컨셉보드 · 주혜원</b><span>프로필 · 대표작 · 작업 노트</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-mik.jpg" data-alt="이미경 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 이미경" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
+        <span class="arch-mat"><img src="img/a-board-mik.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>작가 컨셉보드 · 이미경</b><span>프로필 · 대표작 · 작업 노트</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-kim.jpg" data-alt="김성연 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 김성연" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
+        <span class="arch-mat"><img src="img/a-board-kim.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>작가 컨셉보드 · 김성연</b><span>프로필 · 대표작 · 작업 노트</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-board-sibok.jpg" data-alt="이시복 작가 컨셉보드 — 프로필, 대표작, 작업 노트" data-title="작가 컨셉보드 · 이시복" data-meta="A4 · 프로필, 대표작, 작업 노트" data-desc="작가의 작업실 프로필 사진과 대표작, 작업 세계를 담은 전시장 게시용 컨셉보드입니다.">
+        <span class="arch-mat"><img src="img/a-board-sibok.jpg" width="600" height="849" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>작가 컨셉보드 · 이시복</b><span>프로필 · 대표작 · 작업 노트</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-plan.jpg" data-alt="부산진구청 1층 백양홀 전시 배치 평면도" data-title="백양홀 전시 배치 평면도" data-meta="16.0m × 10.5m · 다섯 작가 구역과 관람 동선" data-desc="부산진구청 1층 백양홀(공식 면적 168㎡)의 다섯 작가 구역과 시계방향 관람 동선을 정리한 배치 평면도(추정안)입니다.">
+        <span class="arch-mat"><img src="img/a-plan.jpg" width="1100" height="770" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>백양홀 전시 배치 평면도</b><span>16.0m × 10.5m · 구역과 관람 동선</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-3d.jpg" data-alt="백양홀 전시장 3D 조감도" data-title="전시장 3D 조감도" data-meta="벽면별 작품 배치와 관람 동선 미리보기" data-desc="전시장을 3D로 구성해 다섯 작가의 작품이 놓일 벽면과 관객 동선을 미리 확인한 조감도입니다.">
+        <span class="arch-mat"><img src="img/a-3d.jpg" width="900" height="1080" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>전시장 3D 조감도</b><span>벽면별 작품 배치와 동선 미리보기</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-guestbook.jpg" data-alt="제1회 오미자 정기전시회 전시장 방명록 표지" data-title="전시장 방명록" data-meta="A4 가로 · 표지 1쪽 + 내지 30쪽" data-desc="전시장에 비치한 방명록 표지입니다. 다섯 작가의 작품 속 여운을 관람객이 직접 적어 남길 수 있도록 준비했습니다.">
+        <span class="arch-mat"><img src="img/a-guestbook.jpg" width="900" height="635" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>전시장 방명록</b><span>A4 가로 · 표지 1쪽 + 내지 30쪽</span></span>
+      </button>
+
+      <button class="arch-tile" type="button" data-lightbox data-img="img/a-invite.jpg" data-alt="제1회 오미자 정기전시회 모바일 초대장 — 연말 에디션" data-title="모바일 초대장" data-meta="2026 연말 에디션" data-desc="다섯 작가의 대표작을 퍼즐처럼 모은 연말 에디션 모바일 초대장입니다.">
+        <span class="arch-mat"><img src="img/a-invite.jpg" width="600" height="897" alt="" loading="lazy" decoding="async"></span>
+        <span class="arch-cap"><b>모바일 초대장</b><span>2026 연말 에디션</span></span>
+      </button>
+
+    </div>
+  </section>
+
+  <section class="arch-sec" aria-labelledby="arch-way">
+    <h2 class="sec-h" id="arch-way">오시는 길</h2>
+    <div class="way">
+      <p class="way-place">부산진구청 1층 백양홀</p>
+      <p class="way-addr">부산광역시 부산진구 시민공원로 30</p>
+      <h3 class="way-h">대중교통</h3>
+      <ul>
+        <li>도시철도 1·2호선 서면역 인근</li>
+        <li>시내버스 ‘부산진구청’ 정류장 하차</li>
+      </ul>
+      <h3 class="way-h">주차 안내</h3>
+      <ul>
+        <li>부산진구청 부설주차장 · 부산광역시 부산진구 시민공원로 30</li>
+        <li>361면 · 최초 10분 무료, 이후 10분당 300원 · 1일 최대 8,000원</li>
+        <li>전시장 백양홀은 부산진구청 1층에 있습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+</section>
+
+<!-- ══════════════ 방명록 ══════════════ -->
+<section class="panel" id="panel-guestbook" role="tabpanel" aria-labelledby="tab-guestbook" data-panel="guestbook" hidden>
+
+  <header class="gb-head">
+    <img class="gb-logo" src="img/logo.png" alt="" width="54" height="54" loading="lazy" decoding="async">
+    <p class="gb-host">오미자회 · 五味子會</p>
+    <h1 class="gb-title">방명록</h1>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="gb-sub">제1회 오미자 정기전시회<br>다섯 빛깔, 하나의 울림</p>
+    <p class="gb-lead">다섯 작가의 작품 속에서 마주한 여운을 한 줄로 남겨 주세요.</p>
+  </header>
+
+  <form class="gb-form" id="gb-form" novalidate>
+    <label class="gb-label" for="gb-name">이름</label>
+    <input class="gb-input" id="gb-name" name="name" type="text" maxlength="24" placeholder="이름 또는 별명" autocomplete="off" required>
+    <label class="gb-label" for="gb-note" style="margin-top:12px">한 줄 감상</label>
+    <textarea class="gb-input gb-textarea" id="gb-note" name="note" maxlength="140" rows="2" placeholder="작품에서 받은 여운을 한 줄로 적어 주세요" required></textarea>
+    <div class="gb-row">
+      <span class="gb-count" id="gb-count" aria-hidden="true">0 / 140</span>
+      <button class="gb-submit" type="submit">방명록 남기기</button>
+    </div>
+    <p class="gb-msg" id="gb-msg" role="status" aria-live="polite"></p>
+    <p class="gb-hint">방명록에 남긴 글은 현재 브라우저(기기)에만 저장되어, 다른 기기나 다른 방문자에게는 보이지 않습니다.</p>
+  </form>
+
+  <section class="gb-entries" aria-labelledby="gb-list-h">
+    <h2 class="sec-h" id="gb-list-h">남겨 주신 글 <span class="count" id="gb-total">0</span></h2>
+    <ol class="gb-list" id="gb-list"></ol>
+    <p class="gb-empty" id="gb-empty">아직 남겨진 글이 없습니다. 첫 번째 여운을 남겨 주세요.</p>
+  </section>
+
+</section>
+
+<footer class="foot">
+  <div class="fivebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="foot-name">오미자회 · 五味子會</p>
+  <p>제1회 오미자 정기전시회 · 2026.12.28(월) ~ 12.31(목)</p>
+  <p>부산진구청 1층 백양홀 · 09:00 ~ 18:00 · 무료 관람</p>
+</footer>
+
+</main>
+
+<!-- 라이트박스 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+  <button class="lb-close" id="lb-close" type="button" aria-label="닫기">✕</button>
+  <div class="lb-inner" id="lb-inner">
+    <img class="lb-img" id="lb-img" src="" alt="">
+    <div class="lb-cap">
+      <p class="lb-title" id="lb-title"></p>
+      <p class="lb-meta" id="lb-meta"></p>
+      <p class="lb-desc" id="lb-desc" hidden></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── 탭 ── */
+  var TABS = ['home', 'jang', 'joo', 'mik', 'kim', 'sibok', 'archive', 'guestbook'];
+  var TAB_KEY = 'omija:tab';
+  var tabBtns = {};
+  var tabOrder = [];
+  var currentTab = 'home';
+
+  document.querySelectorAll('.tab').forEach(function (btn) {
+    tabBtns[btn.dataset.tab] = btn;
+    tabOrder.push(btn);
+    btn.addEventListener('click', function () { showTab(btn.dataset.tab); });
+    btn.addEventListener('keydown', function (e) {
+      var i = tabOrder.indexOf(btn);
+      var n = -1;
+      if (e.key === 'ArrowRight') n = (i + 1) % tabOrder.length;
+      else if (e.key === 'ArrowLeft') n = (i - 1 + tabOrder.length) % tabOrder.length;
+      else if (e.key === 'Home') n = 0;
+      else if (e.key === 'End') n = tabOrder.length - 1;
+      if (n >= 0) {
+        e.preventDefault();
+        tabOrder[n].focus();
+        showTab(tabOrder[n].dataset.tab);
+      }
+    });
+  });
+
+  function showTab(name, noScroll) {
+    if (TABS.indexOf(name) < 0) name = 'home';
+    TABS.forEach(function (t) {
+      var panel = document.getElementById('panel-' + t);
+      var btn = tabBtns[t];
+      var on = (t === name);
+      if (panel) panel.hidden = !on;
+      if (btn) {
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.tabIndex = on ? 0 : -1;
+      }
+    });
+    currentTab = name;
+    try { sessionStorage.setItem(TAB_KEY, name); } catch (e) {}
+    if (!noScroll) {
+      window.scrollTo(0, 0);
+      var active = tabBtns[name];
+      if (active && active.scrollIntoView) {
+        try { active.scrollIntoView({ inline: 'center', block: 'nearest' }); } catch (e2) {}
+      }
+    }
+  }
+
+  /* 홈 카드 · 브랜드 · 아카이브 안내 버튼 */
+  document.addEventListener('click', function (e) {
+    var go = e.target.closest ? e.target.closest('[data-goto]') : null;
+    if (go) { showTab(go.dataset.goto); }
+  });
+
+  /* 시작 탭 결정 (해시 → 세션 기억 → 홈) */
+  var initial = 'home';
+  try {
+    var h = (location.hash || '').replace('#', '');
+    if (TABS.indexOf(h) >= 0) initial = h;
+    else {
+      var saved = sessionStorage.getItem(TAB_KEY);
+      if (saved && TABS.indexOf(saved) >= 0) initial = saved;
+    }
+  } catch (e) {}
+  showTab(initial, true);
+
+  /* ── 라이트박스 ── */
+  var lb = document.getElementById('lightbox');
+  var lbInner = document.getElementById('lb-inner');
+  var lbImg = document.getElementById('lb-img');
+  var lbTitle = document.getElementById('lb-title');
+  var lbMeta = document.getElementById('lb-meta');
+  var lbDesc = document.getElementById('lb-desc');
+  var lbClose = document.getElementById('lb-close');
+  var lastFocus = null;
+
+  function openLightbox(btn) {
+    var d = btn.dataset;
+    lbImg.src = d.img || '';
+    lbImg.alt = d.alt || '';
+    lbTitle.textContent = d.title || '';
+    lbMeta.textContent = d.meta || '';
+    if (d.desc) { lbDesc.textContent = d.desc; lbDesc.hidden = false; }
+    else { lbDesc.textContent = ''; lbDesc.hidden = true; }
+    lastFocus = btn;
+    lb.hidden = false;
+    document.documentElement.classList.add('lb-open');
+    lb.scrollTop = 0;
+    lbClose.focus();
+  }
+
+  function closeLightbox() {
+    lb.hidden = true;
+    lbImg.src = '';
+    document.documentElement.classList.remove('lb-open');
+    if (lastFocus && lastFocus.focus) { lastFocus.focus(); }
+    lastFocus = null;
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var t = e.target.closest('[data-lightbox]');
+    if (t && !lb.contains(t)) { openLightbox(t); }
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target === lbInner) closeLightbox();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lb.hidden) closeLightbox();
+  });
+
+  /* ── 방명록 ── */
+  var GB_PREFIX = 'guestbook:';
+  var GB_LIMIT = 140;
+  var form = document.getElementById('gb-form');
+  var nameEl = document.getElementById('gb-name');
+  var noteEl = document.getElementById('gb-note');
+  var countEl = document.getElementById('gb-count');
+  var msgEl = document.getElementById('gb-msg');
+  var listEl = document.getElementById('gb-list');
+  var emptyEl = document.getElementById('gb-empty');
+  var totalEl = document.getElementById('gb-total');
+
+  function setMsg(text, ok) {
+    msgEl.textContent = text || '';
+    msgEl.className = 'gb-msg' + (ok ? ' ok' : '');
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtTime(ts) {
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '.' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function readEntries() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(GB_PREFIX) !== 0) continue;
+        var raw = localStorage.getItem(k);
+        var o = null;
+        try { o = JSON.parse(raw); } catch (e) { o = null; }
+        if (o && typeof o === 'object') {
+          out.push({
+            key: k,
+            name: String(o.name == null ? '' : o.name),
+            note: String(o.note == null ? '' : o.note),
+            at: Number(o.at) || 0
+          });
+        }
+      }
+    } catch (e) {}
+    out.sort(function (a, b) { return b.at - a.at; });
+    return out;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function removeEntry(key) {
+    try { localStorage.removeItem(key); } catch (e) {}
+    renderEntries();
+  }
+
+  function buildItem(entry) {
+    var li = el('li', 'gb-item');
+    var top = el('div', 'gb-item-top');
+    top.appendChild(el('span', 'gb-item-name', entry.name));
+    top.appendChild(el('span', 'gb-item-date', fmtTime(entry.at)));
+    li.appendChild(top);
+    li.appendChild(el('p', 'gb-item-note', entry.note));
+
+    var wrap = el('div', 'gb-delwrap');
+    var del = el('button', 'gb-del', '지우기');
+    del.type = 'button';
+    var confirmBtn = el('button', 'gb-confirm', '정말 지우기');
+    confirmBtn.type = 'button';
+    confirmBtn.hidden = true;
+    var cancelBtn = el('button', 'gb-cancel', '취소');
+    cancelBtn.type = 'button';
+    cancelBtn.hidden = true;
+
+    del.addEventListener('click', function () {
+      del.hidden = true;
+      confirmBtn.hidden = false;
+      cancelBtn.hidden = false;
+      confirmBtn.focus();
+    });
+    cancelBtn.addEventListener('click', function () {
+      confirmBtn.hidden = true;
+      cancelBtn.hidden = true;
+      del.hidden = false;
+      del.focus();
+    });
+    confirmBtn.addEventListener('click', function () {
+      removeEntry(entry.key);
+    });
+
+    wrap.appendChild(del);
+    wrap.appendChild(confirmBtn);
+    wrap.appendChild(cancelBtn);
+    li.appendChild(wrap);
+    return li;
+  }
+
+  function renderEntries() {
+    var entries = readEntries();
+    while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+    entries.forEach(function (entry) { listEl.appendChild(buildItem(entry)); });
+    totalEl.textContent = String(entries.length);
+    emptyEl.hidden = entries.length > 0;
+  }
+
+  function updateCount() {
+    var len = noteEl.value.length;
+    countEl.textContent = len + ' / ' + GB_LIMIT;
+  }
+
+  noteEl.addEventListener('input', updateCount);
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = nameEl.value.replace(/\s+/g, ' ').trim();
+    var note = noteEl.value.replace(/\r\n/g, '\n').trim();
+    if (!name) { setMsg('이름을 적어 주세요.', false); nameEl.focus(); return; }
+    if (!note) { setMsg('한 줄 감상을 적어 주세요.', false); noteEl.focus(); return; }
+
+    var ts = Date.now();
+    var key = GB_PREFIX + ts + '_' + Math.random().toString(36).slice(2, 8);
+    var payload = JSON.stringify({ name: name.slice(0, 24), note: note.slice(0, GB_LIMIT), at: ts });
+    var saved = false;
+    try {
+      localStorage.setItem(key, payload);
+      saved = (localStorage.getItem(key) === payload);
+    } catch (err) { saved = false; }
+
+    if (!saved) {
+      setMsg('이 브라우저에서는 방명록이 저장되지 않아요. 브라우저 저장 공간이 막혀 있을 수 있습니다.', false);
+      return;
+    }
+
+    try { sessionStorage.setItem('omija:gb-name', name.slice(0, 24)); } catch (e2) {}
+    nameEl.value = name.slice(0, 24);
+    noteEl.value = '';
+    updateCount();
+    renderEntries();
+    setMsg('방명록에 남겼습니다. 고마워요.', true);
+  });
+
+  window.addEventListener('storage', function (e) {
+    if (!e.key || e.key.indexOf(GB_PREFIX) === 0) renderEntries();
+  });
+
+  try {
+    var savedName = sessionStorage.getItem('omija:gb-name');
+    if (savedName) nameEl.value = savedName;
+  } catch (e) {}
+
+  renderEntries();
+  updateCount();
+})();
+</script>
+</body>
+</html>
