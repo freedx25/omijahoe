@@ -871,6 +871,49 @@ main {
 .way ul { margin-top: 5px; padding-left: 18px; list-style: disc; font-size: 15px; line-height: 1.75; color: var(--ink); }
 .way li::marker { color: var(--muted); }
 
+#exhibition-1, #press-1 { scroll-margin-top: 120px; }
+
+/* ── press panel (언론 보도 요약) ── */
+.press-head { max-width: 860px; margin: 0 auto; }
+.press-badges { display: flex; justify-content: center; }
+.press-badge {
+  display: inline-flex; align-items: center; min-height: 26px; padding: 0 12px;
+  border: 1px solid var(--accent); border-radius: 999px;
+  font-size: 12px; font-weight: 700; letter-spacing: .14em; text-indent: .14em;
+  color: var(--accent);
+}
+.press-meta { margin-top: 12px; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; font-size: 13.5px; font-weight: 600; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.press-sep { color: var(--muted); }
+.press-head .panel-title { margin-top: 10px; font-size: clamp(25px, 6vw, 36px); }
+.press-dek { margin-top: 10px; }
+.press-summary { text-align: left; }
+.press-summary p { margin-top: 0; }
+.press-summary p + p { margin-top: 10px; }
+.press-works { margin-top: 14px; display: grid; gap: 10px; list-style: none; padding: 0; }
+.press-work { padding: 15px 16px 14px; background: var(--raised); border: 1px solid var(--line); }
+.press-work-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0; }
+.press-no { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.press-artist { font-family: var(--serif); font-weight: 700; font-size: 18px; color: var(--ink); }
+.press-dash { color: var(--muted); }
+.press-work-title { font-family: var(--serif); font-weight: 600; font-size: 15.5px; color: var(--accent); }
+.press-work-desc { margin-top: 6px; font-size: 15px; line-height: 1.72; color: var(--ink); }
+.press-source { max-width: 860px; margin: 30px auto 0; padding: 20px 18px 18px; background: var(--raised); border: 1px solid var(--line); border-top: 2px solid var(--accent); text-align: center; }
+.press-source-h { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--ink); }
+.press-source-line { margin-top: 8px; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--ink2); }
+.press-note { margin-top: 6px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+.press-origin { display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 14px; padding: 8px 18px; background: var(--btn-bg); color: var(--btn-fg); border-radius: 3px; font-size: 15px; font-weight: 700; text-align: center; text-decoration: none; }
+.press-origin:active { transform: translateY(1px); opacity: .92; }
+.press-nav { max-width: 860px; margin: 14px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.press-btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 6px 12px; background: var(--raised); border: 1px solid var(--line); border-radius: 3px; color: var(--ink); font-size: 14.5px; font-weight: 600; text-align: center; text-decoration: none; }
+.press-btn:active { transform: translateY(1px); opacity: .94; }
+@media (min-width: 860px) {
+  .press-origin:hover { opacity: .9; }
+  .press-btn:hover { border-color: var(--accent); color: var(--accent); }
+}
+@media (max-width: 420px) { .press-nav { grid-template-columns: 1fr; } }
+html[lang="en"] .press-head .panel-title { letter-spacing: -.005em; }
+html[lang="en"] .press-summary p { line-height: 1.78; }
+
 /* ── guestbook panel ── */
 .gb-head { text-align: center; padding: 28px 8px 2px; }
 .gb-logo { width: 54px; height: 54px; display: inline-block; }
@@ -1048,7 +1091,7 @@ main {
   <div class="subbar" id="sub-news" data-sub="news" role="group" aria-label="소식 서브메뉴" aria-hidden="true" inert>
     <ul class="subbar-list">
       <li><a class="subitem" href="#exhibition-1" data-goto="exhibition">제1회 정기전 (2026)</a></li>
-      <li><a class="subitem" href="http://eduyonhap.com/news/view.php?no=106791" target="_blank" rel="noopener noreferrer">언론 보도 · 교육연합신문 ↗</a></li>
+      <li><a class="subitem" href="#press-1" data-goto="press">언론 보도 · 교육연합신문</a></li>
     </ul>
   </div>
   <div class="fivebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -1160,12 +1203,12 @@ main {
         <span class="news-more">전시 소식 보기 →</span>
       </a>
 
-      <a class="news-card news-card-press" href="http://eduyonhap.com/news/view.php?no=106791" target="_blank" rel="noopener noreferrer">
+      <a class="news-card news-card-press" href="#press-1" data-goto="press">
         <span class="news-top"><span class="news-kicker">언론 보도</span><span class="news-date" data-en="Dec 28, 2026">2026.12.28</span></span>
         <span class="news-title">[언론 보도] 다섯 빛깔이 만나 하나의 울림으로…</span>
         <span class="news-sub">교육연합신문 · 제1회 오미자 정기전시회 개최 기사</span>
         <span class="news-facts">장수용·주혜원·이미경·김성연·이시복 다섯 작가의 첫 정기전과 작품 세계를 소개한 기사입니다.</span>
-        <span class="news-more">기사 원문 보기 ↗</span>
+        <span class="news-more">요약 보기 →</span>
       </a>
     </div>
   </section>
@@ -1751,6 +1794,72 @@ main {
 </article>
 </section>
 
+<!-- ══════════════ 언론 보도 (교육연합신문) ══════════════ -->
+<section class="panel" id="panel-press" data-panel="press" hidden aria-label="소식 · 언론 보도">
+<article class="exhibition press" id="press-1">
+
+  <header class="panel-head press-head">
+    <p class="press-badges"><span class="press-badge">언론 보도</span></p>
+    <p class="press-meta"><span class="press-date" data-en="Dec 28, 2026">2026.12.28</span><span class="press-sep" aria-hidden="true">·</span><span>교육연합신문 · 이정현 기자</span></p>
+    <h1 class="panel-title">다섯 빛깔이 만나 하나의 울림으로… 제1회 오미자 정기전시회 개최</h1>
+    <p class="panel-sub press-dek">제1회 오미자 정기전시회 ‘다섯 빛깔, 하나의 울림’ 보도 요약</p>
+  </header>
+
+  <section class="arch-sec" aria-labelledby="press-summary-h">
+    <h2 class="sec-h" id="press-summary-h">기사 핵심 요약</h2>
+    <div class="statement press-summary">
+      <p>오미자회(五味子會)의 제1회 정기전시회 ‘다섯 빛깔, 하나의 울림’이 2026년 12월 28일(월) 부산진구청 1층 백양홀에서 개막해 31일(목)까지 무료로 열리며, 다섯 작가가 각기 다른 개성과 시선으로 한 공간에서 조화를 이뤘다고 소개했습니다.</p>
+    </div>
+  </section>
+
+  <section class="arch-sec" aria-labelledby="press-works-h">
+    <h2 class="sec-h" id="press-works-h">다섯 작가 대표작 하이라이트</h2>
+    <ul class="press-works">
+      <li class="press-work">
+        <p class="press-work-head"><span class="press-no">01</span><span class="press-artist">장수용</span><span class="press-dash" aria-hidden="true">—</span><span class="press-work-title">내 마음에 꽃이 피면</span></p>
+        <p class="press-work-desc">거친 돌의 질감 위에 핀 분홍빛 꽃으로 시련 속에서도 다시 피어나는 생명력과 희망을 표현했습니다.</p>
+      </li>
+      <li class="press-work">
+        <p class="press-work-head"><span class="press-no">02</span><span class="press-artist">주혜원</span><span class="press-dash" aria-hidden="true">—</span><span class="press-work-title">기억의 비행</span></p>
+        <p class="press-work-desc">비행기와 꽃, 인물, 밝은 색채로 순수한 바람과 어린 시절의 따뜻한 기억을 담아냈습니다.</p>
+      </li>
+      <li class="press-work">
+        <p class="press-work-head"><span class="press-no">03</span><span class="press-artist">이미경</span><span class="press-dash" aria-hidden="true">—</span><span class="press-work-title">바람이 머무는 언덕</span></p>
+        <p class="press-work-desc">은빛 들판 너머 두 그루의 나무로 자연 속 고요한 평온함과 쉼표를 전했습니다.</p>
+      </li>
+      <li class="press-work">
+        <p class="press-work-head"><span class="press-no">04</span><span class="press-artist">김성연</span><span class="press-dash" aria-hidden="true">—</span><span class="press-work-title">예감</span></p>
+        <p class="press-work-desc">노란 빛깔과 따뜻한 색채로 설렘과 희망을 그렸으며, 수학교사 출신에서 예술가로 나아간 새로운 도전도 함께 조명했습니다.</p>
+      </li>
+      <li class="press-work">
+        <p class="press-work-head"><span class="press-no">05</span><span class="press-artist">이시복</span><span class="press-dash" aria-hidden="true">—</span><span class="press-work-title">Cadenza</span></p>
+        <p class="press-work-desc">흑백의 깊은 색조로 첼로 독주자의 긴장감과 몰입, 어둠 속에서 피어나는 음악적 울림을 표현했습니다.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="arch-sec" aria-labelledby="press-closing-h">
+    <h2 class="sec-h" id="press-closing-h">맺음</h2>
+    <div class="statement press-summary">
+      <p>다름을 인정하며 함께할 때 더욱 빛나는 다섯 작가의 첫 동행이 앞으로 더 풍성한 교류와 감동으로 이어지길 기대한다고 전했습니다.</p>
+    </div>
+  </section>
+
+  <section class="press-source" aria-labelledby="press-source-h">
+    <h2 class="press-source-h" id="press-source-h">출처 · 원문 안내</h2>
+    <p class="press-source-line">출처: 교육연합신문 (이정현 기자) · 2026.12.28 19:12</p>
+    <p class="press-note">※ 저작권 보호를 위해 기사 핵심 내용만 요약해 소개합니다. 전문과 사진은 원문 기사에서 확인해 주세요.</p>
+    <a class="press-origin" href="http://eduyonhap.com/news/view.php?no=106791" target="_blank" rel="noopener noreferrer">교육연합신문 기사 원문 보기 ↗</a>
+  </section>
+
+  <nav class="press-nav" aria-label="이어 보기">
+    <a class="press-btn" href="#exhibition-1" data-goto="exhibition">제1회 정기전 소식 보기 →</a>
+    <a class="press-btn" href="#home" data-goto="home">오미자회 홈으로 →</a>
+  </nav>
+
+</article>
+</section>
+
 <!-- ══════════════ 방명록 ══════════════ -->
 <section class="panel" id="panel-guestbook" data-panel="guestbook" hidden aria-label="방명록">
 
@@ -1811,14 +1920,15 @@ main {
   'use strict';
 
   /* ── 페이지 (홈 · 작가 5 · 소식 전시 · 방명록) ── */
-  var PAGES = ['home', 'jang', 'joo', 'mik', 'kim', 'sibok', 'exhibition', 'guestbook'];
+  var PAGES = ['home', 'jang', 'joo', 'mik', 'kim', 'sibok', 'exhibition', 'press', 'guestbook'];
   var ARTISTS = ['jang', 'joo', 'mik', 'kim', 'sibok'];
   var PAGE_KEY = 'omija:tab';
-  var PAGE_HASH = { home: 'home', jang: 'jang', joo: 'joo', mik: 'mik', kim: 'kim', sibok: 'sibok', exhibition: 'exhibition-1', guestbook: 'guestbook' };
+  var PAGE_HASH = { home: 'home', jang: 'jang', joo: 'joo', mik: 'mik', kim: 'kim', sibok: 'sibok', exhibition: 'exhibition-1', press: 'press-1', guestbook: 'guestbook' };
   var HASH_ALIAS = {
     home: 'home', main: 'home',
     jang: 'jang', joo: 'joo', mik: 'mik', kim: 'kim', sibok: 'sibok',
     archive: 'exhibition', news: 'exhibition', exhibition: 'exhibition', 'exhibition-1': 'exhibition',
+    press: 'press', 'press-1': 'press',
     guestbook: 'guestbook'
   };
 
@@ -1924,6 +2034,28 @@ main {
     "교육연합신문 · 제1회 오미자 정기전시회 개최 기사": "Education Union News (교육연합신문) · Dec 28, 2026",
     "장수용·주혜원·이미경·김성연·이시복 다섯 작가의 첫 정기전과 작품 세계를 소개한 기사입니다.": "Feature article introducing Omija’s 1st annual group exhibition and the works of all five artists.",
     "기사 원문 보기 ↗": "Read Original Article ↗",
+    "요약 보기 →": "Read Summary →",
+    "언론 보도 · 교육연합신문": "Press · Education Union News",
+    "소식 · 언론 보도": "News · Press",
+    "교육연합신문 · 이정현 기자": "Education Union News · Reporter Lee Jeong-hyun",
+    "다섯 빛깔이 만나 하나의 울림으로… 제1회 오미자 정기전시회 개최": "Five Colors, One Resonance: 1st Omija Annual Group Exhibition Opens",
+    "제1회 오미자 정기전시회 ‘다섯 빛깔, 하나의 울림’ 보도 요약": "Press summary · 1st Omija Annual Group Exhibition ‘Five Colors, One Resonance’",
+    "기사 핵심 요약": "Article Summary",
+    "오미자회(五味子會)의 제1회 정기전시회 ‘다섯 빛깔, 하나의 울림’이 2026년 12월 28일(월) 부산진구청 1층 백양홀에서 개막해 31일(목)까지 무료로 열리며, 다섯 작가가 각기 다른 개성과 시선으로 한 공간에서 조화를 이뤘다고 소개했습니다.": "Omija (五味子會)’s 1st Annual Group Exhibition, ‘Five Colors, One Resonance’, opened on Monday, December 28, 2026, at Baekyang Hall on the first floor of the Busanjin-gu Office and runs free of charge through Thursday, December 31, bringing together five artists whose distinct characters and perspectives come into harmony in a single space.",
+    "다섯 작가 대표작 하이라이트": "Highlights: Featured Works by the Five Artists",
+    "거친 돌의 질감 위에 핀 분홍빛 꽃으로 시련 속에서도 다시 피어나는 생명력과 희망을 표현했습니다.": "Pink flowers blooming over the rough texture of stone express the life force and hope that bloom again even amid trials.",
+    "비행기와 꽃, 인물, 밝은 색채로 순수한 바람과 어린 시절의 따뜻한 기억을 담아냈습니다.": "Planes, flowers, figures, and bright colors carry pure wishes and the warm memories of childhood.",
+    "은빛 들판 너머 두 그루의 나무로 자연 속 고요한 평온함과 쉼표를 전했습니다.": "Two trees beyond a silver field convey a quiet sense of calm and a pause within nature.",
+    "노란 빛깔과 따뜻한 색채로 설렘과 희망을 그렸으며, 수학교사 출신에서 예술가로 나아간 새로운 도전도 함께 조명했습니다.": "Painted in yellow tones and warm colors, the work expresses excitement and hope, while the article also highlights the artist’s new challenge of moving from a mathematics teacher to an artist.",
+    "흑백의 깊은 색조로 첼로 독주자의 긴장감과 몰입, 어둠 속에서 피어나는 음악적 울림을 표현했습니다.": "Deep black-and-white tones express the tension and absorption of a cello soloist, and a musical resonance that blossoms in the darkness.",
+    "맺음": "Closing Note",
+    "다름을 인정하며 함께할 때 더욱 빛나는 다섯 작가의 첫 동행이 앞으로 더 풍성한 교류와 감동으로 이어지길 기대한다고 전했습니다.": "The article closes by expressing hope that the five artists’ first journey together—one that shines brighter when they honor their differences and stand together—will lead to richer exchange and inspiration ahead.",
+    "출처 · 원문 안내": "Source & Original Article",
+    "출처: 교육연합신문 (이정현 기자) · 2026.12.28 19:12": "Source: Education Union News (Reporter Lee Jeong-hyun) · Dec 28, 2026, 19:12",
+    "※ 저작권 보호를 위해 기사 핵심 내용만 요약해 소개합니다. 전문과 사진은 원문 기사에서 확인해 주세요.": "※ In respect of copyright, only the key points of the article are summarized here. For the full text and photographs, please see the original article.",
+    "교육연합신문 기사 원문 보기 ↗": "Read Full Article on Education Union News ↗",
+    "제1회 정기전 소식 보기 →": "View the 1st Exhibition News →",
+    "오미자회 홈으로 →": "Back to OMIJA Home →",
     "언론 보도 · 교육연합신문 ↗": "Press · Education Union News ↗",
     "작가 노트": "Artist Statement",
     "대표작": "Featured Work",
@@ -2288,7 +2420,7 @@ main {
     topBtns.home.classList.toggle('is-current', currentPage === 'home');
     topBtns.guestbook.classList.toggle('is-current', currentPage === 'guestbook');
     topBtns.artists.classList.toggle('is-current', isArtist(currentPage));
-    topBtns.news.classList.toggle('is-current', currentPage === 'exhibition');
+    topBtns.news.classList.toggle('is-current', currentPage === 'exhibition' || currentPage === 'press');
     if (currentPage === 'home') topBtns.home.setAttribute('aria-current', 'page'); else topBtns.home.removeAttribute('aria-current');
     if (currentPage === 'guestbook') topBtns.guestbook.setAttribute('aria-current', 'page'); else topBtns.guestbook.removeAttribute('aria-current');
     subitems.forEach(function (a) {
@@ -2304,7 +2436,7 @@ main {
   function syncMenuForPage(name) {
     if (isDesktop()) { if (openMenu) setMenu(null, false); return; }
     if (isArtist(name)) setMenu('artists', true, { via: 'page' });
-    else if (name === 'exhibition') setMenu('news', true, { via: 'page' });
+    else if (name === 'exhibition' || name === 'press') setMenu('news', true, { via: 'page' });
     else if (openMenu) setMenu(null, false);
   }
 
@@ -2382,6 +2514,10 @@ main {
     } catch (e) {}
   }
   showPage(initial || 'home', true);
+  function resetTopOnEntry() { window.scrollTo(0, 0); }
+  resetTopOnEntry();
+  window.addEventListener('load', resetTopOnEntry);
+  setTimeout(resetTopOnEntry, 60);
 
   /* ── 라이트박스 ── */
   var lb = document.getElementById('lightbox');
