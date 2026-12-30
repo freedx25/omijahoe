@@ -688,6 +688,23 @@ main {
 .note .sec-h { font-size: clamp(18px, 4vw, 21px); color: var(--accent); letter-spacing: .02em; }
 .note p { margin-top: 8px; font-size: 16.5px; line-height: 1.85; color: var(--ink); }
 
+/* ── artist biography: a 도록-style box at the head of each artist page ── */
+.bio {
+  max-width: 760px;
+  margin: 26px auto 0;
+  padding: 18px 20px 20px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+.bio .sec-h { font-size: clamp(18px, 4vw, 21px); color: var(--accent); letter-spacing: .02em; }
+.bio-list { margin-top: 12px; display: grid; gap: 6px; }
+.bio-list li { position: relative; padding-left: 16px; font-size: 16.5px; line-height: 1.7; color: var(--ink); }
+.bio-list li::before { content: ""; position: absolute; left: 2px; top: .78em; width: 7px; height: 1px; background: var(--accent); }
+.bio-note { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.bio-empty { margin-top: 10px; font-size: 16px; line-height: 1.7; color: var(--muted); }
+
 .feature { max-width: 760px; margin: 30px auto 0; padding-top: 20px; border-top: 1px solid var(--line); }
 .plate-btn {
   display: block;
@@ -1240,6 +1257,15 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     <p class="artist-tag">동양과 서양의 경계에서 —<br>고향의 그리움과 나를 닮은 목마를 그리다</p>
   </div>
 
+  <section class="bio" aria-labelledby="bio-jang">
+    <h2 class="sec-h" id="bio-jang">작가 약력</h2>
+    <ul class="bio-list">
+      <li>개인전 6회</li>
+      <li>부산미술대전, 구상전 등 입상</li>
+    </ul>
+    <p class="bio-note">※ 정신의학과 전문의</p>
+  </section>
+
   <section class="note" aria-labelledby="note-jang">
     <h2 class="sec-h" id="note-jang">작가 노트</h2>
     <p>서양화의 깊은 물성과 동양화의 여백·정서 사이 어딘가에 머무는 고유한 울림을 탐구합니다. 지나온 시간과 고향을 향한 그리움을 거친 돌의 질감에 새기고, 그 틈에 피어난 분홍빛 꽃과 화폭 속 작은 목마에 작가 자신을 투영해 상처와 시련 속에서도 다시 피어나는 생명과 희망을 담아냅니다.</p>
@@ -1344,6 +1370,11 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     <p class="artist-tag">소녀와 자연이 머무는 기억의 정원 —<br>순수한 바람과 다정한 온기를 그리다</p>
   </div>
 
+  <section class="bio" aria-labelledby="bio-joo">
+    <h2 class="sec-h" id="bio-joo">작가 약력</h2>
+    <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+  </section>
+
   <section class="note" aria-labelledby="note-joo">
     <h2 class="sec-h" id="note-joo">작가 노트</h2>
     <p>화폭 속 소녀는 어른이 되어가는 시간 속에서도 잃지 않고 간직해 온 순수한 내면의 초상입니다. 나무와 들꽃, 맑은 자연 풍경 속에 소녀의 시선을 가만히 놓아두며, 분주한 일상에서 잠시 멈추어 서서 우리가 품고 있던 순수한 바람과 다정한 기억의 온기를 건네고자 합니다.</p>
@@ -1441,6 +1472,11 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     </div>
     <p class="artist-tag">들판과 바람결이 건네는 고요한 휴식 —<br>소녀와 자연이 머무는 쉼표를 그리다</p>
   </div>
+
+  <section class="bio" aria-labelledby="bio-mik">
+    <h2 class="sec-h" id="bio-mik">작가 약력</h2>
+    <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+  </section>
 
   <section class="note" aria-labelledby="note-mik">
     <h2 class="sec-h" id="note-mik">작가 노트</h2>
@@ -1546,6 +1582,11 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     <p class="artist-tag">구상과 추상이 공존하는 세계 —<br>새로운 세계를 향한 꿈과 자유를 그리다</p>
   </div>
 
+  <section class="bio" aria-labelledby="bio-kim">
+    <h2 class="sec-h" id="bio-kim">작가 약력</h2>
+    <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+  </section>
+
   <section class="note" aria-labelledby="note-kim">
     <h2 class="sec-h" id="note-kim">작가 노트</h2>
     <p>내면의 꿈과 자유로운 상상력이 다채로운 색채와 역동적인 붓터치로 펼쳐집니다. 구상과 추상이 어우러진 화면 속에 미래를 향한 설렘과 꿈의 실현이 주는 환희, 성장의 에너지를 담았습니다.</p>
@@ -1649,6 +1690,11 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     </div>
     <p class="artist-tag">소리가 형상이 되는 순간 —<br>선율과 리듬을 화폭에 새기다</p>
   </div>
+
+  <section class="bio" aria-labelledby="bio-sibok">
+    <h2 class="sec-h" id="bio-sibok">작가 약력</h2>
+    <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+  </section>
 
   <section class="note" aria-labelledby="note-sibok">
     <h2 class="sec-h" id="note-sibok">작가 노트</h2>
@@ -2058,6 +2104,11 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     "오미자회 홈으로 →": "Back to OMIJA Home →",
     "언론 보도 · 교육연합신문 ↗": "Press · Education Union News ↗",
     "작가 노트": "Artist Statement",
+    "작가 약력": "Artist Biography",
+    "개인전 6회": "6 Solo Exhibitions",
+    "부산미술대전, 구상전 등 입상": "Awards including Busan Fine Arts Exhibition and Gusangjeon",
+    "※ 정신의학과 전문의": "※ Psychiatrist (Board-certified)",
+    "작가 약력이 곧 등록될 예정입니다.": "Artist biography coming soon.",
     "대표작": "Featured Work",
     "작품을 누르면 크게 볼 수 있습니다": "Tap the artwork to view it larger",
     "이번 전시 출품작": "Works in This Exhibition",
