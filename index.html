@@ -3,71 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F7F3EA">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAFAFA">
 <title>오미자회</title>
 <style>
 /*
-  오미자회 공식 홈페이지 — a look of its own
+  오미자회 공식 홈페이지 — 두 개의 갤러리 벽 (dual gallery)
   ------------------------------------------------------------
-  What this page could be (three things, no two alike):
-  1) A persimmon orchard in late autumn — orange fruit on dark branches.
-  2) A white-cube gallery wall with picture rail, spotlights and 70×50mm caption labels — cold white, hard shadow.
-  3) The printed set actually made for 제1회 오미자 정기전시회: the 도록·리플렛·방명록 —
-     warm 반누보 paper, the five-colour bar, deep navy headings, burgundy accent.
-
-  Chosen: 3) the printed set. When a painting is hung beside a caption label, the page is the
-  catalogue that stays in the visitor's hand.
-  Ground: warm uncoated paper #F7F3EA. Everything sits on it like a page spread:
-  a centred masthead like the cover, hairline rules like the leaflet, each artwork set on a
-  white mat like a plate, and every caption written the way the exhibition's own 70×50 label
-  reads — artist + 2026 / thick rule / serif title / medium · size.
-  Dark mode is the same gallery with the lights down: warm charcoal paper, ivory ink.
+  기본: 1️⃣ 화이트 큐브 (White Cube) — 흰 벽 #FAFAFA, 헤어라인 #E5E5E5,
+        딥 차콜 잉크 #141414, 그림자 없는 라벨 카드. 홈 · 소식 · 방명록 ·
+        네 작가(장수용 · 주혜원 · 이미경 · 김성연).
+  이시복 페이지(#sibok)만: 3️⃣ 다크 룸 (Dark Gallery / Charcoal) —
+        차콜 블랙 벽 #161618, 매트 블랙 카드 #1F1F22 · 매트 #1B1B1E,
+        아이보리 잉크 #F0EDE6, 미세한 웜 골드 포인트 #C8A96A,
+        천장 스포트라이트가 벽 상단에 떨어지는 듯한 옅은 웜 글로우.
+        showPage() 가 body.theme-darkroom 을 붙이고 떼는 것으로 전환한다.
+  자동 다크모드(prefers-color-scheme)는 쓰지 않는다 — 화이트 큐브가 기본으로 고정.
 */
 :root {
-  color-scheme: light dark;
-  --paper: #F7F3EA;
-  --raised: #FCFAF5;
-  --mat: #FFFFFF;
-  --ink: #202431;
-  --ink2: #4C4A44;
-  --muted: #625E55;
-  --line: #DAD2C0;
-  --line2: #EAE4D6;
-  --accent: #8E2A3D;
-  --ok: #2C6247;
-  --btn-bg: #202431;
-  --btn-fg: #F7F3EA;
-  --c1: #213654;
-  --c2: #7E4B67;
-  --c3: #A02F3F;
-  --c4: #C99A3F;
-  --c5: #3D6A50;
-  --shadow: 0 1px 2px rgba(32, 36, 49, .07), 0 10px 26px rgba(32, 36, 49, .09);
+  color-scheme: light;
+  /* ── 1️⃣ 화이트 큐브 (White Cube) — 기본 ── */
+  --paper: #FAFAFA;      /* wall */
+  --raised: #FFFFFF;     /* label card */
+  --mat: #FFFFFF;        /* artwork mat */
+  --ink: #141414;        /* deep charcoal ink */
+  --ink2: #3A3A3A;
+  --muted: #6E6E6E;
+  --line: #E5E5E5;       /* hairline */
+  --line2: #EEEEEE;
+  --accent: #141414;     /* no colour accent — ink only */
+  --ok: #2F5D4B;
+  --btn-bg: #141414;
+  --btn-fg: #FFFFFF;
+  --c1: #E5E5E5;
+  --c2: #E5E5E5;
+  --c3: #E5E5E5;
+  --c4: #E5E5E5;
+  --c5: #E5E5E5;
+  --shadow: none;        /* hairline only, no card shadows */
   --serif: Hahmlet, "Nanum Myeongjo", "Noto Serif KR", Georgia, serif;
   --sans: Pretendard, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #15130F;
-    --raised: #1E1B16;
-    --mat: #EFE9DB;
-    --ink: #F0EADB;
-    --ink2: #C9C2B2;
-    --muted: #A9A293;
-    --line: #38332A;
-    --line2: #2A251E;
-    --accent: #E9A0AC;
-    --ok: #86C3A0;
-    --btn-bg: #E9A0AC;
-    --btn-fg: #15130F;
-    --c1: #6E8FC9;
-    --c2: #C184A5;
-    --c3: #E0707F;
-    --c4: #E2B25A;
-    --c5: #7FB094;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 14px 30px rgba(0, 0, 0, .45);
-  }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -473,8 +448,8 @@ main {
   min-height: 24px;
   padding: 0 9px 0 10px;
   border-radius: 2px;
-  background: var(--c1);
-  color: var(--paper);
+  background: var(--ink);
+  color: var(--raised);
   font-family: var(--sans);
   font-size: 11.5px;
   font-weight: 700;
@@ -1177,6 +1152,64 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   justify-content: center;
 }
 .lb-close:focus-visible { outline-color: #FFFFFF; }
+
+/* ══════════════════════════════════════════════════════════════
+   3️⃣ 다크 룸 (Dark Gallery / Charcoal) — 이시복 페이지 전용
+   body.theme-darkroom 이 붙은 동안에만 모든 팔레트를 갈아 끼운다.
+   벽 #161618 · 카드 #1F1F22 · 매트 #1B1B1E · 잉크 #F0EDE6 · 포인트 #C8A96A
+   ══════════════════════════════════════════════════════════════ */
+html.theme-darkroom,
+body.theme-darkroom {
+  color-scheme: dark;
+  --paper: #161618;      /* charcoal black wall */
+  --raised: #1F1F22;     /* matte black card */
+  --mat: #1B1B1E;        /* matte black mat */
+  --ink: #F0EDE6;        /* ivory ink */
+  --ink2: #C6C1B7;
+  --muted: #8D8981;
+  --line: #33333A;
+  --line2: #28282D;
+  --accent: #C8A96A;     /* fine warm gold */
+  --ok: #8FB08E;
+  --btn-bg: #2A2A2F;
+  --btn-fg: #F0EDE6;
+  --c1: #5E523D; --c2: #7E6D4F; --c3: #C8A96A; --c4: #8F7B58; --c5: #4C4334;
+  --shadow: 0 2px 4px rgba(0, 0, 0, .50), 0 16px 36px rgba(0, 0, 0, .55);
+}
+html.theme-darkroom { background: #161618; }
+/* 천장 스포트라이트가 벽 상단에 떨어지는 듯한 아주 옅은 웜 글로우 */
+body.theme-darkroom {
+  background-color: #161618;
+  background-image: radial-gradient(ellipse 1200px 620px at 50% -40px, rgba(200, 169, 106, .10) 0%, rgba(200, 169, 106, 0) 62%);
+  background-repeat: no-repeat;
+}
+/* 고정 상단 헤더: 같은 벽에 이어지고, 스포트라이트가 헤더 위에서 떨어진다 */
+.theme-darkroom .top {
+  background-color: var(--paper);
+  background-image: radial-gradient(ellipse 1000px 240px at 50% -120px, rgba(200, 169, 106, .16) 0%, rgba(200, 169, 106, 0) 72%);
+  background-repeat: no-repeat;
+}
+/* 상단 5색 띠(--c1..--c5)는 브론즈~골드 계열로 물들어 그대로 흐른다 */
+/* 활성 탭 알약: 무광 차콜 #2A2A2F + 골드 미세 포인트 */
+.theme-darkroom .lang-btn[aria-pressed="true"],
+.theme-darkroom .ptab.is-active,
+.theme-darkroom .artist-switch a[aria-current="page"] {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: inset 0 0 0 1px rgba(200, 169, 106, .42);
+}
+.theme-darkroom .ptab:hover { color: var(--ink); }
+.theme-darkroom .ptabs { background: var(--raised); border-color: var(--line); }
+.theme-darkroom .lang { background: var(--raised); }
+.theme-darkroom .subbar { background: var(--raised); }
+.theme-darkroom .bio { border-top-color: var(--accent); }
+/* 라이트박스 — 어두운 전시장에서 조명을 끄고 작품만 남긴 듯 */
+.theme-darkroom .lightbox { background: rgba(10, 10, 12, .975); }
+.theme-darkroom .lb-img { background: var(--mat); border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(0, 0, 0, .6), 0 26px 60px rgba(0, 0, 0, .7); }
+.theme-darkroom .lb-cap { color: var(--ink); }
+.theme-darkroom .lb-meta,
+.theme-darkroom .lb-desc { color: rgba(240, 237, 230, .74); }
+.theme-darkroom .lb-close { background: rgba(42, 42, 47, .88); border-color: rgba(200, 169, 106, .45); color: var(--ink); }
 </style>
 </head>
 <body>
@@ -2686,6 +2719,15 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     else if (openMenu) setMenu(null, false);
   }
 
+  /* ── 갤러리 테마: 이시복 페이지(#sibok)만 다크 룸, 나머지는 화이트 큐브 ── */
+  var metaTheme = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(name) {
+    var dark = (name === 'sibok');
+    document.body.classList.toggle('theme-darkroom', dark);
+    document.documentElement.classList.toggle('theme-darkroom', dark);
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#161618' : '#FAFAFA');
+  }
+
   function showPage(name, noScroll) {
     if (PAGES.indexOf(name) < 0) name = 'home';
     PAGES.forEach(function (p) {
@@ -2693,6 +2735,7 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
       if (panel) panel.hidden = (p !== name);
     });
     currentPage = name;
+    applyTheme(name);
     resetArtistTabs();
     setNavState();
     try { sessionStorage.setItem(PAGE_KEY, name); } catch (e) {}
