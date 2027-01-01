@@ -845,6 +845,10 @@ main {
   color: var(--accent);
 }
 .works-note { margin-top: 12px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+.work-shot { display: block; width: 100%; margin: 0 0 10px; padding: 0; border: 0; background: none; color: inherit; text-align: left; font: inherit; cursor: zoom-in; }
+.work-mat { display: flex; align-items: center; justify-content: center; padding: clamp(6px, 1.4vw, 12px); background: var(--mat); border: 1px solid var(--line); }
+.work-mat img { display: block; width: 100%; height: auto; }
+.work-shot:active .work-mat { transform: translateY(1px); }
 .masked { filter: blur(3px); user-select: none; -webkit-user-select: none; letter-spacing: .02em; }
 .mask-note { font-size: 13.5px; color: var(--muted); }
 
@@ -1649,7 +1653,7 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   <section class="feature" aria-labelledby="feat-kim">
     <h2 class="sec-h" id="feat-kim">대표작</h2>
     <button class="plate-btn" type="button" data-lightbox data-img="img/w-kim.jpg" data-alt="김성연, 예감 — 유화, 116.7×91cm" data-title="예감" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
-      <span class="plate-mat"><img src="img/w-kim.jpg" width="1000" height="760" alt="김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상" loading="lazy" decoding="async"></span>
+      <span class="plate-mat"><img src="img/w-kim.jpg" width="1000" height="781" alt="김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상" loading="lazy" decoding="async"></span>
       <span class="cap-label">
         <span class="cap-top"><span>김성연</span><span>2026</span></span>
         <span class="cap-rule" aria-hidden="true"></span>
@@ -1670,12 +1674,18 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
         <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
       </li>
       <li class="label">
+        <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-dreamgirl.jpg" data-alt="김성연, 꿈 짓는 소녀 — 유화, 116.7×91cm" data-title="꿈 짓는 소녀" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
+          <span class="work-mat"><img src="img/w-kim-dreamgirl.jpg" width="775" height="1000" alt="김성연, 꿈 짓는 소녀 — 머리 위로 꽃과 새가 피어난 소녀의 옆모습" loading="lazy" decoding="async"></span>
+        </button>
         <div class="cap-top"><span>김성연</span><span>2026</span></div>
         <div class="cap-rule" aria-hidden="true"></div>
         <p class="cap-title">꿈 짓는 소녀</p>
         <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
       </li>
       <li class="label">
+        <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-remember.jpg" data-alt="김성연, REMEMBER — 유화, 116.7×91cm" data-title="REMEMBER" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
+          <span class="work-mat"><img src="img/w-kim-remember.jpg" width="1000" height="786" alt="김성연, REMEMBER — 노란 반원과 푸른 물결, 분홍빛 붓터치가 어우러진 추상" loading="lazy" decoding="async"></span>
+        </button>
         <div class="cap-top"><span>김성연</span><span>2026</span></div>
         <div class="cap-rule" aria-hidden="true"></div>
         <p class="cap-title">REMEMBER</p>
@@ -1706,19 +1716,25 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
         <p class="cap-meta">Oil on canvas · 45.5×45.5cm</p>
       </li>
       <li class="label">
+        <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-space-dream-1.jpg" data-alt="김성연, Space of Dream I — 유화, 90.9×72.7cm" data-title="Space of Dream I" data-meta="김성연 · 2026 · Oil on canvas · 90.9×72.7cm">
+          <span class="work-mat"><img src="img/w-kim-space-dream-1.jpg" width="1000" height="792" alt="김성연, Space of Dream I — 회색 붓결과 노란 붓터치, 흰 원이 어우러진 추상" loading="lazy" decoding="async"></span>
+        </button>
         <div class="cap-top"><span>김성연</span><span>2026</span></div>
         <div class="cap-rule" aria-hidden="true"></div>
         <p class="cap-title">Space of Dream I</p>
         <p class="cap-meta">Oil on canvas · 90.9×72.7cm</p>
       </li>
       <li class="label">
+        <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-space-dream-2.jpg" data-alt="김성연, Space of Dream II — 유화, 45.5×37.9cm" data-title="Space of Dream II" data-meta="김성연 · 2026 · Oil on canvas · 45.5×37.9cm">
+          <span class="work-mat"><img src="img/w-kim-space-dream-2.jpg" width="1000" height="825" alt="김성연, Space of Dream II — 푸른 바탕 위 노란 붓터치와 붉은 선이 어우러진 추상" loading="lazy" decoding="async"></span>
+        </button>
         <div class="cap-top"><span>김성연</span><span>2026</span></div>
         <div class="cap-rule" aria-hidden="true"></div>
         <p class="cap-title">Space of Dream II</p>
         <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
       </li>
     </ol>
-    <p class="works-note">대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
+    <p class="works-note">출품작 9점 중 5점은 작품 사진을, 나머지는 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.</p>
   </section>
 
 
@@ -2216,6 +2232,15 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     "김성연, 예감 — 유화, 116.7×91cm": "Kim Sung-youn, Premonition — oil on canvas, 116.7×91 cm",
     "김성연 · 2026 · Oil on canvas · 116.7×91cm": "Kim Sung-youn · 2026 · Oil on canvas · 116.7×91cm",
     "김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상": "Kim Sung-youn, Premonition — an abstraction of yellow with pink and violet",
+    "김성연, 꿈 짓는 소녀 — 유화, 116.7×91cm": "Kim Sung-youn, The Girl Who Weaves Dreams — oil on canvas, 116.7×91 cm",
+    "김성연, 꿈 짓는 소녀 — 머리 위로 꽃과 새가 피어난 소녀의 옆모습": "Kim Sung-youn, The Girl Who Weaves Dreams — a girl in profile with flowers and birds rising above her head",
+    "김성연, REMEMBER — 유화, 116.7×91cm": "Kim Sung-youn, REMEMBER — oil on canvas, 116.7×91 cm",
+    "김성연, REMEMBER — 노란 반원과 푸른 물결, 분홍빛 붓터치가 어우러진 추상": "Kim Sung-youn, REMEMBER — an abstraction of a yellow arc, blue waves and pink brushstrokes",
+    "김성연, Space of Dream I — 유화, 90.9×72.7cm": "Kim Sung-youn, Space of Dream I — oil on canvas, 90.9×72.7 cm",
+    "김성연, Space of Dream I — 회색 붓결과 노란 붓터치, 흰 원이 어우러진 추상": "Kim Sung-youn, Space of Dream I — an abstraction of grey brushwork, yellow touches and white circles",
+    "김성연, Space of Dream II — 유화, 45.5×37.9cm": "Kim Sung-youn, Space of Dream II — oil on canvas, 45.5×37.9 cm",
+    "김성연, Space of Dream II — 푸른 바탕 위 노란 붓터치와 붉은 선이 어우러진 추상": "Kim Sung-youn, Space of Dream II — an abstraction of yellow strokes and red lines on a blue ground",
+    "출품작 9점 중 5점은 작품 사진을, 나머지는 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.": "Five of the nine works are shown with photographs; the rest are introduced by the titles, media, and dimensions written on the venue labels.",
     "이시복 작가": "Artist Lee Si-bok",
     "이시복 작가 작업실 프로필 사진": "Studio portrait of artist Lee Si-bok",
     "소리가 형상이 되는 순간 —": "The moment sound takes form —",
