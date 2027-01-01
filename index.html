@@ -852,7 +852,7 @@ main {
 .masked { filter: blur(3px); user-select: none; -webkit-user-select: none; letter-spacing: .02em; }
 .mask-note { font-size: 13.5px; color: var(--muted); }
 
-/* ── artist tabs: 작가별 작품 테마 · 작가 소개 ── */
+/* ── artist tabs: 작가 소개 · 작품 소개 ── */
 .ptabs {
   display: flex;
   gap: 4px;
@@ -1354,11 +1354,41 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   </div>
 
   <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
-    <button class="ptab is-active" type="button" role="tab" id="ptab-jang-1" aria-selected="true" aria-controls="ppanel-jang-1" data-ptab="t1">돌에 핀 꽃</button>
-    <button class="ptab" type="button" role="tab" id="ptab-jang-about" aria-selected="false" aria-controls="ppanel-jang-about" data-ptab="about" tabindex="-1">작가 소개</button>
+    <button class="ptab is-active" type="button" role="tab" id="ptab-jang-about" aria-selected="true" aria-controls="ppanel-jang-about" data-ptab="about">작가 소개</button>
+    <button class="ptab" type="button" role="tab" id="ptab-jang-works" aria-selected="false" aria-controls="ppanel-jang-works" data-ptab="works" tabindex="-1">작품 소개</button>
   </div>
 
-  <div class="ptab-panel" id="ppanel-jang-1" role="tabpanel" aria-labelledby="ptab-jang-1" data-ptabpanel="t1">
+  <div class="ptab-panel" id="ppanel-jang-about" role="tabpanel" aria-labelledby="ptab-jang-about" data-ptabpanel="about">
+    <section class="feature" aria-labelledby="feat-jang">
+      <h2 class="sec-h" id="feat-jang">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-jang.jpg" data-alt="장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm" data-title="내 마음에 꽃이 피면" data-meta="장수용 · 2026 · Mixed media on canvas · 53×46cm">
+        <span class="plate-mat"><img src="img/w-jang.jpg" width="844" height="1000" alt="장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>장수용</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">내 마음에 꽃이 피면</span>
+          <span class="cap-meta">Mixed media on canvas · 53×46cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
+
+    <section class="bio" aria-labelledby="bio-jang">
+      <h2 class="sec-h" id="bio-jang">작가 약력</h2>
+      <ul class="bio-list">
+        <li>개인전 6회</li>
+        <li>겸재미술대전, 부산미술대전, 구상전 등 입상</li>
+      </ul>
+      <p class="bio-note">※ 정신의학과 전문의</p>
+    </section>
+
+    <section class="note" aria-labelledby="note-jang">
+      <h2 class="sec-h" id="note-jang">작가 노트</h2>
+      <p>서양화의 깊은 물성과 동양화의 여백·정서 사이 어딘가에 머무는 고유한 울림을 탐구합니다. 지나온 시간과 고향을 향한 그리움을 거친 돌의 질감에 새기고, 그 틈에 피어난 분홍빛 꽃과 화폭 속 작은 목마에 작가 자신을 투영해 상처와 시련 속에서도 다시 피어나는 생명과 희망을 담아냅니다.</p>
+    </section>
+  </div>
+
+  <div class="ptab-panel" id="ppanel-jang-works" role="tabpanel" aria-labelledby="ptab-jang-works" data-ptabpanel="works" hidden>
     <section class="works" aria-labelledby="works-jang">
       <p class="works-count" id="works-jang">작품 8점</p>
       <ol class="label-list">
@@ -1415,36 +1445,6 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     </section>
   </div>
 
-  <div class="ptab-panel" id="ppanel-jang-about" role="tabpanel" aria-labelledby="ptab-jang-about" data-ptabpanel="about" hidden>
-    <section class="feature" aria-labelledby="feat-jang">
-      <h2 class="sec-h" id="feat-jang">대표작</h2>
-      <button class="plate-btn" type="button" data-lightbox data-img="img/w-jang.jpg" data-alt="장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm" data-title="내 마음에 꽃이 피면" data-meta="장수용 · 2026 · Mixed media on canvas · 53×46cm">
-        <span class="plate-mat"><img src="img/w-jang.jpg" width="844" height="1000" alt="장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃" loading="lazy" decoding="async"></span>
-        <span class="cap-label">
-          <span class="cap-top"><span>장수용</span><span>2026</span></span>
-          <span class="cap-rule" aria-hidden="true"></span>
-          <span class="cap-title">내 마음에 꽃이 피면</span>
-          <span class="cap-meta">Mixed media on canvas · 53×46cm</span>
-        </span>
-      </button>
-      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-    </section>
-
-    <section class="bio" aria-labelledby="bio-jang">
-      <h2 class="sec-h" id="bio-jang">작가 약력</h2>
-      <ul class="bio-list">
-        <li>개인전 6회</li>
-        <li>겸재미술대전, 부산미술대전, 구상전 등 입상</li>
-      </ul>
-      <p class="bio-note">※ 정신의학과 전문의</p>
-    </section>
-
-    <section class="note" aria-labelledby="note-jang">
-      <h2 class="sec-h" id="note-jang">작가 노트</h2>
-      <p>서양화의 깊은 물성과 동양화의 여백·정서 사이 어딘가에 머무는 고유한 울림을 탐구합니다. 지나온 시간과 고향을 향한 그리움을 거친 돌의 질감에 새기고, 그 틈에 피어난 분홍빛 꽃과 화폭 속 작은 목마에 작가 자신을 투영해 상처와 시련 속에서도 다시 피어나는 생명과 희망을 담아냅니다.</p>
-    </section>
-  </div>
-
 </section>
 
 <!-- ══════════════ 02 주혜원 ══════════════ -->
@@ -1469,11 +1469,37 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   </div>
 
   <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
-    <button class="ptab is-active" type="button" role="tab" id="ptab-joo-1" aria-selected="true" aria-controls="ppanel-joo-1" data-ptab="t1">기억의 정원</button>
-    <button class="ptab" type="button" role="tab" id="ptab-joo-about" aria-selected="false" aria-controls="ppanel-joo-about" data-ptab="about" tabindex="-1">작가 소개</button>
+    <button class="ptab is-active" type="button" role="tab" id="ptab-joo-about" aria-selected="true" aria-controls="ppanel-joo-about" data-ptab="about">작가 소개</button>
+    <button class="ptab" type="button" role="tab" id="ptab-joo-works" aria-selected="false" aria-controls="ppanel-joo-works" data-ptab="works" tabindex="-1">작품 소개</button>
   </div>
 
-  <div class="ptab-panel" id="ppanel-joo-1" role="tabpanel" aria-labelledby="ptab-joo-1" data-ptabpanel="t1">
+  <div class="ptab-panel" id="ppanel-joo-about" role="tabpanel" aria-labelledby="ptab-joo-about" data-ptabpanel="about">
+    <section class="feature" aria-labelledby="feat-joo">
+      <h2 class="sec-h" id="feat-joo">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-joo.jpg" data-alt="주혜원, 기억의 비행 — 유화, 45.5×37.9cm" data-title="기억의 비행" data-meta="주혜원 · 2026 · Oil on canvas · 45.5×37.9cm">
+        <span class="plate-mat"><img src="img/w-joo.jpg" width="843" height="994" alt="주혜원, 기억의 비행 — 하늘을 나는 비행기와 파란 원피스의 소녀" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>주혜원</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">기억의 비행</span>
+          <span class="cap-meta">Oil on canvas · 45.5×37.9cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
+
+    <section class="bio" aria-labelledby="bio-joo">
+      <h2 class="sec-h" id="bio-joo">작가 약력</h2>
+      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+    </section>
+
+    <section class="note" aria-labelledby="note-joo">
+      <h2 class="sec-h" id="note-joo">작가 노트</h2>
+      <p>화폭 속 소녀는 어른이 되어가는 시간 속에서도 잃지 않고 간직해 온 순수한 내면의 초상입니다. 나무와 들꽃, 맑은 자연 풍경 속에 소녀의 시선을 가만히 놓아두며, 분주한 일상에서 잠시 멈추어 서서 우리가 품고 있던 순수한 바람과 다정한 기억의 온기를 건네고자 합니다.</p>
+    </section>
+  </div>
+
+  <div class="ptab-panel" id="ppanel-joo-works" role="tabpanel" aria-labelledby="ptab-joo-works" data-ptabpanel="works" hidden>
     <section class="works" aria-labelledby="works-joo">
       <p class="works-count" id="works-joo">작품 7점</p>
       <ol class="label-list">
@@ -1524,32 +1550,6 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     </section>
   </div>
 
-  <div class="ptab-panel" id="ppanel-joo-about" role="tabpanel" aria-labelledby="ptab-joo-about" data-ptabpanel="about" hidden>
-    <section class="feature" aria-labelledby="feat-joo">
-      <h2 class="sec-h" id="feat-joo">대표작</h2>
-      <button class="plate-btn" type="button" data-lightbox data-img="img/w-joo.jpg" data-alt="주혜원, 기억의 비행 — 유화, 45.5×37.9cm" data-title="기억의 비행" data-meta="주혜원 · 2026 · Oil on canvas · 45.5×37.9cm">
-        <span class="plate-mat"><img src="img/w-joo.jpg" width="843" height="994" alt="주혜원, 기억의 비행 — 하늘을 나는 비행기와 파란 원피스의 소녀" loading="lazy" decoding="async"></span>
-        <span class="cap-label">
-          <span class="cap-top"><span>주혜원</span><span>2026</span></span>
-          <span class="cap-rule" aria-hidden="true"></span>
-          <span class="cap-title">기억의 비행</span>
-          <span class="cap-meta">Oil on canvas · 45.5×37.9cm</span>
-        </span>
-      </button>
-      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-    </section>
-
-    <section class="bio" aria-labelledby="bio-joo">
-      <h2 class="sec-h" id="bio-joo">작가 약력</h2>
-      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
-    </section>
-
-    <section class="note" aria-labelledby="note-joo">
-      <h2 class="sec-h" id="note-joo">작가 노트</h2>
-      <p>화폭 속 소녀는 어른이 되어가는 시간 속에서도 잃지 않고 간직해 온 순수한 내면의 초상입니다. 나무와 들꽃, 맑은 자연 풍경 속에 소녀의 시선을 가만히 놓아두며, 분주한 일상에서 잠시 멈추어 서서 우리가 품고 있던 순수한 바람과 다정한 기억의 온기를 건네고자 합니다.</p>
-    </section>
-  </div>
-
 </section>
 
 <!-- ══════════════ 03 이미경 ══════════════ -->
@@ -1574,11 +1574,37 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   </div>
 
   <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
-    <button class="ptab is-active" type="button" role="tab" id="ptab-mik-1" aria-selected="true" aria-controls="ppanel-mik-1" data-ptab="t1">들판과 바람결</button>
-    <button class="ptab" type="button" role="tab" id="ptab-mik-about" aria-selected="false" aria-controls="ppanel-mik-about" data-ptab="about" tabindex="-1">작가 소개</button>
+    <button class="ptab is-active" type="button" role="tab" id="ptab-mik-about" aria-selected="true" aria-controls="ppanel-mik-about" data-ptab="about">작가 소개</button>
+    <button class="ptab" type="button" role="tab" id="ptab-mik-works" aria-selected="false" aria-controls="ppanel-mik-works" data-ptab="works" tabindex="-1">작품 소개</button>
   </div>
 
-  <div class="ptab-panel" id="ppanel-mik-1" role="tabpanel" aria-labelledby="ptab-mik-1" data-ptabpanel="t1">
+  <div class="ptab-panel" id="ppanel-mik-about" role="tabpanel" aria-labelledby="ptab-mik-about" data-ptabpanel="about">
+    <section class="feature" aria-labelledby="feat-mik">
+      <h2 class="sec-h" id="feat-mik">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-mik.jpg" data-alt="이미경, 바람이 머무는 언덕 — 아크릴, 116.8×80.3cm" data-title="바람이 머무는 언덕" data-meta="이미경 · 2026 · Acrylic on canvas · 116.8×80.3cm">
+        <span class="plate-mat"><img src="img/w-mik.jpg" width="1000" height="683" alt="이미경, 바람이 머무는 언덕 — 은빛 풀밭 능선과 두 그루 나무, 능선 끝에 앉은 사람" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>이미경</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">바람이 머무는 언덕</span>
+          <span class="cap-meta">Acrylic on canvas · 116.8×80.3cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
+
+    <section class="bio" aria-labelledby="bio-mik">
+      <h2 class="sec-h" id="bio-mik">작가 약력</h2>
+      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+    </section>
+
+    <section class="note" aria-labelledby="note-mik">
+      <h2 class="sec-h" id="note-mik">작가 노트</h2>
+      <p>은빛 들판과 나무, 바람결이 스치는 자연 풍경 속에서 삶에 지친 마음을 다독이는 휴식의 순간을 그립니다. 겹겹이 쌓인 아크릴의 질감과 들꽃 사이를 거니는 소녀의 시선을 따라가다 보면, 바쁜 일상을 잠시 내려놓고 숨을 고를 수 있는 고요한 쉼표와 마주하게 됩니다.</p>
+    </section>
+  </div>
+
+  <div class="ptab-panel" id="ppanel-mik-works" role="tabpanel" aria-labelledby="ptab-mik-works" data-ptabpanel="works" hidden>
     <section class="works" aria-labelledby="works-mik">
       <p class="works-count" id="works-mik">작품 8점</p>
       <ol class="label-list">
@@ -1650,32 +1676,6 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     </section>
   </div>
 
-  <div class="ptab-panel" id="ppanel-mik-about" role="tabpanel" aria-labelledby="ptab-mik-about" data-ptabpanel="about" hidden>
-    <section class="feature" aria-labelledby="feat-mik">
-      <h2 class="sec-h" id="feat-mik">대표작</h2>
-      <button class="plate-btn" type="button" data-lightbox data-img="img/w-mik.jpg" data-alt="이미경, 바람이 머무는 언덕 — 아크릴, 116.8×80.3cm" data-title="바람이 머무는 언덕" data-meta="이미경 · 2026 · Acrylic on canvas · 116.8×80.3cm">
-        <span class="plate-mat"><img src="img/w-mik.jpg" width="1000" height="683" alt="이미경, 바람이 머무는 언덕 — 은빛 풀밭 능선과 두 그루 나무, 능선 끝에 앉은 사람" loading="lazy" decoding="async"></span>
-        <span class="cap-label">
-          <span class="cap-top"><span>이미경</span><span>2026</span></span>
-          <span class="cap-rule" aria-hidden="true"></span>
-          <span class="cap-title">바람이 머무는 언덕</span>
-          <span class="cap-meta">Acrylic on canvas · 116.8×80.3cm</span>
-        </span>
-      </button>
-      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-    </section>
-
-    <section class="bio" aria-labelledby="bio-mik">
-      <h2 class="sec-h" id="bio-mik">작가 약력</h2>
-      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
-    </section>
-
-    <section class="note" aria-labelledby="note-mik">
-      <h2 class="sec-h" id="note-mik">작가 노트</h2>
-      <p>은빛 들판과 나무, 바람결이 스치는 자연 풍경 속에서 삶에 지친 마음을 다독이는 휴식의 순간을 그립니다. 겹겹이 쌓인 아크릴의 질감과 들꽃 사이를 거니는 소녀의 시선을 따라가다 보면, 바쁜 일상을 잠시 내려놓고 숨을 고를 수 있는 고요한 쉼표와 마주하게 됩니다.</p>
-    </section>
-  </div>
-
 </section>
 
 <!-- ══════════════ 04 김성연 ══════════════ -->
@@ -1700,11 +1700,37 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   </div>
 
   <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
-    <button class="ptab is-active" type="button" role="tab" id="ptab-kim-1" aria-selected="true" aria-controls="ppanel-kim-1" data-ptab="t1">꿈의 세계</button>
-    <button class="ptab" type="button" role="tab" id="ptab-kim-about" aria-selected="false" aria-controls="ppanel-kim-about" data-ptab="about" tabindex="-1">작가 소개</button>
+    <button class="ptab is-active" type="button" role="tab" id="ptab-kim-about" aria-selected="true" aria-controls="ppanel-kim-about" data-ptab="about">작가 소개</button>
+    <button class="ptab" type="button" role="tab" id="ptab-kim-works" aria-selected="false" aria-controls="ppanel-kim-works" data-ptab="works" tabindex="-1">작품 소개</button>
   </div>
 
-  <div class="ptab-panel" id="ppanel-kim-1" role="tabpanel" aria-labelledby="ptab-kim-1" data-ptabpanel="t1">
+  <div class="ptab-panel" id="ppanel-kim-about" role="tabpanel" aria-labelledby="ptab-kim-about" data-ptabpanel="about">
+    <section class="feature" aria-labelledby="feat-kim">
+      <h2 class="sec-h" id="feat-kim">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-kim.jpg" data-alt="김성연, 예감 — 유화, 116.7×91cm" data-title="예감" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
+        <span class="plate-mat"><img src="img/w-kim.jpg" width="1000" height="781" alt="김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>김성연</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">예감</span>
+          <span class="cap-meta">Oil on canvas · 116.7×91cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
+
+    <section class="bio" aria-labelledby="bio-kim">
+      <h2 class="sec-h" id="bio-kim">작가 약력</h2>
+      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+    </section>
+
+    <section class="note" aria-labelledby="note-kim">
+      <h2 class="sec-h" id="note-kim">작가 노트</h2>
+      <p>내면의 꿈과 자유로운 상상력이 다채로운 색채와 역동적인 붓터치로 펼쳐집니다. 구상과 추상이 어우러진 화면 속에 미래를 향한 설렘과 꿈의 실현이 주는 환희, 성장의 에너지를 담았습니다.</p>
+    </section>
+  </div>
+
+  <div class="ptab-panel" id="ppanel-kim-works" role="tabpanel" aria-labelledby="ptab-kim-works" data-ptabpanel="works" hidden>
     <section class="works" aria-labelledby="works-kim">
       <p class="works-count" id="works-kim">작품 8점</p>
       <ol class="label-list">
@@ -1773,32 +1799,6 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     </section>
   </div>
 
-  <div class="ptab-panel" id="ppanel-kim-about" role="tabpanel" aria-labelledby="ptab-kim-about" data-ptabpanel="about" hidden>
-    <section class="feature" aria-labelledby="feat-kim">
-      <h2 class="sec-h" id="feat-kim">대표작</h2>
-      <button class="plate-btn" type="button" data-lightbox data-img="img/w-kim.jpg" data-alt="김성연, 예감 — 유화, 116.7×91cm" data-title="예감" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
-        <span class="plate-mat"><img src="img/w-kim.jpg" width="1000" height="781" alt="김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상" loading="lazy" decoding="async"></span>
-        <span class="cap-label">
-          <span class="cap-top"><span>김성연</span><span>2026</span></span>
-          <span class="cap-rule" aria-hidden="true"></span>
-          <span class="cap-title">예감</span>
-          <span class="cap-meta">Oil on canvas · 116.7×91cm</span>
-        </span>
-      </button>
-      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-    </section>
-
-    <section class="bio" aria-labelledby="bio-kim">
-      <h2 class="sec-h" id="bio-kim">작가 약력</h2>
-      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
-    </section>
-
-    <section class="note" aria-labelledby="note-kim">
-      <h2 class="sec-h" id="note-kim">작가 노트</h2>
-      <p>내면의 꿈과 자유로운 상상력이 다채로운 색채와 역동적인 붓터치로 펼쳐집니다. 구상과 추상이 어우러진 화면 속에 미래를 향한 설렘과 꿈의 실현이 주는 환희, 성장의 에너지를 담았습니다.</p>
-    </section>
-  </div>
-
 </section>
 
 <!-- ══════════════ 05 이시복 ══════════════ -->
@@ -1823,11 +1823,43 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   </div>
 
   <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
-    <button class="ptab is-active" type="button" role="tab" id="ptab-sibok-1" aria-selected="true" aria-controls="ppanel-sibok-1" data-ptab="t1">소리의 형상</button>
-    <button class="ptab" type="button" role="tab" id="ptab-sibok-about" aria-selected="false" aria-controls="ppanel-sibok-about" data-ptab="about" tabindex="-1">작가 소개</button>
+    <button class="ptab is-active" type="button" role="tab" id="ptab-sibok-about" aria-selected="true" aria-controls="ppanel-sibok-about" data-ptab="about">작가 소개</button>
+    <button class="ptab" type="button" role="tab" id="ptab-sibok-works" aria-selected="false" aria-controls="ppanel-sibok-works" data-ptab="works" tabindex="-1">작품 소개</button>
   </div>
 
-  <div class="ptab-panel" id="ppanel-sibok-1" role="tabpanel" aria-labelledby="ptab-sibok-1" data-ptabpanel="t1">
+  <div class="ptab-panel" id="ppanel-sibok-about" role="tabpanel" aria-labelledby="ptab-sibok-about" data-ptabpanel="about">
+    <section class="feature" aria-labelledby="feat-sibok">
+      <h2 class="sec-h" id="feat-sibok">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-sibok.jpg" data-alt="이시복, Cadenza — 아크릴, 72.7×60.6cm" data-title="Cadenza" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
+        <span class="plate-mat"><img src="img/w-sibok.jpg" width="833" height="1000" alt="이시복, Cadenza — 어둠 속에서 첼로를 켜는 연주자" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>이시복</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">Cadenza</span>
+          <span class="cap-meta">Acrylic on canvas · 72.7×60.6cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
+
+    <section class="bio" aria-labelledby="bio-sibok">
+      <h2 class="sec-h" id="bio-sibok">작가 약력</h2>
+      <ul class="bio-list">
+        <li>개인전 1회</li>
+        <li>그룹전 2회</li>
+        <li>BAMA 아트페어 참여</li>
+        <li>겸재미술대전, 부산미술대전 등 입상</li>
+      </ul>
+      <p class="bio-note">※ 전 영산대 교수</p>
+    </section>
+
+    <section class="note" aria-labelledby="note-sibok">
+      <h2 class="sec-h" id="note-sibok">작가 노트</h2>
+      <p>보이지 않는 음악의 선율과 리듬, 그리고 연주자의 깊은 호흡을 시각적 형상으로 옮기는 작업에 집중해 왔습니다. 모든 반주가 멈추고 독주자만 남는 순간처럼, 거친 질감과 빛의 대비를 통해 소리가 남기는 깊은 울림과 몰입의 시간을 화폭에 담아내고자 했습니다.</p>
+    </section>
+  </div>
+
+  <div class="ptab-panel" id="ppanel-sibok-works" role="tabpanel" aria-labelledby="ptab-sibok-works" data-ptabpanel="works" hidden>
     <section class="works" aria-labelledby="works-sibok">
       <p class="works-count" id="works-sibok">작품 5점</p>
       <ol class="label-list">
@@ -1875,38 +1907,6 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
         </li>
       </ol>
       <p class="works-note">작품 5점 중 4점은 작품 사진을, 나머지 1점은 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.</p>
-    </section>
-  </div>
-
-  <div class="ptab-panel" id="ppanel-sibok-about" role="tabpanel" aria-labelledby="ptab-sibok-about" data-ptabpanel="about" hidden>
-    <section class="feature" aria-labelledby="feat-sibok">
-      <h2 class="sec-h" id="feat-sibok">대표작</h2>
-      <button class="plate-btn" type="button" data-lightbox data-img="img/w-sibok.jpg" data-alt="이시복, Cadenza — 아크릴, 72.7×60.6cm" data-title="Cadenza" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
-        <span class="plate-mat"><img src="img/w-sibok.jpg" width="833" height="1000" alt="이시복, Cadenza — 어둠 속에서 첼로를 켜는 연주자" loading="lazy" decoding="async"></span>
-        <span class="cap-label">
-          <span class="cap-top"><span>이시복</span><span>2026</span></span>
-          <span class="cap-rule" aria-hidden="true"></span>
-          <span class="cap-title">Cadenza</span>
-          <span class="cap-meta">Acrylic on canvas · 72.7×60.6cm</span>
-        </span>
-      </button>
-      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-    </section>
-
-    <section class="bio" aria-labelledby="bio-sibok">
-      <h2 class="sec-h" id="bio-sibok">작가 약력</h2>
-      <ul class="bio-list">
-        <li>개인전 1회</li>
-        <li>그룹전 2회</li>
-        <li>BAMA 아트페어 참여</li>
-        <li>겸재미술대전, 부산미술대전 등 입상</li>
-      </ul>
-      <p class="bio-note">※ 전 영산대 교수</p>
-    </section>
-
-    <section class="note" aria-labelledby="note-sibok">
-      <h2 class="sec-h" id="note-sibok">작가 노트</h2>
-      <p>보이지 않는 음악의 선율과 리듬, 그리고 연주자의 깊은 호흡을 시각적 형상으로 옮기는 작업에 집중해 왔습니다. 모든 반주가 멈추고 독주자만 남는 순간처럼, 거친 질감과 빛의 대비를 통해 소리가 남기는 깊은 울림과 몰입의 시간을 화폭에 담아내고자 했습니다.</p>
     </section>
   </div>
 
@@ -2266,12 +2266,8 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     "작가 약력이 곧 등록될 예정입니다.": "Artist biography coming soon.",
     "대표작": "Featured Work",
     "작품을 누르면 크게 볼 수 있습니다": "Tap the artwork to view it larger",
-    "돌에 핀 꽃": "Flowers on Stone",
-    "기억의 정원": "Garden of Memory",
-    "들판과 바람결": "Fields and Breeze",
-    "꿈의 세계": "A World of Dreams",
-    "소리의 형상": "Sound Takes Form",
     "작가 소개": "About the Artist",
+    "작품 소개": "Works",
     "작가 페이지 구분": "Artist page tabs",
     "작품 8점": "8 works",
     "작품 7점": "7 works",
@@ -2770,7 +2766,7 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   window.addEventListener('load', resetTopOnEntry);
   setTimeout(resetTopOnEntry, 60);
 
-  /* ── 작가 페이지 탭 (작가별 작품 테마 · 작가 소개, 탭 추가 확장 가능) ── */
+  /* ── 작가 페이지 탭 (작가 소개 · 작품 소개, 탭 추가 확장 가능) ── */
   function setArtistTab(panel, name, focusTab) {
     if (!panel) return;
     var tabs = Array.prototype.slice.call(panel.querySelectorAll('.ptab'));
@@ -2789,8 +2785,7 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   function resetArtistTabs() {
     ARTISTS.forEach(function (a) {
       var panel = document.getElementById('panel-' + a);
-      var first = panel ? panel.querySelector('.ptab') : null;
-      if (first) setArtistTab(panel, first.getAttribute('data-ptab'), false);
+      if (panel) setArtistTab(panel, 'about', false);
     });
   }
 
