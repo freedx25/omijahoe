@@ -852,6 +852,44 @@ main {
 .masked { filter: blur(3px); user-select: none; -webkit-user-select: none; letter-spacing: .02em; }
 .mask-note { font-size: 13.5px; color: var(--muted); }
 
+/* ── artist tabs: 작가별 작품 테마 · 작가 소개 ── */
+.ptabs {
+  display: flex;
+  gap: 4px;
+  max-width: 420px;
+  margin: 24px auto 0;
+  padding: 4px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+.ptab {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(15.5px, 4vw, 17px);
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition: background-color .16s ease, color .16s ease;
+}
+.ptab:hover { color: var(--ink); }
+.ptab:active { opacity: .75; }
+.ptab.is-active { background: var(--btn-bg); color: var(--btn-fg); }
+html[lang="en"] .ptab { font-size: clamp(13px, 3.3vw, 15px); letter-spacing: 0; padding: 0 8px; }
+.ptab-panel > :first-child { margin-top: 20px; }
+.ptab-panel .works { margin-top: 20px; padding-top: 0; border-top: 0; }
+.works-count { font-size: 14px; font-weight: 600; letter-spacing: .01em; color: var(--muted); }
+
 /* ── archive panel ── */
 .panel-head { text-align: center; padding: 28px 8px 4px; }
 .panel-title {
@@ -1315,95 +1353,97 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     <p class="artist-tag">동양과 서양의 경계에서 —<br>고향의 그리움과 나를 닮은 목마를 그리다</p>
   </div>
 
-  <section class="bio" aria-labelledby="bio-jang">
-    <h2 class="sec-h" id="bio-jang">작가 약력</h2>
-    <ul class="bio-list">
-      <li>개인전 6회</li>
-      <li>겸재미술대전, 부산미술대전, 구상전 등 입상</li>
-    </ul>
-    <p class="bio-note">※ 정신의학과 전문의</p>
-  </section>
+  <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
+    <button class="ptab is-active" type="button" role="tab" id="ptab-jang-1" aria-selected="true" aria-controls="ppanel-jang-1" data-ptab="t1">돌에 핀 꽃</button>
+    <button class="ptab" type="button" role="tab" id="ptab-jang-about" aria-selected="false" aria-controls="ppanel-jang-about" data-ptab="about" tabindex="-1">작가 소개</button>
+  </div>
 
-  <section class="note" aria-labelledby="note-jang">
-    <h2 class="sec-h" id="note-jang">작가 노트</h2>
-    <p>서양화의 깊은 물성과 동양화의 여백·정서 사이 어딘가에 머무는 고유한 울림을 탐구합니다. 지나온 시간과 고향을 향한 그리움을 거친 돌의 질감에 새기고, 그 틈에 피어난 분홍빛 꽃과 화폭 속 작은 목마에 작가 자신을 투영해 상처와 시련 속에서도 다시 피어나는 생명과 희망을 담아냅니다.</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-jang-1" role="tabpanel" aria-labelledby="ptab-jang-1" data-ptabpanel="t1">
+    <section class="works" aria-labelledby="works-jang">
+      <p class="works-count" id="works-jang">작품 8점</p>
+      <ol class="label-list">
+        <li class="label">
+          <div class="cap-top"><span>장수용</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">고향으로</p>
+          <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>장수용</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">마중</p>
+          <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>장수용</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">가을을 거닐다</p>
+          <p class="cap-meta">Mixed media on canvas · 53×46cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>장수용</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">꽃바람 부는 날</p>
+          <p class="cap-meta">Mixed media on canvas · 46×33cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>장수용</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">달 머물다</p>
+          <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>장수용</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">별꽃을 담다</p>
+          <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>장수용</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">소풍</p>
+          <p class="cap-meta">Mixed media on canvas · 65×53cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>장수용</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">아름다운 강산-소풍</p>
+          <p class="cap-meta">Mixed media on canvas · 130×97cm</p>
+        </li>
+      </ol>
+      <p class="works-note">대표작 외 8점의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
+    </section>
+  </div>
 
-  <section class="feature" aria-labelledby="feat-jang">
-    <h2 class="sec-h" id="feat-jang">대표작</h2>
-    <button class="plate-btn" type="button" data-lightbox data-img="img/w-jang.jpg" data-alt="장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm" data-title="내 마음에 꽃이 피면" data-meta="장수용 · 2026 · Mixed media on canvas · 53×46cm">
-      <span class="plate-mat"><img src="img/w-jang.jpg" width="844" height="1000" alt="장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃" loading="lazy" decoding="async"></span>
-      <span class="cap-label">
-        <span class="cap-top"><span>장수용</span><span>2026</span></span>
-        <span class="cap-rule" aria-hidden="true"></span>
-        <span class="cap-title">내 마음에 꽃이 피면</span>
-        <span class="cap-meta">Mixed media on canvas · 53×46cm</span>
-      </span>
-    </button>
-    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-jang-about" role="tabpanel" aria-labelledby="ptab-jang-about" data-ptabpanel="about" hidden>
+    <section class="feature" aria-labelledby="feat-jang">
+      <h2 class="sec-h" id="feat-jang">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-jang.jpg" data-alt="장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm" data-title="내 마음에 꽃이 피면" data-meta="장수용 · 2026 · Mixed media on canvas · 53×46cm">
+        <span class="plate-mat"><img src="img/w-jang.jpg" width="844" height="1000" alt="장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>장수용</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">내 마음에 꽃이 피면</span>
+          <span class="cap-meta">Mixed media on canvas · 53×46cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
 
-  <section class="works" aria-labelledby="works-jang">
-    <h2 class="sec-h" id="works-jang">이번 전시 출품작 <span class="count">9점</span></h2>
-    <ol class="label-list">
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">내 마음에 꽃이 피면 <span class="tag">대표작</span></p>
-        <p class="cap-meta">Mixed media on canvas · 53×46cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">고향으로</p>
-        <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">마중</p>
-        <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">가을을 거닐다</p>
-        <p class="cap-meta">Mixed media on canvas · 53×46cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">꽃바람 부는 날</p>
-        <p class="cap-meta">Mixed media on canvas · 46×33cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">달 머물다</p>
-        <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">별꽃을 담다</p>
-        <p class="cap-meta">Mixed media on canvas · 46×38cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">소풍</p>
-        <p class="cap-meta">Mixed media on canvas · 65×53cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>장수용</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">아름다운 강산-소풍</p>
-        <p class="cap-meta">Mixed media on canvas · 130×97cm</p>
-      </li>
-    </ol>
-    <p class="works-note">대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
-  </section>
+    <section class="bio" aria-labelledby="bio-jang">
+      <h2 class="sec-h" id="bio-jang">작가 약력</h2>
+      <ul class="bio-list">
+        <li>개인전 6회</li>
+        <li>겸재미술대전, 부산미술대전, 구상전 등 입상</li>
+      </ul>
+      <p class="bio-note">※ 정신의학과 전문의</p>
+    </section>
 
+    <section class="note" aria-labelledby="note-jang">
+      <h2 class="sec-h" id="note-jang">작가 노트</h2>
+      <p>서양화의 깊은 물성과 동양화의 여백·정서 사이 어딘가에 머무는 고유한 울림을 탐구합니다. 지나온 시간과 고향을 향한 그리움을 거친 돌의 질감에 새기고, 그 틈에 피어난 분홍빛 꽃과 화폭 속 작은 목마에 작가 자신을 투영해 상처와 시련 속에서도 다시 피어나는 생명과 희망을 담아냅니다.</p>
+    </section>
+  </div>
 
 </section>
 
@@ -1428,85 +1468,87 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     <p class="artist-tag">소녀와 자연이 머무는 기억의 정원 —<br>순수한 바람과 다정한 온기를 그리다</p>
   </div>
 
-  <section class="bio" aria-labelledby="bio-joo">
-    <h2 class="sec-h" id="bio-joo">작가 약력</h2>
-    <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
-  </section>
+  <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
+    <button class="ptab is-active" type="button" role="tab" id="ptab-joo-1" aria-selected="true" aria-controls="ppanel-joo-1" data-ptab="t1">기억의 정원</button>
+    <button class="ptab" type="button" role="tab" id="ptab-joo-about" aria-selected="false" aria-controls="ppanel-joo-about" data-ptab="about" tabindex="-1">작가 소개</button>
+  </div>
 
-  <section class="note" aria-labelledby="note-joo">
-    <h2 class="sec-h" id="note-joo">작가 노트</h2>
-    <p>화폭 속 소녀는 어른이 되어가는 시간 속에서도 잃지 않고 간직해 온 순수한 내면의 초상입니다. 나무와 들꽃, 맑은 자연 풍경 속에 소녀의 시선을 가만히 놓아두며, 분주한 일상에서 잠시 멈추어 서서 우리가 품고 있던 순수한 바람과 다정한 기억의 온기를 건네고자 합니다.</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-joo-1" role="tabpanel" aria-labelledby="ptab-joo-1" data-ptabpanel="t1">
+    <section class="works" aria-labelledby="works-joo">
+      <p class="works-count" id="works-joo">작품 7점</p>
+      <ol class="label-list">
+        <li class="label">
+          <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">다정한 조우</p>
+          <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">구름 사이의 호흡</p>
+          <p class="cap-meta">Oil on canvas · 53×45.5cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">앙상블</p>
+          <p class="cap-meta">Oil on canvas · 116.8×91cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">꿈의 동행</p>
+          <p class="cap-meta">Oil on canvas · 72.7×60.6cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">꿈을 건너는 아이</p>
+          <p class="cap-meta">Oil on canvas · 65.1×53cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">바람의 예감</p>
+          <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>주혜원</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">오후의 서막</p>
+          <p class="cap-meta">Oil on canvas · 53.0×45.5cm</p>
+        </li>
+      </ol>
+      <p class="works-note">대표작 외 7점의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
+    </section>
+  </div>
 
-  <section class="feature" aria-labelledby="feat-joo">
-    <h2 class="sec-h" id="feat-joo">대표작</h2>
-    <button class="plate-btn" type="button" data-lightbox data-img="img/w-joo.jpg" data-alt="주혜원, 기억의 비행 — 유화, 45.5×37.9cm" data-title="기억의 비행" data-meta="주혜원 · 2026 · Oil on canvas · 45.5×37.9cm">
-      <span class="plate-mat"><img src="img/w-joo.jpg" width="843" height="994" alt="주혜원, 기억의 비행 — 하늘을 나는 비행기와 파란 원피스의 소녀" loading="lazy" decoding="async"></span>
-      <span class="cap-label">
-        <span class="cap-top"><span>주혜원</span><span>2026</span></span>
-        <span class="cap-rule" aria-hidden="true"></span>
-        <span class="cap-title">기억의 비행</span>
-        <span class="cap-meta">Oil on canvas · 45.5×37.9cm</span>
-      </span>
-    </button>
-    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-joo-about" role="tabpanel" aria-labelledby="ptab-joo-about" data-ptabpanel="about" hidden>
+    <section class="feature" aria-labelledby="feat-joo">
+      <h2 class="sec-h" id="feat-joo">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-joo.jpg" data-alt="주혜원, 기억의 비행 — 유화, 45.5×37.9cm" data-title="기억의 비행" data-meta="주혜원 · 2026 · Oil on canvas · 45.5×37.9cm">
+        <span class="plate-mat"><img src="img/w-joo.jpg" width="843" height="994" alt="주혜원, 기억의 비행 — 하늘을 나는 비행기와 파란 원피스의 소녀" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>주혜원</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">기억의 비행</span>
+          <span class="cap-meta">Oil on canvas · 45.5×37.9cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
 
-  <section class="works" aria-labelledby="works-joo">
-    <h2 class="sec-h" id="works-joo">이번 전시 출품작 <span class="count">8점</span></h2>
-    <ol class="label-list">
-      <li class="label">
-        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">기억의 비행 <span class="tag">대표작</span></p>
-        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">다정한 조우</p>
-        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">구름 사이의 호흡</p>
-        <p class="cap-meta">Oil on canvas · 53×45.5cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">앙상블</p>
-        <p class="cap-meta">Oil on canvas · 116.8×91cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">꿈의 동행</p>
-        <p class="cap-meta">Oil on canvas · 72.7×60.6cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">꿈을 건너는 아이</p>
-        <p class="cap-meta">Oil on canvas · 65.1×53cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">바람의 예감</p>
-        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>주혜원</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">오후의 서막</p>
-        <p class="cap-meta">Oil on canvas · 53.0×45.5cm</p>
-      </li>
-    </ol>
-    <p class="works-note">대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.</p>
-  </section>
+    <section class="bio" aria-labelledby="bio-joo">
+      <h2 class="sec-h" id="bio-joo">작가 약력</h2>
+      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+    </section>
 
+    <section class="note" aria-labelledby="note-joo">
+      <h2 class="sec-h" id="note-joo">작가 노트</h2>
+      <p>화폭 속 소녀는 어른이 되어가는 시간 속에서도 잃지 않고 간직해 온 순수한 내면의 초상입니다. 나무와 들꽃, 맑은 자연 풍경 속에 소녀의 시선을 가만히 놓아두며, 분주한 일상에서 잠시 멈추어 서서 우리가 품고 있던 순수한 바람과 다정한 기억의 온기를 건네고자 합니다.</p>
+    </section>
+  </div>
 
 </section>
 
@@ -1531,106 +1573,108 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     <p class="artist-tag">들판과 바람결이 건네는 고요한 휴식 —<br>소녀와 자연이 머무는 쉼표를 그리다</p>
   </div>
 
-  <section class="bio" aria-labelledby="bio-mik">
-    <h2 class="sec-h" id="bio-mik">작가 약력</h2>
-    <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
-  </section>
+  <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
+    <button class="ptab is-active" type="button" role="tab" id="ptab-mik-1" aria-selected="true" aria-controls="ppanel-mik-1" data-ptab="t1">들판과 바람결</button>
+    <button class="ptab" type="button" role="tab" id="ptab-mik-about" aria-selected="false" aria-controls="ppanel-mik-about" data-ptab="about" tabindex="-1">작가 소개</button>
+  </div>
 
-  <section class="note" aria-labelledby="note-mik">
-    <h2 class="sec-h" id="note-mik">작가 노트</h2>
-    <p>은빛 들판과 나무, 바람결이 스치는 자연 풍경 속에서 삶에 지친 마음을 다독이는 휴식의 순간을 그립니다. 겹겹이 쌓인 아크릴의 질감과 들꽃 사이를 거니는 소녀의 시선을 따라가다 보면, 바쁜 일상을 잠시 내려놓고 숨을 고를 수 있는 고요한 쉼표와 마주하게 됩니다.</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-mik-1" role="tabpanel" aria-labelledby="ptab-mik-1" data-ptabpanel="t1">
+    <section class="works" aria-labelledby="works-mik">
+      <p class="works-count" id="works-mik">작품 8점</p>
+      <ol class="label-list">
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-breath-1.jpg" data-alt="이미경, 바람의 숨결 I — 아크릴, 53×45.5cm" data-title="바람의 숨결 I" data-meta="이미경 · 2026 · Acrylic on canvas · 53×45.5cm">
+            <span class="work-mat"><img src="img/w-mik-breath-1.jpg" width="1000" height="862" alt="이미경, 바람의 숨결 I — 회색 질감 바탕 위 흐드러지게 핀 흰 들꽃 다발" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이미경</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">바람의 숨결 I</p>
+          <p class="cap-meta">Acrylic on canvas · 53×45.5cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-yellow-light.jpg" data-alt="이미경, 침묵을 깨우는 노란 빛 — 아크릴, 90.9×72.7cm" data-title="침묵을 깨우는 노란 빛" data-meta="이미경 · 2026 · Acrylic on canvas · 90.9×72.7cm">
+            <span class="work-mat"><img src="img/w-mik-yellow-light.jpg" width="1000" height="797" alt="이미경, 침묵을 깨우는 노란 빛 — 회색 하늘 아래 앙상한 나무들, 노란 들꽃이 점점이 핀 들판" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이미경</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">침묵을 깨우는 노란 빛</p>
+          <p class="cap-meta">Acrylic on canvas · 90.9×72.7cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-serene-field.jpg" data-alt="이미경, 고요한 들판의 찬란함 — 아크릴, 90.9×65.1cm" data-title="고요한 들판의 찬란함" data-meta="이미경 · 2026 · Acrylic on canvas · 90.9×65.1cm">
+            <span class="work-mat"><img src="img/w-mik-serene-field.jpg" width="1000" height="709" alt="이미경, 고요한 들판의 찬란함 — 흰 들꽃이 가득한 초록 들판과 그 너머 짙푸른 물결" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이미경</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">고요한 들판의 찬란함</p>
+          <p class="cap-meta">Acrylic on canvas · 90.9×65.1cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-pink-afternoon.jpg" data-alt="이미경, 분홍빛의 오후 — 아크릴, 53.0×45.5cm" data-title="분홍빛의 오후" data-meta="이미경 · 2026 · Acrylic on canvas · 53.0×45.5cm">
+            <span class="work-mat"><img src="img/w-mik-pink-afternoon.jpg" width="1000" height="854" alt="이미경, 분홍빛의 오후 — 분홍빛 바탕 위 청화백자 화병에 꽂힌 파란 꽃과 흰 꽃" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이미경</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">분홍빛의 오후</p>
+          <p class="cap-meta">Acrylic on canvas · 53.0×45.5cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-fairytale.jpg" data-alt="이미경, 동화가 머무는 오후 — 아크릴, 130.3×97.0cm" data-title="동화가 머무는 오후" data-meta="이미경 · 2026 · Acrylic on canvas · 130.3×97.0cm">
+            <span class="work-mat"><img src="img/w-mik-fairytale.jpg" width="1000" height="735" alt="이미경, 동화가 머무는 오후 — 책장 앞에서 곰인형을 향해 손을 뻗은 소녀와 의자에 앉은 곰인형, 양탄자 위 고양이" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이미경</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">동화가 머무는 오후</p>
+          <p class="cap-meta">Acrylic on canvas · 130.3×97.0cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>이미경</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">푸른 찬가</p>
+          <p class="cap-meta">Acrylic on canvas · 53×45.5cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>이미경</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">하얀 꽃의 노래</p>
+          <p class="cap-meta">Acrylic on canvas · 45.5×33.4cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>이미경</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">찬란하게 피어나는 순간</p>
+          <p class="cap-meta">Acrylic on canvas · 45.5×37.9cm</p>
+        </li>
+      </ol>
+      <p class="works-note">작품 8점 중 5점은 작품 사진을, 나머지 3점은 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.</p>
+    </section>
+  </div>
 
-  <section class="feature" aria-labelledby="feat-mik">
-    <h2 class="sec-h" id="feat-mik">대표작</h2>
-    <button class="plate-btn" type="button" data-lightbox data-img="img/w-mik.jpg" data-alt="이미경, 바람이 머무는 언덕 — 아크릴, 116.8×80.3cm" data-title="바람이 머무는 언덕" data-meta="이미경 · 2026 · Acrylic on canvas · 116.8×80.3cm">
-      <span class="plate-mat"><img src="img/w-mik.jpg" width="1000" height="683" alt="이미경, 바람이 머무는 언덕 — 은빛 풀밭 능선과 두 그루 나무, 능선 끝에 앉은 사람" loading="lazy" decoding="async"></span>
-      <span class="cap-label">
-        <span class="cap-top"><span>이미경</span><span>2026</span></span>
-        <span class="cap-rule" aria-hidden="true"></span>
-        <span class="cap-title">바람이 머무는 언덕</span>
-        <span class="cap-meta">Acrylic on canvas · 116.8×80.3cm</span>
-      </span>
-    </button>
-    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-mik-about" role="tabpanel" aria-labelledby="ptab-mik-about" data-ptabpanel="about" hidden>
+    <section class="feature" aria-labelledby="feat-mik">
+      <h2 class="sec-h" id="feat-mik">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-mik.jpg" data-alt="이미경, 바람이 머무는 언덕 — 아크릴, 116.8×80.3cm" data-title="바람이 머무는 언덕" data-meta="이미경 · 2026 · Acrylic on canvas · 116.8×80.3cm">
+        <span class="plate-mat"><img src="img/w-mik.jpg" width="1000" height="683" alt="이미경, 바람이 머무는 언덕 — 은빛 풀밭 능선과 두 그루 나무, 능선 끝에 앉은 사람" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>이미경</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">바람이 머무는 언덕</span>
+          <span class="cap-meta">Acrylic on canvas · 116.8×80.3cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
 
-  <section class="works" aria-labelledby="works-mik">
-    <h2 class="sec-h" id="works-mik">이번 전시 출품작 <span class="count">9점</span></h2>
-    <ol class="label-list">
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-breath-1.jpg" data-alt="이미경, 바람의 숨결 I — 아크릴, 53×45.5cm" data-title="바람의 숨결 I" data-meta="이미경 · 2026 · Acrylic on canvas · 53×45.5cm">
-          <span class="work-mat"><img src="img/w-mik-breath-1.jpg" width="1000" height="862" alt="이미경, 바람의 숨결 I — 회색 질감 바탕 위 흐드러지게 핀 흰 들꽃 다발" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">바람의 숨결 I</p>
-        <p class="cap-meta">Acrylic on canvas · 53×45.5cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-yellow-light.jpg" data-alt="이미경, 침묵을 깨우는 노란 빛 — 아크릴, 90.9×72.7cm" data-title="침묵을 깨우는 노란 빛" data-meta="이미경 · 2026 · Acrylic on canvas · 90.9×72.7cm">
-          <span class="work-mat"><img src="img/w-mik-yellow-light.jpg" width="1000" height="797" alt="이미경, 침묵을 깨우는 노란 빛 — 회색 하늘 아래 앙상한 나무들, 노란 들꽃이 점점이 핀 들판" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">침묵을 깨우는 노란 빛</p>
-        <p class="cap-meta">Acrylic on canvas · 90.9×72.7cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-serene-field.jpg" data-alt="이미경, 고요한 들판의 찬란함 — 아크릴, 90.9×65.1cm" data-title="고요한 들판의 찬란함" data-meta="이미경 · 2026 · Acrylic on canvas · 90.9×65.1cm">
-          <span class="work-mat"><img src="img/w-mik-serene-field.jpg" width="1000" height="709" alt="이미경, 고요한 들판의 찬란함 — 흰 들꽃이 가득한 초록 들판과 그 너머 짙푸른 물결" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">고요한 들판의 찬란함</p>
-        <p class="cap-meta">Acrylic on canvas · 90.9×65.1cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-pink-afternoon.jpg" data-alt="이미경, 분홍빛의 오후 — 아크릴, 53.0×45.5cm" data-title="분홍빛의 오후" data-meta="이미경 · 2026 · Acrylic on canvas · 53.0×45.5cm">
-          <span class="work-mat"><img src="img/w-mik-pink-afternoon.jpg" width="1000" height="854" alt="이미경, 분홍빛의 오후 — 분홍빛 바탕 위 청화백자 화병에 꽂힌 파란 꽃과 흰 꽃" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">분홍빛의 오후</p>
-        <p class="cap-meta">Acrylic on canvas · 53.0×45.5cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-mik-fairytale.jpg" data-alt="이미경, 동화가 머무는 오후 — 아크릴, 130.3×97.0cm" data-title="동화가 머무는 오후" data-meta="이미경 · 2026 · Acrylic on canvas · 130.3×97.0cm">
-          <span class="work-mat"><img src="img/w-mik-fairytale.jpg" width="1000" height="735" alt="이미경, 동화가 머무는 오후 — 책장 앞에서 곰인형을 향해 손을 뻗은 소녀와 의자에 앉은 곰인형, 양탄자 위 고양이" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">동화가 머무는 오후</p>
-        <p class="cap-meta">Acrylic on canvas · 130.3×97.0cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">바람이 머무는 언덕 <span class="tag">대표작</span></p>
-        <p class="cap-meta">Acrylic on canvas · 116.8×80.3cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">푸른 찬가</p>
-        <p class="cap-meta">Acrylic on canvas · 53×45.5cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">하얀 꽃의 노래</p>
-        <p class="cap-meta">Acrylic on canvas · 45.5×33.4cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>이미경</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">찬란하게 피어나는 순간</p>
-        <p class="cap-meta">Acrylic on canvas · 45.5×37.9cm</p>
-      </li>
-    </ol>
-    <p class="works-note">출품작 9점 중 6점은 작품 사진을, 나머지는 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.</p>
-  </section>
+    <section class="bio" aria-labelledby="bio-mik">
+      <h2 class="sec-h" id="bio-mik">작가 약력</h2>
+      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+    </section>
 
+    <section class="note" aria-labelledby="note-mik">
+      <h2 class="sec-h" id="note-mik">작가 노트</h2>
+      <p>은빛 들판과 나무, 바람결이 스치는 자연 풍경 속에서 삶에 지친 마음을 다독이는 휴식의 순간을 그립니다. 겹겹이 쌓인 아크릴의 질감과 들꽃 사이를 거니는 소녀의 시선을 따라가다 보면, 바쁜 일상을 잠시 내려놓고 숨을 고를 수 있는 고요한 쉼표와 마주하게 됩니다.</p>
+    </section>
+  </div>
 
 </section>
 
@@ -1655,103 +1699,105 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     <p class="artist-tag">구상과 추상이 공존하는 세계 —<br>새로운 세계를 향한 꿈과 자유를 그리다</p>
   </div>
 
-  <section class="bio" aria-labelledby="bio-kim">
-    <h2 class="sec-h" id="bio-kim">작가 약력</h2>
-    <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
-  </section>
+  <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
+    <button class="ptab is-active" type="button" role="tab" id="ptab-kim-1" aria-selected="true" aria-controls="ppanel-kim-1" data-ptab="t1">꿈의 세계</button>
+    <button class="ptab" type="button" role="tab" id="ptab-kim-about" aria-selected="false" aria-controls="ppanel-kim-about" data-ptab="about" tabindex="-1">작가 소개</button>
+  </div>
 
-  <section class="note" aria-labelledby="note-kim">
-    <h2 class="sec-h" id="note-kim">작가 노트</h2>
-    <p>내면의 꿈과 자유로운 상상력이 다채로운 색채와 역동적인 붓터치로 펼쳐집니다. 구상과 추상이 어우러진 화면 속에 미래를 향한 설렘과 꿈의 실현이 주는 환희, 성장의 에너지를 담았습니다.</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-kim-1" role="tabpanel" aria-labelledby="ptab-kim-1" data-ptabpanel="t1">
+    <section class="works" aria-labelledby="works-kim">
+      <p class="works-count" id="works-kim">작품 8점</p>
+      <ol class="label-list">
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-dreamgirl.jpg" data-alt="김성연, 꿈 짓는 소녀 — 유화, 116.7×91cm" data-title="꿈 짓는 소녀" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
+            <span class="work-mat"><img src="img/w-kim-dreamgirl.jpg" width="775" height="1000" alt="김성연, 꿈 짓는 소녀 — 머리 위로 꽃과 새가 피어난 소녀의 옆모습" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>김성연</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">꿈 짓는 소녀</p>
+          <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-remember.jpg" data-alt="김성연, REMEMBER — 유화, 116.7×91cm" data-title="REMEMBER" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
+            <span class="work-mat"><img src="img/w-kim-remember.jpg" width="1000" height="786" alt="김성연, REMEMBER — 노란 반원과 푸른 물결, 분홍빛 붓터치가 어우러진 추상" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>김성연</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">REMEMBER</p>
+          <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-space-dream-1.jpg" data-alt="김성연, Space of Dream I — 유화, 90.9×72.7cm" data-title="Space of Dream I" data-meta="김성연 · 2026 · Oil on canvas · 90.9×72.7cm">
+            <span class="work-mat"><img src="img/w-kim-space-dream-1.jpg" width="1000" height="792" alt="김성연, Space of Dream I — 회색 붓결과 노란 붓터치, 흰 원이 어우러진 추상" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>김성연</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">Space of Dream I</p>
+          <p class="cap-meta">Oil on canvas · 90.9×72.7cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-space-dream-2.jpg" data-alt="김성연, Space of Dream II — 유화, 45.5×37.9cm" data-title="Space of Dream II" data-meta="김성연 · 2026 · Oil on canvas · 45.5×37.9cm">
+            <span class="work-mat"><img src="img/w-kim-space-dream-2.jpg" width="1000" height="825" alt="김성연, Space of Dream II — 푸른 바탕 위 노란 붓터치와 붉은 선이 어우러진 추상" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>김성연</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">Space of Dream II</p>
+          <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>김성연</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">Space of Dream</p>
+          <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>김성연</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">기다림 1</p>
+          <p class="cap-meta">Oil on canvas · 90.9×72.7cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>김성연</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">기다림 2</p>
+          <p class="cap-meta">Oil on canvas · 72.7×60.6cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>김성연</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">설레임</p>
+          <p class="cap-meta">Oil on canvas · 45.5×45.5cm</p>
+        </li>
+      </ol>
+      <p class="works-note">작품 8점 중 4점은 작품 사진을, 나머지 4점은 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.</p>
+    </section>
+  </div>
 
-  <section class="feature" aria-labelledby="feat-kim">
-    <h2 class="sec-h" id="feat-kim">대표작</h2>
-    <button class="plate-btn" type="button" data-lightbox data-img="img/w-kim.jpg" data-alt="김성연, 예감 — 유화, 116.7×91cm" data-title="예감" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
-      <span class="plate-mat"><img src="img/w-kim.jpg" width="1000" height="781" alt="김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상" loading="lazy" decoding="async"></span>
-      <span class="cap-label">
-        <span class="cap-top"><span>김성연</span><span>2026</span></span>
-        <span class="cap-rule" aria-hidden="true"></span>
-        <span class="cap-title">예감</span>
-        <span class="cap-meta">Oil on canvas · 116.7×91cm</span>
-      </span>
-    </button>
-    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-kim-about" role="tabpanel" aria-labelledby="ptab-kim-about" data-ptabpanel="about" hidden>
+    <section class="feature" aria-labelledby="feat-kim">
+      <h2 class="sec-h" id="feat-kim">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-kim.jpg" data-alt="김성연, 예감 — 유화, 116.7×91cm" data-title="예감" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
+        <span class="plate-mat"><img src="img/w-kim.jpg" width="1000" height="781" alt="김성연, 예감 — 노란 빛깔과 분홍·보랏빛이 어우러진 추상" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>김성연</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">예감</span>
+          <span class="cap-meta">Oil on canvas · 116.7×91cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
 
-  <section class="works" aria-labelledby="works-kim">
-    <h2 class="sec-h" id="works-kim">이번 전시 출품작 <span class="count">9점</span></h2>
-    <ol class="label-list">
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-dreamgirl.jpg" data-alt="김성연, 꿈 짓는 소녀 — 유화, 116.7×91cm" data-title="꿈 짓는 소녀" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
-          <span class="work-mat"><img src="img/w-kim-dreamgirl.jpg" width="775" height="1000" alt="김성연, 꿈 짓는 소녀 — 머리 위로 꽃과 새가 피어난 소녀의 옆모습" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">꿈 짓는 소녀</p>
-        <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-remember.jpg" data-alt="김성연, REMEMBER — 유화, 116.7×91cm" data-title="REMEMBER" data-meta="김성연 · 2026 · Oil on canvas · 116.7×91cm">
-          <span class="work-mat"><img src="img/w-kim-remember.jpg" width="1000" height="786" alt="김성연, REMEMBER — 노란 반원과 푸른 물결, 분홍빛 붓터치가 어우러진 추상" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">REMEMBER</p>
-        <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-space-dream-1.jpg" data-alt="김성연, Space of Dream I — 유화, 90.9×72.7cm" data-title="Space of Dream I" data-meta="김성연 · 2026 · Oil on canvas · 90.9×72.7cm">
-          <span class="work-mat"><img src="img/w-kim-space-dream-1.jpg" width="1000" height="792" alt="김성연, Space of Dream I — 회색 붓결과 노란 붓터치, 흰 원이 어우러진 추상" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">Space of Dream I</p>
-        <p class="cap-meta">Oil on canvas · 90.9×72.7cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-kim-space-dream-2.jpg" data-alt="김성연, Space of Dream II — 유화, 45.5×37.9cm" data-title="Space of Dream II" data-meta="김성연 · 2026 · Oil on canvas · 45.5×37.9cm">
-          <span class="work-mat"><img src="img/w-kim-space-dream-2.jpg" width="1000" height="825" alt="김성연, Space of Dream II — 푸른 바탕 위 노란 붓터치와 붉은 선이 어우러진 추상" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">Space of Dream II</p>
-        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">예감 <span class="tag">대표작</span></p>
-        <p class="cap-meta">Oil on canvas · 116.7×91cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">Space of Dream</p>
-        <p class="cap-meta">Oil on canvas · 45.5×37.9cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">기다림 1</p>
-        <p class="cap-meta">Oil on canvas · 90.9×72.7cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">기다림 2</p>
-        <p class="cap-meta">Oil on canvas · 72.7×60.6cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>김성연</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">설레임</p>
-        <p class="cap-meta">Oil on canvas · 45.5×45.5cm</p>
-      </li>
-    </ol>
-    <p class="works-note">출품작 9점 중 5점은 작품 사진을, 나머지는 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.</p>
-  </section>
+    <section class="bio" aria-labelledby="bio-kim">
+      <h2 class="sec-h" id="bio-kim">작가 약력</h2>
+      <p class="bio-empty">작가 약력이 곧 등록될 예정입니다.</p>
+    </section>
 
+    <section class="note" aria-labelledby="note-kim">
+      <h2 class="sec-h" id="note-kim">작가 노트</h2>
+      <p>내면의 꿈과 자유로운 상상력이 다채로운 색채와 역동적인 붓터치로 펼쳐집니다. 구상과 추상이 어우러진 화면 속에 미래를 향한 설렘과 꿈의 실현이 주는 환희, 성장의 에너지를 담았습니다.</p>
+    </section>
+  </div>
 
 </section>
 
@@ -1776,91 +1822,93 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     <p class="artist-tag">소리가 형상이 되는 순간 —<br>선율과 리듬을 화폭에 새기다</p>
   </div>
 
-  <section class="bio" aria-labelledby="bio-sibok">
-    <h2 class="sec-h" id="bio-sibok">작가 약력</h2>
-    <ul class="bio-list">
-      <li>개인전 1회</li>
-      <li>그룹전 2회</li>
-      <li>BAMA 아트페어 참여</li>
-      <li>겸재미술대전, 부산미술대전 등 입상</li>
-    </ul>
-    <p class="bio-note">※ 전 영산대 교수</p>
-  </section>
+  <div class="ptabs" role="tablist" aria-label="작가 페이지 구분">
+    <button class="ptab is-active" type="button" role="tab" id="ptab-sibok-1" aria-selected="true" aria-controls="ppanel-sibok-1" data-ptab="t1">소리의 형상</button>
+    <button class="ptab" type="button" role="tab" id="ptab-sibok-about" aria-selected="false" aria-controls="ppanel-sibok-about" data-ptab="about" tabindex="-1">작가 소개</button>
+  </div>
 
-  <section class="note" aria-labelledby="note-sibok">
-    <h2 class="sec-h" id="note-sibok">작가 노트</h2>
-    <p>보이지 않는 음악의 선율과 리듬, 그리고 연주자의 깊은 호흡을 시각적 형상으로 옮기는 작업에 집중해 왔습니다. 모든 반주가 멈추고 독주자만 남는 순간처럼, 거친 질감과 빛의 대비를 통해 소리가 남기는 깊은 울림과 몰입의 시간을 화폭에 담아내고자 했습니다.</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-sibok-1" role="tabpanel" aria-labelledby="ptab-sibok-1" data-ptabpanel="t1">
+    <section class="works" aria-labelledby="works-sibok">
+      <p class="works-count" id="works-sibok">작품 5점</p>
+      <ol class="label-list">
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-sibok-maestro.jpg" data-alt="이시복, Maestro — 아크릴, 72.7×60.6cm" data-title="Maestro" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
+            <span class="work-mat"><img src="img/w-sibok-maestro.jpg" width="833" height="1000" alt="이시복, Maestro — 지휘봉을 든 지휘자의 옆모습" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이시복</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">Maestro</p>
+          <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-sibok-keys-of-light.jpg" data-alt="이시복, 빛의 건반 위로 — 아크릴, 72.7×60.6cm" data-title="빛의 건반 위로" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
+            <span class="work-mat"><img src="img/w-sibok-keys-of-light.jpg" width="833" height="1000" alt="이시복, 빛의 건반 위로 — 고개를 숙이고 피아노를 치는 연주자" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이시복</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">빛의 건반 위로</p>
+          <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-sibok-muse.jpg" data-alt="이시복, 현의 뮤즈 — 아크릴, 72.7×60.6cm" data-title="현의 뮤즈" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
+            <span class="work-mat"><img src="img/w-sibok-muse.jpg" width="833" height="1000" alt="이시복, 현의 뮤즈 — 첼로를 품에 안은 여성 연주자" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이시복</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">현의 뮤즈</p>
+          <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+        </li>
+        <li class="label">
+          <button class="work-shot" type="button" data-lightbox data-img="img/w-sibok-night-adagio.jpg" data-alt="이시복, 밤의 아다지오 — 아크릴, 72.7×60.6cm" data-title="밤의 아다지오" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
+            <span class="work-mat"><img src="img/w-sibok-night-adagio.jpg" width="833" height="1000" alt="이시복, 밤의 아다지오 — 바이올린을 켜는 연주자" loading="lazy" decoding="async"></span>
+          </button>
+          <div class="cap-top"><span>이시복</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">밤의 아다지오</p>
+          <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
+        </li>
+        <li class="label">
+          <div class="cap-top"><span>이시복</span><span>2026</span></div>
+          <div class="cap-rule" aria-hidden="true"></div>
+          <p class="cap-title">미드나잇 세션</p>
+          <p class="cap-meta">Oil on canvas · 90.9×60.6cm</p>
+        </li>
+      </ol>
+      <p class="works-note">작품 5점 중 4점은 작품 사진을, 나머지 1점은 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.</p>
+    </section>
+  </div>
 
-  <section class="feature" aria-labelledby="feat-sibok">
-    <h2 class="sec-h" id="feat-sibok">대표작</h2>
-    <button class="plate-btn" type="button" data-lightbox data-img="img/w-sibok.jpg" data-alt="이시복, Cadenza — 아크릴, 72.7×60.6cm" data-title="Cadenza" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
-      <span class="plate-mat"><img src="img/w-sibok.jpg" width="833" height="1000" alt="이시복, Cadenza — 어둠 속에서 첼로를 켜는 연주자" loading="lazy" decoding="async"></span>
-      <span class="cap-label">
-        <span class="cap-top"><span>이시복</span><span>2026</span></span>
-        <span class="cap-rule" aria-hidden="true"></span>
-        <span class="cap-title">Cadenza</span>
-        <span class="cap-meta">Acrylic on canvas · 72.7×60.6cm</span>
-      </span>
-    </button>
-    <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
-  </section>
+  <div class="ptab-panel" id="ppanel-sibok-about" role="tabpanel" aria-labelledby="ptab-sibok-about" data-ptabpanel="about" hidden>
+    <section class="feature" aria-labelledby="feat-sibok">
+      <h2 class="sec-h" id="feat-sibok">대표작</h2>
+      <button class="plate-btn" type="button" data-lightbox data-img="img/w-sibok.jpg" data-alt="이시복, Cadenza — 아크릴, 72.7×60.6cm" data-title="Cadenza" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
+        <span class="plate-mat"><img src="img/w-sibok.jpg" width="833" height="1000" alt="이시복, Cadenza — 어둠 속에서 첼로를 켜는 연주자" loading="lazy" decoding="async"></span>
+        <span class="cap-label">
+          <span class="cap-top"><span>이시복</span><span>2026</span></span>
+          <span class="cap-rule" aria-hidden="true"></span>
+          <span class="cap-title">Cadenza</span>
+          <span class="cap-meta">Acrylic on canvas · 72.7×60.6cm</span>
+        </span>
+      </button>
+      <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
+    </section>
 
-  <section class="works" aria-labelledby="works-sibok">
-    <h2 class="sec-h" id="works-sibok">이번 전시 출품작 <span class="count">6점</span></h2>
-    <ol class="label-list">
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-sibok-maestro.jpg" data-alt="이시복, Maestro — 아크릴, 72.7×60.6cm" data-title="Maestro" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
-          <span class="work-mat"><img src="img/w-sibok-maestro.jpg" width="833" height="1000" alt="이시복, Maestro — 지휘봉을 든 지휘자의 옆모습" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이시복</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">Maestro</p>
-        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-sibok-keys-of-light.jpg" data-alt="이시복, 빛의 건반 위로 — 아크릴, 72.7×60.6cm" data-title="빛의 건반 위로" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
-          <span class="work-mat"><img src="img/w-sibok-keys-of-light.jpg" width="833" height="1000" alt="이시복, 빛의 건반 위로 — 고개를 숙이고 피아노를 치는 연주자" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이시복</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">빛의 건반 위로</p>
-        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-sibok-muse.jpg" data-alt="이시복, 현의 뮤즈 — 아크릴, 72.7×60.6cm" data-title="현의 뮤즈" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
-          <span class="work-mat"><img src="img/w-sibok-muse.jpg" width="833" height="1000" alt="이시복, 현의 뮤즈 — 첼로를 품에 안은 여성 연주자" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이시복</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">현의 뮤즈</p>
-        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
-      </li>
-      <li class="label">
-        <button class="work-shot" type="button" data-lightbox data-img="img/w-sibok-night-adagio.jpg" data-alt="이시복, 밤의 아다지오 — 아크릴, 72.7×60.6cm" data-title="밤의 아다지오" data-meta="이시복 · 2026 · Acrylic on canvas · 72.7×60.6cm">
-          <span class="work-mat"><img src="img/w-sibok-night-adagio.jpg" width="833" height="1000" alt="이시복, 밤의 아다지오 — 바이올린을 켜는 연주자" loading="lazy" decoding="async"></span>
-        </button>
-        <div class="cap-top"><span>이시복</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">밤의 아다지오</p>
-        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>이시복</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">Cadenza <span class="tag">대표작</span></p>
-        <p class="cap-meta">Acrylic on canvas · 72.7×60.6cm</p>
-      </li>
-      <li class="label">
-        <div class="cap-top"><span>이시복</span><span>2026</span></div>
-        <div class="cap-rule" aria-hidden="true"></div>
-        <p class="cap-title">미드나잇 세션</p>
-        <p class="cap-meta">Oil on canvas · 90.9×60.6cm</p>
-      </li>
-    </ol>
-    <p class="works-note">출품작 6점 중 5점은 작품 사진을, 나머지는 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.</p>
-  </section>
+    <section class="bio" aria-labelledby="bio-sibok">
+      <h2 class="sec-h" id="bio-sibok">작가 약력</h2>
+      <ul class="bio-list">
+        <li>개인전 1회</li>
+        <li>그룹전 2회</li>
+        <li>BAMA 아트페어 참여</li>
+        <li>겸재미술대전, 부산미술대전 등 입상</li>
+      </ul>
+      <p class="bio-note">※ 전 영산대 교수</p>
+    </section>
 
+    <section class="note" aria-labelledby="note-sibok">
+      <h2 class="sec-h" id="note-sibok">작가 노트</h2>
+      <p>보이지 않는 음악의 선율과 리듬, 그리고 연주자의 깊은 호흡을 시각적 형상으로 옮기는 작업에 집중해 왔습니다. 모든 반주가 멈추고 독주자만 남는 순간처럼, 거친 질감과 빛의 대비를 통해 소리가 남기는 깊은 울림과 몰입의 시간을 화폭에 담아내고자 했습니다.</p>
+    </section>
+  </div>
 
 </section>
 
@@ -2218,11 +2266,18 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     "작가 약력이 곧 등록될 예정입니다.": "Artist biography coming soon.",
     "대표작": "Featured Work",
     "작품을 누르면 크게 볼 수 있습니다": "Tap the artwork to view it larger",
-    "이번 전시 출품작": "Works in This Exhibition",
-    "9점": "9 works",
-    "8점": "8 works",
-    "6점": "6 works",
-    "대표작 외 출품작의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.": "Photographs of works other than the featured piece are still in preparation; they are introduced here first by the titles, media, and dimensions written on the venue labels.",
+    "돌에 핀 꽃": "Flowers on Stone",
+    "기억의 정원": "Garden of Memory",
+    "들판과 바람결": "Fields and Breeze",
+    "꿈의 세계": "A World of Dreams",
+    "소리의 형상": "Sound Takes Form",
+    "작가 소개": "About the Artist",
+    "작가 페이지 구분": "Artist page tabs",
+    "작품 8점": "8 works",
+    "작품 7점": "7 works",
+    "작품 5점": "5 works",
+    "대표작 외 8점의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.": "Photographs of the eight works other than the featured piece are still in preparation; they are introduced here first by the titles, media, and dimensions written on the venue labels.",
+    "대표작 외 7점의 작품 사진은 아직 준비 중이어서, 현장 캡션에 적힌 제목·재료·규격으로 먼저 소개합니다.": "Photographs of the seven works other than the featured piece are still in preparation; they are introduced here first by the titles, media, and dimensions written on the venue labels.",
     "장수용 작가": "Artist Jang Soo-yong",
     "장수용 작가 작업실 프로필 사진": "Studio portrait of artist Jang Soo-yong",
     "동양과 서양의 경계에서 —": "On the border between East and West —",
@@ -2284,8 +2339,8 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     "김성연, Space of Dream I — 회색 붓결과 노란 붓터치, 흰 원이 어우러진 추상": "Kim Sung-youn, Space of Dream I — an abstraction of grey brushwork, yellow touches and white circles",
     "김성연, Space of Dream II — 유화, 45.5×37.9cm": "Kim Sung-youn, Space of Dream II — oil on canvas, 45.5×37.9 cm",
     "김성연, Space of Dream II — 푸른 바탕 위 노란 붓터치와 붉은 선이 어우러진 추상": "Kim Sung-youn, Space of Dream II — an abstraction of yellow strokes and red lines on a blue ground",
-    "출품작 9점 중 5점은 작품 사진을, 나머지는 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.": "Five of the nine works are shown with photographs; the rest are introduced by the titles, media, and dimensions written on the venue labels.",
-    "출품작 9점 중 6점은 작품 사진을, 나머지는 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.": "Six of the nine works are shown with photographs; the rest are introduced by the titles, media, and dimensions written on the venue labels.",
+    "작품 8점 중 5점은 작품 사진을, 나머지 3점은 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.": "Five of the eight works are shown with photographs; the remaining three are introduced by the titles, media, and dimensions written on the venue labels.",
+    "작품 8점 중 4점은 작품 사진을, 나머지 4점은 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.": "Four of the eight works are shown with photographs; the remaining four are introduced by the titles, media, and dimensions written on the venue labels.",
     "이시복 작가": "Artist Lee Si-bok",
     "이시복 작가 작업실 프로필 사진": "Studio portrait of artist Lee Si-bok",
     "소리가 형상이 되는 순간 —": "The moment sound takes form —",
@@ -2303,7 +2358,7 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
     "이시복, 현의 뮤즈 — 첼로를 품에 안은 여성 연주자": "Lee Si-bok, Muse of the Strings — a woman holding a cello",
     "이시복, 밤의 아다지오 — 아크릴, 72.7×60.6cm": "Lee Si-bok, Adagio of the Night — acrylic on canvas, 72.7×60.6 cm",
     "이시복, 밤의 아다지오 — 바이올린을 켜는 연주자": "Lee Si-bok, Adagio of the Night — a violinist playing",
-    "출품작 6점 중 5점은 작품 사진을, 나머지는 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.": "Five of the six works are shown with photographs; the rest are introduced by the titles, media, and dimensions written on the venue labels.",
+    "작품 5점 중 4점은 작품 사진을, 나머지 1점은 현장 캡션에 적힌 제목·재료·규격으로 소개합니다.": "Four of the five works are shown with photographs; the remaining one is introduced by the titles, media, and dimensions written on the venue labels.",
     "소식 · 제1회 정기전 (2026)": "News · 1st Annual Exhibition (2026)",
     "소식 · 전시": "News · Exhibition",
     "제1회 정기전": "1st Annual Exhibition",
@@ -2642,6 +2697,7 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
       if (panel) panel.hidden = (p !== name);
     });
     currentPage = name;
+    resetArtistTabs();
     setNavState();
     try { sessionStorage.setItem(PAGE_KEY, name); } catch (e) {}
     try {
@@ -2713,6 +2769,48 @@ html[lang="en"] .press-summary p { line-height: 1.78; }
   resetTopOnEntry();
   window.addEventListener('load', resetTopOnEntry);
   setTimeout(resetTopOnEntry, 60);
+
+  /* ── 작가 페이지 탭 (작가별 작품 테마 · 작가 소개, 탭 추가 확장 가능) ── */
+  function setArtistTab(panel, name, focusTab) {
+    if (!panel) return;
+    var tabs = Array.prototype.slice.call(panel.querySelectorAll('.ptab'));
+    tabs.forEach(function (b) {
+      var on = b.getAttribute('data-ptab') === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+      if (on && focusTab) b.focus();
+    });
+    Array.prototype.slice.call(panel.querySelectorAll('.ptab-panel')).forEach(function (p) {
+      p.hidden = p.getAttribute('data-ptabpanel') !== name;
+    });
+  }
+
+  function resetArtistTabs() {
+    ARTISTS.forEach(function (a) {
+      var panel = document.getElementById('panel-' + a);
+      var first = panel ? panel.querySelector('.ptab') : null;
+      if (first) setArtistTab(panel, first.getAttribute('data-ptab'), false);
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.ptab') : null;
+    if (!btn) return;
+    setArtistTab(btn.closest('.panel'), btn.getAttribute('data-ptab'), false);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!e.target || !e.target.classList || !e.target.classList.contains('ptab')) return;
+    var key = e.key;
+    if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'Home' && key !== 'End') return;
+    e.preventDefault();
+    var bar = e.target.closest('.ptabs');
+    var tabs = Array.prototype.slice.call(bar.querySelectorAll('.ptab'));
+    var i = tabs.indexOf(e.target);
+    var next = key === 'Home' ? 0 : key === 'End' ? tabs.length - 1 : (i + (key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    setArtistTab(e.target.closest('.panel'), tabs[next].getAttribute('data-ptab'), true);
+  });
 
   /* ── 라이트박스 ── */
   var lb = document.getElementById('lightbox');
