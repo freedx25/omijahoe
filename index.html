@@ -12,12 +12,17 @@
   ------------------------------------------------------------
   기본: 1️⃣ 화이트 큐브 (White Cube) — 흰 벽 #FAFAFA, 헤어라인 #E5E5E5,
         딥 차콜 잉크 #141414, 그림자 없는 라벨 카드. 홈 · 소식 · 방명록 ·
-        네 작가(장수용 · 주혜원 · 이미경 · 김성연).
+        세 작가(장수용 · 주혜원 · 이미경).
   이시복 페이지(#sibok)만: 3️⃣ 다크 룸 (Dark Gallery / Charcoal) —
         차콜 블랙 벽 #161618, 매트 블랙 카드 #1F1F22 · 매트 #1B1B1E,
         아이보리 잉크 #F0EDE6, 미세한 웜 골드 포인트 #C8A96A,
         천장 스포트라이트가 벽 상단에 떨어지는 듯한 옅은 웜 글로우.
         showPage() 가 body.theme-darkroom 을 붙이고 떼는 것으로 전환한다.
+  김성연 페이지(#kim)만: 4️⃣ 라벤더 룸 (Lavender Gallery) —
+        연한 라벤더 벽 #F3EEFA, 화이트 카드 #FFFFFF · 화이트 매트 #FFFFFF,
+        플럼 잉크 #1A1625, 딥 플럼 포인트 #5E3F91, 라벤더 헤어라인 #DCD1EC,
+        천장 조명이 벽 상단에 부드럽게 내려앉는 듯한 옅은 화이트 글로우.
+        showPage() 가 body.theme-lavender 를 붙이고 떼는 것으로 전환한다.
   자동 다크모드(prefers-color-scheme)는 쓰지 않는다 — 화이트 큐브가 기본으로 고정.
 */
 :root {
@@ -1210,6 +1215,64 @@ body.theme-darkroom {
 .theme-darkroom .lb-meta,
 .theme-darkroom .lb-desc { color: rgba(240, 237, 230, .74); }
 .theme-darkroom .lb-close { background: rgba(42, 42, 47, .88); border-color: rgba(200, 169, 106, .45); color: var(--ink); }
+
+/* ══════════════════════════════════════════════════════════════
+   4️⃣ 라벤더 룸 (Lavender Gallery) — 김성연 페이지 전용
+   body.theme-lavender 가 붙은 동안에만 모든 팔레트를 갈아 끼운다.
+   벽 #F3EEFA · 카드 #FFFFFF · 매트 #FFFFFF · 잉크 #1A1625 · 포인트 #5E3F91
+   ══════════════════════════════════════════════════════════════ */
+html.theme-lavender,
+body.theme-lavender {
+  color-scheme: light;
+  --paper: #F3EEFA;      /* soft lavender wall */
+  --raised: #FFFFFF;     /* white label card */
+  --mat: #FFFFFF;        /* white artwork mat */
+  --ink: #1A1625;        /* plum ink */
+  --ink2: #3D3550;
+  --muted: #625870;
+  --line: #DCD1EC;       /* lavender-gray hairline */
+  --line2: #EAE3F5;
+  --accent: #5E3F91;     /* deep plum */
+  --ok: #2F5D4B;
+  --btn-bg: #4A3378;
+  --btn-fg: #FFFFFF;
+  --c1: #E8DFF6; --c2: #D8C8F0; --c3: #BEA7E4; --c4: #9F82D2; --c5: #7C5DB6;
+  --shadow: 0 1px 2px rgba(46, 28, 84, .06), 0 10px 26px rgba(46, 28, 84, .07);
+}
+html.theme-lavender { background: #F3EEFA; }
+/* 천장 조명이 라벤더 벽 상단에 부드럽게 내려앉는 듯한 아주 옅은 화이트 글로우 */
+body.theme-lavender {
+  background-color: #F3EEFA;
+  background-image: radial-gradient(ellipse 1200px 620px at 50% -40px, rgba(255, 255, 255, .72) 0%, rgba(255, 255, 255, 0) 64%);
+  background-repeat: no-repeat;
+}
+/* 고정 상단 헤더: 같은 벽에 이어지고, 옅은 빛이 헤더 위에서 떨어진다 */
+.theme-lavender .top {
+  background-color: var(--paper);
+  background-image: radial-gradient(ellipse 1000px 240px at 50% -120px, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 72%);
+  background-repeat: no-repeat;
+}
+/* 상단 5색 띠(--c1..--c5)는 연한 라벤더에서 짙은 플럼까지 그대로 흐른다 */
+/* 활성 탭 알약: 딥 플럼 #4A3378 + 흰 글씨 */
+.theme-lavender .lang-btn[aria-pressed="true"],
+.theme-lavender .ptab.is-active,
+.theme-lavender .artist-switch a[aria-current="page"] {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: inset 0 0 0 1px rgba(190, 167, 228, .38);
+}
+.theme-lavender .ptab:hover { color: var(--ink); }
+.theme-lavender .ptabs { background: var(--raised); border-color: var(--line); }
+.theme-lavender .lang { background: var(--raised); border-color: var(--line); }
+.theme-lavender .subbar { background: var(--raised); }
+.theme-lavender .bio { border-top-color: var(--accent); }
+/* 라이트박스 — 작품만 또렷하게, 배경은 플럼 차콜 */
+.theme-lavender .lightbox { background: rgba(22, 15, 36, .975); }
+.theme-lavender .lb-img { background: var(--mat); border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(22, 15, 36, .5), 0 26px 60px rgba(22, 15, 36, .65); }
+.theme-lavender .lb-cap { color: #F6F1FA; }
+.theme-lavender .lb-meta,
+.theme-lavender .lb-desc { color: rgba(240, 232, 250, .78); }
+.theme-lavender .lb-close { background: rgba(58, 40, 92, .86); border-color: rgba(190, 167, 228, .55); color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -2747,13 +2810,16 @@ body.theme-darkroom {
     else if (openMenu) setMenu(null, false);
   }
 
-  /* ── 갤러리 테마: 이시복 페이지(#sibok)만 다크 룸, 나머지는 화이트 큐브 ── */
+  /* ── 갤러리 테마: #sibok 다크 룸 · #kim 라벤더 룸 · 나머지는 화이트 큐브 ── */
   var metaTheme = document.querySelector('meta[name="theme-color"]');
   function applyTheme(name) {
     var dark = (name === 'sibok');
+    var lavender = (name === 'kim');
     document.body.classList.toggle('theme-darkroom', dark);
     document.documentElement.classList.toggle('theme-darkroom', dark);
-    if (metaTheme) metaTheme.setAttribute('content', dark ? '#161618' : '#FAFAFA');
+    document.body.classList.toggle('theme-lavender', lavender);
+    document.documentElement.classList.toggle('theme-lavender', lavender);
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#161618' : (lavender ? '#F3EEFA' : '#FAFAFA'));
   }
 
   function showPage(name, noScroll) {
