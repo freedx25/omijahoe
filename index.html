@@ -11,8 +11,11 @@
   오미자회 공식 홈페이지 — 두 개의 갤러리 벽 (dual gallery)
   ------------------------------------------------------------
   기본: 1️⃣ 화이트 큐브 (White Cube) — 흰 벽 #FAFAFA, 헤어라인 #E5E5E5,
-        딥 차콜 잉크 #141414, 그림자 없는 라벨 카드. 홈 · 소식 · 방명록 ·
-        세 작가(장수용 · 주혜원 · 이미경).
+        딥 차콜 잉크 #141414, 그림자 없는 라벨 카드. 홈 · 소식 · 방명록.
+  장수용 페이지(#jang)만: 5️⃣ 목탄 스케치 (Charcoal on Sketch Paper) —
+        따뜻한 재색 스케치지 벽 #EAE7E1(미세한 종이 결·가장자리 목탄 번짐),
+        따뜻한 흰 카드 #FCFBFA, 목탄 잉크 #1C1B19, 그래파이트 포인트 #3E3B36,
+        모노크롬 목탄 상단 띠. showPage() 가 body.theme-charcoal 을 붙이고 뗀다.
   이시복 페이지(#sibok)만: 3️⃣ 다크 룸 (Dark Gallery / Charcoal) —
         차콜 블랙 벽 #161618, 매트 블랙 카드 #1F1F22 · 매트 #1B1B1E,
         아이보리 잉크 #F0EDE6, 미세한 웜 골드 포인트 #C8A96A,
@@ -23,12 +26,21 @@
         플럼 잉크 #1A1625, 딥 플럼 포인트 #5E3F91, 라벤더 헤어라인 #DCD1EC,
         천장 조명이 벽 상단에 부드럽게 내려앉는 듯한 옅은 화이트 글로우.
         showPage() 가 body.theme-lavender 를 붙이고 떼는 것으로 전환한다.
+  이미경 페이지(#mik)만: 6️⃣ 소프트 블러시 (Soft Blush Pink) —
+        연분홍 벽 #FBF1F3, 화이트 카드 #FFFFFF · 매트 #FFFFFF,
+        딥 로즈 잉크 #24181C, 딥 로즈 포인트 #9B4A62, 블러시 헤어라인 #EDD7DC,
+        벽 상단에 조용히 번지는 옅은 화이트-로즈 글로우.
+        showPage() 가 body.theme-blush 를 붙이고 떼는 것으로 전환한다.
+  주혜원 페이지(#joo)만: 7️⃣ 파스텔 믹스 (Pastel Mix) —
+        펄 벽 #F9F8FC 위로 피치·민트·하늘·라벤더 수채 안개가 옅게 번지고,
+        화이트 카드 #FFFFFF, 슬레이트 플럼 잉크 #1E1D26, 페리윙클 포인트 #5C5A92,
+        5색 파스텔 상단 띠. showPage() 가 body.theme-pastel 을 붙이고 떼는 것으로 전환한다.
   자동 다크모드(prefers-color-scheme)는 쓰지 않는다 — 화이트 큐브가 기본으로 고정.
 */
 :root {
   color-scheme: light;
   /* ── 1️⃣ 화이트 큐브 (White Cube) — 기본 ── */
-  --paper: #FAFAFA;      /* wall */
+  --paper: #FAFAFA;      /* wall (홈 · 소식 · 방명록) */
   --raised: #FFFFFF;     /* label card */
   --mat: #FFFFFF;        /* artwork mat */
   --ink: #141414;        /* deep charcoal ink */
@@ -1203,7 +1215,7 @@ body.theme-darkroom {
   color: var(--btn-fg);
   box-shadow: inset 0 0 0 1px rgba(200, 169, 106, .42);
 }
-.theme-darkroom .ptab:hover { color: var(--ink); }
+.theme-darkroom .ptab:not(.is-active):hover { color: var(--ink); }
 .theme-darkroom .ptabs { background: var(--raised); border-color: var(--line); }
 .theme-darkroom .lang { background: var(--raised); }
 .theme-darkroom .subbar { background: var(--raised); }
@@ -1261,7 +1273,7 @@ body.theme-lavender {
   color: var(--btn-fg);
   box-shadow: inset 0 0 0 1px rgba(190, 167, 228, .38);
 }
-.theme-lavender .ptab:hover { color: var(--ink); }
+.theme-lavender .ptab:not(.is-active):hover { color: var(--ink); }
 .theme-lavender .ptabs { background: var(--raised); border-color: var(--line); }
 .theme-lavender .lang { background: var(--raised); border-color: var(--line); }
 .theme-lavender .subbar { background: var(--raised); }
@@ -1273,6 +1285,193 @@ body.theme-lavender {
 .theme-lavender .lb-meta,
 .theme-lavender .lb-desc { color: rgba(240, 232, 250, .78); }
 .theme-lavender .lb-close { background: rgba(58, 40, 92, .86); border-color: rgba(190, 167, 228, .55); color: #FFFFFF; }
+
+/* ══════════════════════════════════════════════════════════════
+   5️⃣ 목탄 스케치 (Charcoal on Sketch Paper) — 장수용 페이지 전용
+   body.theme-charcoal 이 붙은 동안에만 모든 팔레트를 갈아 끼운다.
+   벽 #EAE7E1 + 종이 결·목탄 번짐 · 카드 #FCFBFA · 매트 #FCFBFA · 잉크 #1C1B19 · 포인트 #3E3B36
+   ══════════════════════════════════════════════════════════════ */
+html.theme-charcoal,
+body.theme-charcoal {
+  color-scheme: light;
+  --paper: #EAE7E1;      /* warm ash sketch paper */
+  --raised: #FCFBFA;     /* warm-white label card */
+  --mat: #FCFBFA;        /* warm-white artwork mat */
+  --ink: #1C1B19;        /* deep charcoal ink */
+  --ink2: #3A3834;
+  --muted: #5F5B54;
+  --line: #C8C3BA;       /* graphite hairline */
+  --line2: #D6D2CA;
+  --accent: #3E3B36;     /* charcoal graphite */
+  --ok: #2F5D4B;
+  --btn-bg: #262421;
+  --btn-fg: #F7F5F1;
+  --c1: #DCD8D1; --c2: #BCB7AE; --c3: #928D84; --c4: #5E5A53; --c5: #2B2926;
+  --shadow: 0 1px 2px rgba(28, 27, 25, .08), 0 10px 26px rgba(28, 27, 25, .10);
+}
+html.theme-charcoal { background: #EAE7E1; }
+/* 목탄을 문지른 듯한 거친 스케치지 — 미세한 종이 결 + 상단의 옅은 빛 + 아래 가장자리 목탄 번짐 */
+body.theme-charcoal {
+  background-color: #EAE7E1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.075'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 1200px 620px at 50% -40px, rgba(253, 252, 250, .72) 0%, rgba(253, 252, 250, 0) 64%),
+    radial-gradient(ellipse 820px 560px at 0% 101%, rgba(62, 59, 54, .12) 0%, rgba(62, 59, 54, 0) 70%),
+    radial-gradient(ellipse 820px 560px at 100% 101%, rgba(62, 59, 54, .10) 0%, rgba(62, 59, 54, 0) 70%);
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+/* 고정 상단 헤더: 같은 스케치지 결 위에 옅은 빛이 내려앉는다 */
+.theme-charcoal .top {
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.075'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 1000px 240px at 50% -120px, rgba(253, 252, 250, .78) 0%, rgba(253, 252, 250, 0) 72%);
+  background-repeat: repeat, no-repeat;
+}
+/* 상단 5색 띠(--c1..--c5)는 종이 회색에서 짙은 목탄까지 모노크롬으로 흐른다 */
+/* 활성 탭 알약: 짙은 목탄 #262421 + 따뜻한 흰 글씨 */
+.theme-charcoal .lang-btn[aria-pressed="true"],
+.theme-charcoal .ptab.is-active,
+.theme-charcoal .artist-switch a[aria-current="page"] {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: inset 0 0 0 1px rgba(188, 183, 174, .38);
+}
+.theme-charcoal .ptab:not(.is-active):hover { color: var(--ink); }
+.theme-charcoal .ptabs { background: var(--raised); border-color: var(--line); }
+.theme-charcoal .lang { background: var(--raised); border-color: var(--line); }
+.theme-charcoal .subbar { background: var(--raised); }
+.theme-charcoal .bio { border-top-color: var(--accent); }
+/* 라이트박스 — 무광한 따뜻한 목탄색 전시장 */
+.theme-charcoal .lightbox { background: rgba(24, 23, 21, .975); }
+.theme-charcoal .lb-img { background: var(--mat); border: 1px solid rgba(214, 210, 202, .32); box-shadow: 0 2px 6px rgba(24, 23, 21, .55), 0 26px 60px rgba(24, 23, 21, .7); }
+.theme-charcoal .lb-cap { color: #F7F5F1; }
+.theme-charcoal .lb-meta,
+.theme-charcoal .lb-desc { color: rgba(247, 245, 241, .76); }
+.theme-charcoal .lb-close { background: rgba(48, 46, 42, .88); border-color: rgba(188, 183, 174, .5); color: #F7F5F1; }
+
+/* ══════════════════════════════════════════════════════════════
+   6️⃣ 소프트 블러시 (Soft Blush Pink) — 이미경 페이지 전용
+   body.theme-blush 가 붙은 동안에만 모든 팔레트를 갈아 끼운다.
+   벽 #FBF1F3 · 카드 #FFFFFF · 매트 #FFFFFF · 잉크 #24181C · 포인트 #9B4A62
+   ══════════════════════════════════════════════════════════════ */
+html.theme-blush,
+body.theme-blush {
+  color-scheme: light;
+  --paper: #FBF1F3;      /* airy gallery blush wall */
+  --raised: #FFFFFF;     /* white label card */
+  --mat: #FFFFFF;        /* white artwork mat */
+  --ink: #24181C;        /* deep rose-black ink */
+  --ink2: #4A343B;
+  --muted: #6E565E;
+  --line: #EDD7DC;       /* blush hairline */
+  --line2: #F3E4E8;
+  --accent: #9B4A62;     /* deep rose */
+  --ok: #2F5D4B;
+  --btn-bg: #7A3A4E;
+  --btn-fg: #FFFFFF;
+  --c1: #F6DFE5; --c2: #ECC7D1; --c3: #DCA5B5; --c4: #C47F95; --c5: #9B4A62;
+  --shadow: 0 1px 2px rgba(120, 50, 70, .05), 0 10px 26px rgba(120, 50, 70, .07);
+}
+html.theme-blush { background: #FBF1F3; }
+/* 천장 조명이 연분홍 벽 상단에 조용히 번지는 듯한 아주 옅은 화이트-로즈 글로우 */
+body.theme-blush {
+  background-color: #FBF1F3;
+  background-image: radial-gradient(ellipse 1200px 620px at 50% -40px, rgba(255, 248, 250, .86) 0%, rgba(255, 248, 250, 0) 64%);
+  background-repeat: no-repeat;
+}
+/* 고정 상단 헤더: 같은 연분홍 벽에 옅은 빛이 헤더 위에서 떨어진다 */
+.theme-blush .top {
+  background-color: var(--paper);
+  background-image: radial-gradient(ellipse 1000px 240px at 50% -120px, rgba(255, 248, 250, .9) 0%, rgba(255, 248, 250, 0) 72%);
+  background-repeat: no-repeat;
+}
+/* 상단 5색 띠(--c1..--c5)는 연한 블러시에서 딥 로즈까지 그대로 흐른다 */
+/* 활성 탭 알약: 딥 로즈 #7A3A4E + 흰 글씨 */
+.theme-blush .lang-btn[aria-pressed="true"],
+.theme-blush .ptab.is-active,
+.theme-blush .artist-switch a[aria-current="page"] {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: inset 0 0 0 1px rgba(220, 165, 181, .42);
+}
+.theme-blush .ptab:not(.is-active):hover { color: var(--ink); }
+.theme-blush .ptabs { background: var(--raised); border-color: var(--line); }
+.theme-blush .lang { background: var(--raised); border-color: var(--line); }
+.theme-blush .subbar { background: var(--raised); }
+.theme-blush .bio { border-top-color: var(--accent); }
+/* 라이트박스 — 작품만 또렷하게, 배경은 딥 로즈 차콜 */
+.theme-blush .lightbox { background: rgba(28, 16, 20, .975); }
+.theme-blush .lb-img { background: var(--mat); border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(28, 16, 20, .5), 0 26px 60px rgba(28, 16, 20, .65); }
+.theme-blush .lb-cap { color: #FDF3F5; }
+.theme-blush .lb-meta,
+.theme-blush .lb-desc { color: rgba(253, 240, 243, .78); }
+.theme-blush .lb-close { background: rgba(74, 32, 46, .88); border-color: rgba(236, 199, 209, .55); color: #FFFFFF; }
+
+/* ══════════════════════════════════════════════════════════════
+   7️⃣ 파스텔 믹스 (Pastel Mix) — 주혜원 페이지 전용
+   body.theme-pastel 이 붙은 동안에만 모든 팔레트를 갈아 끼운다.
+   펄 벽 #F9F8FC + 피치·민트·하늘·라벤더 수채 안개 · 카드 #FFFFFF · 잉크 #1E1D26 · 포인트 #5C5A92
+   ══════════════════════════════════════════════════════════════ */
+html.theme-pastel,
+body.theme-pastel {
+  color-scheme: light;
+  --paper: #F9F8FC;      /* creamy pearl wall */
+  --raised: #FFFFFF;     /* white label card */
+  --mat: #FFFFFF;        /* white artwork mat */
+  --ink: #1E1D26;        /* slate-plum ink */
+  --ink2: #3E3B4D;
+  --muted: #646074;
+  --line: #E2DFEE;       /* soft periwinkle hairline */
+  --line2: #ECEAF5;
+  --accent: #5C5A92;     /* muted slate-plum */
+  --ok: #2F5D4B;
+  --btn-bg: #4A487A;
+  --btn-fg: #FFFFFF;
+  --c1: #F6D6CC; --c2: #F7E8C2; --c3: #CBE8DC; --c4: #C9DFF6; --c5: #DFD0F2;
+  --shadow: 0 1px 2px rgba(56, 52, 100, .05), 0 10px 26px rgba(56, 52, 100, .07);
+}
+html.theme-pastel { background: #F9F8FC; }
+/* 펄 벽 위로 아주 옅게 번지는 파스텔 수채 안개 — 작품 뒤에서 조용히 물든다 */
+body.theme-pastel {
+  background-color: #F9F8FC;
+  background-image:
+    radial-gradient(ellipse 760px 520px at 0% -4%, rgba(253, 236, 228, .82) 0%, rgba(253, 236, 228, 0) 68%),
+    radial-gradient(ellipse 720px 480px at 100% 2%, rgba(230, 241, 252, .82) 0%, rgba(230, 241, 252, 0) 66%),
+    radial-gradient(ellipse 700px 520px at 4% 56%, rgba(228, 245, 238, .70) 0%, rgba(228, 245, 238, 0) 68%),
+    radial-gradient(ellipse 740px 520px at 100% 78%, rgba(240, 232, 250, .80) 0%, rgba(240, 232, 250, 0) 68%),
+    radial-gradient(ellipse 900px 460px at 50% 112%, rgba(247, 232, 194, .50) 0%, rgba(247, 232, 194, 0) 70%);
+  background-repeat: no-repeat;
+}
+/* 고정 상단 헤더: 같은 펄 벽에 옅은 피치와 하늘빛이 스며든다 */
+.theme-pastel .top {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse 560px 220px at 0% -100px, rgba(253, 236, 228, .80) 0%, rgba(253, 236, 228, 0) 72%),
+    radial-gradient(ellipse 560px 220px at 100% -100px, rgba(230, 241, 252, .80) 0%, rgba(230, 241, 252, 0) 72%);
+  background-repeat: no-repeat;
+}
+/* 상단 5색 띠(--c1..--c5)는 다섯 파스텔이 나란히 흐른다 */
+/* 활성 탭 알약: 슬레이트 플럼 #4A487A + 흰 글씨 */
+.theme-pastel .lang-btn[aria-pressed="true"],
+.theme-pastel .ptab.is-active,
+.theme-pastel .artist-switch a[aria-current="page"] {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  box-shadow: inset 0 0 0 1px rgba(223, 208, 242, .45);
+}
+.theme-pastel .ptab:not(.is-active):hover { color: var(--ink); }
+.theme-pastel .ptabs { background: var(--raised); border-color: var(--line); }
+.theme-pastel .lang { background: var(--raised); border-color: var(--line); }
+.theme-pastel .subbar { background: var(--raised); }
+.theme-pastel .bio { border-top-color: var(--accent); }
+/* 라이트박스 — 작품만 또렷하게, 배경은 딥 슬레이트 플럼 */
+.theme-pastel .lightbox { background: rgba(20, 19, 30, .975); }
+.theme-pastel .lb-img { background: var(--mat); border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(20, 19, 30, .5), 0 26px 60px rgba(20, 19, 30, .65); }
+.theme-pastel .lb-cap { color: #F4F2FB; }
+.theme-pastel .lb-meta,
+.theme-pastel .lb-desc { color: rgba(238, 235, 250, .78); }
+.theme-pastel .lb-close { background: rgba(46, 44, 82, .86); border-color: rgba(201, 223, 246, .55); color: #FFFFFF; }
 </style>
 </head>
 <body>
@@ -2810,16 +3009,25 @@ body.theme-lavender {
     else if (openMenu) setMenu(null, false);
   }
 
-  /* ── 갤러리 테마: #sibok 다크 룸 · #kim 라벤더 룸 · 나머지는 화이트 큐브 ── */
+  /* ── 갤러리 테마: 작가마다 전용 벽, 홈 · 소식 · 방명록은 화이트 큐브 ──
+     #sibok 다크 룸 · #kim 라벤더 룸 · #mik 소프트 블러시 · #joo 파스텔 믹스 · #jang 목탄 스케치 */
   var metaTheme = document.querySelector('meta[name="theme-color"]');
+  var THEME_BY_PAGE = {
+    sibok: { cls: 'theme-darkroom', color: '#161618' },
+    kim:   { cls: 'theme-lavender', color: '#F3EEFA' },
+    mik:   { cls: 'theme-blush',    color: '#FBF1F3' },
+    joo:   { cls: 'theme-pastel',   color: '#F9F8FC' },
+    jang:  { cls: 'theme-charcoal', color: '#EAE7E1' }
+  };
+  var THEME_CLASSES = Object.keys(THEME_BY_PAGE).map(function (k) { return THEME_BY_PAGE[k].cls; });
   function applyTheme(name) {
-    var dark = (name === 'sibok');
-    var lavender = (name === 'kim');
-    document.body.classList.toggle('theme-darkroom', dark);
-    document.documentElement.classList.toggle('theme-darkroom', dark);
-    document.body.classList.toggle('theme-lavender', lavender);
-    document.documentElement.classList.toggle('theme-lavender', lavender);
-    if (metaTheme) metaTheme.setAttribute('content', dark ? '#161618' : (lavender ? '#F3EEFA' : '#FAFAFA'));
+    var theme = THEME_BY_PAGE[name] || null;
+    THEME_CLASSES.forEach(function (cls) {
+      var on = !!theme && theme.cls === cls;
+      document.body.classList.toggle(cls, on);
+      document.documentElement.classList.toggle(cls, on);
+    });
+    if (metaTheme) metaTheme.setAttribute('content', theme ? theme.color : '#FAFAFA');
   }
 
   function showPage(name, noScroll) {
