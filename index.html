@@ -806,6 +806,19 @@ main {
 }
 .cap-meta { display: block; margin-top: 5px; font-size: 14px; font-weight: 500; line-height: 1.5; color: var(--muted); }
 .zoom-hint { margin-top: 8px; font-size: 13px; color: var(--muted); text-align: right; }
+/* ── 대표작 옆 작품 영상 (장수용) — 데스크톱 2단 나란히, 모바일 1단 세로 ── */
+.duo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 12px; align-items: stretch; }
+.duo-card { display: flex; flex-direction: column; min-width: 0; }
+.duo-card .plate-btn { display: flex; flex-direction: column; flex: 1 1 auto; margin-top: 0; }
+.duo-card .plate-mat { flex: 1 1 auto; }
+.duo-card .cap-rule { display: block; }
+.video-mat video { display: block; width: auto; height: auto; max-width: 100%; max-height: 62vh; margin: 0 auto; background: #141311; }
+@media (min-width: 700px) {
+  .duo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+  .duo-card .plate-mat { flex: none; height: 430px; }
+  .duo-card .plate-mat img { max-height: 100%; }
+  .video-mat video { height: 100%; max-height: 100%; }
+}
 
 .works { max-width: 760px; margin: 32px auto 0; padding-top: 20px; border-top: 1px solid var(--line); }
 .label-list { margin-top: 12px; display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
@@ -1670,17 +1683,35 @@ body.theme-pastel {
   </div>
 
   <div class="ptab-panel" id="ppanel-jang-works" role="tabpanel" aria-labelledby="ptab-jang-works" data-ptabpanel="works" hidden>
-    <section class="feature" aria-labelledby="feat-jang">
+    <section class="feature feat-duo" aria-labelledby="feat-jang">
       <h2 class="sec-h" id="feat-jang">대표작</h2>
-      <button class="plate-btn" type="button" data-lightbox data-img="img/w-jang.jpg" data-alt="장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm" data-title="내 마음에 꽃이 피면" data-meta="장수용 · 2026 · Mixed media on canvas · 53×46cm">
-        <span class="plate-mat"><img src="img/w-jang.jpg" width="844" height="1000" alt="장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃" loading="lazy" decoding="async"></span>
-        <span class="cap-label">
-          <span class="cap-top"><span>장수용</span><span>2026</span></span>
-          <span class="cap-rule" aria-hidden="true"></span>
-          <span class="cap-title">내 마음에 꽃이 피면</span>
-          <span class="cap-meta">Mixed media on canvas · 53×46cm</span>
-        </span>
-      </button>
+      <div class="duo-grid">
+        <div class="duo-card">
+          <button class="plate-btn" type="button" data-lightbox data-img="img/w-jang.jpg" data-alt="장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm" data-title="내 마음에 꽃이 피면" data-meta="장수용 · 2026 · Mixed media on canvas · 53×46cm">
+            <span class="plate-mat"><img src="img/w-jang.jpg" width="844" height="1000" alt="장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃" loading="lazy" decoding="async"></span>
+            <span class="cap-label">
+              <span class="cap-top"><span>장수용</span><span>2026</span></span>
+              <span class="cap-rule" aria-hidden="true"></span>
+              <span class="cap-title">내 마음에 꽃이 피면</span>
+              <span class="cap-meta">Mixed media on canvas · 53×46cm</span>
+            </span>
+          </button>
+        </div>
+        <div class="duo-card">
+          <div class="plate-mat video-mat">
+            <video class="duo-video" poster="img/v-jang-detail-poster.jpg" width="540" height="960" controls playsinline preload="metadata" aria-label="장수용 작품 디테일 영상 — 혼합재료 질감 클로즈업">
+              <source src="img/v-jang-detail.mp4" type="video/mp4">
+              이 브라우저에서는 영상을 재생할 수 없습니다.
+            </video>
+          </div>
+          <div class="cap-label">
+            <div class="cap-top"><span>장수용</span><span>11초</span></div>
+            <div class="cap-rule" aria-hidden="true"></div>
+            <p class="cap-title">작품 디테일 영상</p>
+            <p class="cap-meta">혼합재료 질감 클로즈업</p>
+          </div>
+        </div>
+      </div>
       <p class="zoom-hint">작품을 누르면 크게 볼 수 있습니다</p>
     </section>
 
@@ -2602,6 +2633,11 @@ body.theme-pastel {
     "장수용, 내 마음에 꽃이 피면 — 혼합재료, 53×46cm": "Jang Soo-yong, When Flowers Bloom in My Heart — mixed media, 53×46 cm",
     "장수용 · 2026 · Mixed media on canvas · 53×46cm": "Jang Soo-yong · 2026 · Mixed media on canvas · 53×46cm",
     "장수용, 내 마음에 꽃이 피면 — 거친 돌 질감 위로 핀 분홍빛 꽃": "Jang Soo-yong, When Flowers Bloom in My Heart — pink flowers blooming over rough stone",
+    "장수용 작품 디테일 영상 — 혼합재료 질감 클로즈업": "Jang Soo-yong artwork detail video — mixed-media texture close-up",
+    "11초": "11s",
+    "작품 디테일 영상": "Artwork Detail Video",
+    "혼합재료 질감 클로즈업": "Mixed-media texture close-up",
+    "이 브라우저에서는 영상을 재생할 수 없습니다.": "Your browser cannot play this video.",
     "주혜원 작가": "Artist Joo Hye-won",
     "주혜원 작가 작업실 프로필 사진": "Studio portrait of artist Joo Hye-won",
     "소녀와 자연이 머무는 기억의 정원 —": "A garden of memory where girls and nature linger —",
